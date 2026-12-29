@@ -136,8 +136,9 @@ export function surfaceWeather(E,M){
          float dappling=.77+.276*bands(vXYZ.xy*4.+vXYZ.z*.622)+.176*bands(vXYZ.zy*10.7);
          diffuseColor.rgb*=mix(dappling,1.,smoothstep(34.,106.,distance(cameraPosition,vXYZ)));`:''} 
        ${grass?`
-         diffuseColor.rgb*=uSeason.x*vec3(1.02,1.045,.898)+vec3(uSeason.y)+uSeason.z*vec3(1.125,.904,.806)+uSeason.w*vec3(1.15,.613,1.556);
+         diffuseColor.rgb*=uSeason.x*vec3(1.02,1.045,.898)+vec3(uSeason.y)+uSeason.z*vec3(1.125,.904,.806)+uSeason.w*vec3(1.91,.796,.641);
          float grassWave=bands(vXYZ.xz*.179);
+         diffuseColor.rgb*=1.+uSeason.w*.354*(grassWave-.46);
          if(vXYZ.x < -310. && vXYZ.z<20.){
             vec2 loc=vXYZ.xz-vec2(-402.941,-366.472);
             float ux=dot(loc,vec2(.87672,.48101)),vx=dot(loc,vec2(-.48101,.87672));

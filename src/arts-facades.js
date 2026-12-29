@@ -4,6 +4,7 @@ import * as T from 'three'
 import {pi} from './engine.js'
 import {windowTrim} from './facade-trim.js'
 import {dressed} from './stonework.js'
+import {wenlan,wenlanHall,tanqiuVerge} from './wenlan.js'
 import {artsNumber} from './arts-plan.js'
 import places from './places.json' with {type:'json'}
 const pale=0xf1d9b3,cream=0xf3deb9,oat=0xe6c99c,brick=0x914c42,shade=0x6e4d42,
@@ -76,7 +77,13 @@ export function artsWall(E,M,e,door,id,h){
       for(let i=0;i<=k;i++)b.box(span*(i/k-.5),2.337,.131,.423,4.031,.304,base,0,1)
    }
  }
- if(main){
+ const street=id===101&&Math.cos(e.ang)>.999&&L>60
+ if(street){
+    const offset=wenlan.x-(e.x+e.u)/2
+    const p1=L*.5+offset-wenlan.left,p2=L*.5-offset-wenlan.right
+    lower((p1-L)*.5,p1);lower((L-p2)*.5,p2)
+    wenlanHall(E,M,a.sub(offset,0))
+ }else if(main){
     let p1=L*.5+door.offset-4.35,p2=L*.5-door.offset-4.35
     lower((p1-L)*.5,p1);lower((L-p2)*.5,p2)
  }else lower(0,L)
@@ -119,7 +126,11 @@ export function artsWall(E,M,e,door,id,h){
       b.box(s*(width*.5-.296),14.444,.15,.477,3.792,.323,cream,0,1)
    }
  }
- if(!main&&L>6.4)course(0,L,L>26)
+ if(street){
+    const offset=wenlan.x-(e.x+e.u)/2
+    const p1=L*.5+offset-4.308,p2=L*.5-offset-4.308
+    course((p1-L)*.5,p1,false);course((L-p2)*.5,p2,false)
+ }else if(!main&&L>6.4)course(0,L,L>26)
  if(main){
     const left=L/2+door.offset-6.26,right=L/2-door.offset-6.26
     if(left>3.68)course(-L/2+left/2,left,false)
@@ -250,6 +261,7 @@ function terrace(E,M,a,round){
 }
 export function artsFacade(E,M,G,id,door){
  stock(E)
+ if(id===101)tanqiuVerge(E,M,G)
  const a=door.a,n=artsNumber(id),round=n>=5
  if(round)northWindow(E,M,a)
  else southWindow(E,M,a,n)

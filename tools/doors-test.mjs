@@ -58,10 +58,34 @@ try{
       }
       rows.push({id,name:e.name,side:expected,heading:Math.atan2(Math.sin(e.yaw),-Math.cos(e.yaw))*180/Math.PI,door:[e.x,e.y,e.z],crossings,samples,step,routes})
    }
-   return {rows,failures}
+   // Extra south porch facing Tanqiu Road. This side door does not replace
+   // the numbered entrance, or add a second stamp for Wenlan.
+   const porch={trips:0,samples:0,maxStep:0}
+   for(const offset of [-.92,0,.92])for(const reverse of [false,true]){
+      const path=[[262.7+offset,207],[262.7+offset,190.48],[272.86+offset,190.48],[272.86+offset,197.81],[271.915+offset,199.82],[271.915+offset,206.11]]
+      if(reverse)path.reverse()
+      let [x,z]=path[0],y=E.level(x,z),ok=true
+      outer: for(let j=1;j<path.length;j++){
+        const [a,b]=path[j-1],[c,d]=path[j],n=Math.ceil(Math.hypot(a-c,b-d)/.061)
+        for(let k=1;k<=n;k++){
+           const u=a+(c-a)*k/n,v=b+(d-b)*k/n
+           const [nx,nz]=E.resolve(x,z,u-x,v-z,.456,1.72,y),h=E.level(nx,nz,y)
+           porch.maxStep=Math.max(porch.maxStep,Math.abs(h-y))
+           if(Math.hypot(nx-u,nz-v)>.024||Math.abs(h-y)>.173){
+             failures.push([101,'porch',offset,reverse,[u,v],E.contact(u,v,.456,1.72,y)?.b.type])
+             ok=false;break outer
+           }
+           x=nx;z=nz;y=h;porch.samples++
+        }
+      }
+      if(ok)porch.trips++
+   }
+   if(!E.contact(274.14,203.61,.43,1.72,E.level(274.14,203.61)))failures.push([101,'missing Tanqiu signpost'])
+   if(porch.maxStep<.1)failures.push([101,'no door treads'])
+   return {rows,failures,porch}
  },historic)
  fs.writeFileSync('.work/door-check.json',JSON.stringify(result,null,2))
- console.log(JSON.stringify({tests:result.rows.map(b=>[b.name,b.side,b.crossings,b.routes.length]),failures:result.failures,issues}))
+ console.log(JSON.stringify({tests:result.rows.map(b=>[b.name,b.side,b.crossings,b.routes.length]),porch:result.porch,failures:result.failures,issues}))
  assert.deepEqual(result.failures,[])
  assert.deepEqual(issues,[])
 }finally{await browser.close()}

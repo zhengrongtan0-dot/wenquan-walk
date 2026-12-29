@@ -31,7 +31,9 @@ try{
     if(n===1||n===4)await shot('vr-ui'+n)
  }
  fs.writeFileSync('.work/vr-qa.json',JSON.stringify(test,null,1))
- console.log('Stations with low camera / blocked feet',test.filter((e,i)=>!v[i].high&&(e.eye<1.34||e.blocked)).map(v=>v.n));
+ const blocked=test.filter((e,i)=>!v[i].high&&(e.eye<1.34||e.blocked)).map(t=>[t.n,v[t.n].name])
+ console.log('Stations with low camera / blocked feet',blocked)
+ assert.deepEqual(blocked,[],'Every pedestrian station must be clear at eye and foot level')
  await sharp({create:{width:1608,height:Math.ceil(test.length/4)*227,channels:3,background:'#112e29'}}).composite(tiles).jpeg({quality:91}).toFile('.work/vr-sheet.jpg')
  await page.click('#vrNext');assert.equal(await page.evaluate(()=>audit.state.panoramaIndex),0)
  await page.click('#vrPrev');assert.equal(await page.evaluate(()=>audit.state.panoramaIndex),v.length-1)

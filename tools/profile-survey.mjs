@@ -31,6 +31,8 @@ const margins=ring.map(([x,h,z],i)=>{
 const [a,m,b]=shoulder
 const offset=Math.abs(b.u-a.u)
 assert(offset<1e-8)
+// Retain the very same sample stations for the offline section viewer.
+const cuts=[]
 const compare=(p,r)=>{
  let max=0,across=0,sum=0,n=0
  // Probe the two sides of every riser as well as a 5 cm interval.
@@ -42,10 +44,13 @@ const compare=(p,r)=>{
     const h=ground(...stepAt(stair.x,v)),diff=Math.abs(expected-h)
     sum+=diff;n++;max=Math.max(max,diff)
     const side=stair.x+stair.width/2+.455
+    const heights=[]
     for(let j=0;j<=30;j++){
        const y=ground(...stepAt(side+(u-side)*j/30,v))
        across=Math.max(across,Math.abs(y-expected))
+       heights.push(round(y))
     }
+    cuts.push([round(v-stair.start),round(u-stair.x),round(expected),round(h),heights])
  }
  return {length:round(r.v-p.v),n,mean:round(sum/n),max:round(max),verge:round(across)}
 }
@@ -77,6 +82,7 @@ const summary={pointCount:nodes.length,faceCount:data.tri.length,error,parallelE
 console.log(JSON.stringify(summary))
 fs.mkdirSync('.work',{recursive:true})
 fs.writeFileSync('.work/survey-profile.json',JSON.stringify({...summary,margins,checkSteps},null,2))
+fs.writeFileSync('.work/survey-cuts.json',JSON.stringify(cuts.sort((a,b)=>a[0]-b[0])))
 assert(runway<.001)
 assert(margins.every(k=>k.seam<.00001&&k.outward1m<.65))
 assert(margins.slice(2,8).every(k=>k.outward1m<.21))

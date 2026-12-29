@@ -7,10 +7,11 @@
 | 想修改的内容 | 从这些文件开始 |
 | --- | --- |
 | 建筑、门厅与教室 | [校园组装](campus.js) · [建筑](buildings.js) · [室内](interiors.js) · [楼宇目录](directory.js) |
-| 图书馆、长阶和停车平台 | [扇形裙楼](library.js) · [台阶与标高](campus-grade.js) · [中轴布置](axial-court.js) · [停车场](parking.js) |
-| 文一至文八、校医院与护坡 | [平面与道路](arts-plan.js) · [楼群](arts.js) · [文一钟面](clocktower.js) · [东侧景观](east-scene.js) · [护坡截面](../tools/arts-ground.mjs) |
+| 图书馆、长阶和停车平台 | [扇形裙楼](library.js) · [图书馆正面](library-front.js) · [平台门廊](landing-arch.js) · [景观石](lower-square.js) · [台阶与标高](campus-grade.js) · [中轴布置](axial-court.js) · [停车场](parking.js) |
+| 文一至文八、校医院与护坡 | [平面与道路](arts-plan.js) · [楼群](arts.js) · [文一钟面](clocktower.js) · [文五南门](wenlan.js) · [润莲路护坡](embankment.js) · [东侧景观](east-scene.js) · [护坡截面](../tools/arts-ground.mjs) |
 | 生科楼与活动中心 | [玻璃顶大厅与双梯](activity-centre.js) · [地面倒影](hall-reflection.js) · [高地建筑](north-halls.js) · [平面、连桥与环路](hall-plan.js) · [高差设计](../tools/terrace-design.mjs) |
 | 博雅餐厅和北苑食堂 | [塔楼与立面](dining-halls.js) · [临街步道与廊架](dining-walk.js) · [楼梯尺寸](dining-plan.js) |
+| 长梯、路牌和街边树木 | [步梯与测区](survey-frame.js) · [护栏和树木](slope-detail.js) · [路牌](wayfinding.js) · [胡杨大道草带](avenue-garden.js) |
 | 精选路线与镜头 | [分段路线](trails.js) · [机位生成](../tools/viewpoints.mjs) |
 | 二教后门、善思亭与若水溪 | [善思亭与致远亭](timber.js) · [二教](qixue.js) · [课间场景](afterclass.js) · [全景](panorama.js) |
 | 西区宿舍和六七餐厅 | [西区](west-campus.js) · [餐厅](west-dining.js) · [内梯](canteen.js) · [附房](annex-yard.js) |

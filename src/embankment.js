@@ -3,7 +3,6 @@
 import {texture,randomizer} from './engine.js'
 import {bankBounds,clinicLocal,stairCut as S} from './arts-plan.js'
 import {groundBase as ground} from './land.js'
-import {veneer} from './stonework.js'
 const iron=0x344f48
 // Tile along the length of the bank. Alpha-tested compound leaves keep a
 // ragged edge without an extra mesh for every leaf. U increases uphill.
@@ -31,8 +30,108 @@ function vines(E){
  m.userData.vine=true
  return m
 }
+// Tile irregular stone courses without leaving straight seams across the bare
+// sections. U rises up the bank, V follows the kerb.
+function fieldstone(E){
+ return E.canvasMat('RunlianFieldstone',()=>texture(768,768,(c,w,h)=>{
+   const r=randomizer(1204),n=9,pitch=w/n
+   const sites=Array.from({length:n*n},()=>[r()*.97,r()*.96])
+   const at=(u,v)=>{
+      const [a,b]=sites[(u+n)%n+n*((v+n)%n)]
+      return [(u+a)*pitch,(v+b)*pitch]
+   }
+   c.fillStyle='#70695d';c.fillRect(0,0,w,h)
+   const path=p=>{c.beginPath();for(let [x,y] of p)c.lineTo(x,y);c.closePath()}
+   const tint=['#ba9b7d','#c6b9a3','#b4a38d','#a78f7f','#c1ab8f','#997c68','#b1a493','#d0b49d','#898073']
+   for(let i=-1;i<=n;i++)for(let j=-1;j<=n;j++){
+      const [x,z]=at(i,j)
+      let p=[[-2,-2],[2,-2],[2,2],[-2,2]].map(([u,v])=>[u*pitch+x,v*pitch+z])
+      for(let u=i-2;u<=i+2;u++)for(let v=j-2;v<=j+2;v++){
+         if(u===i&&v===j)continue
+         const [s,t]=at(u,v),dx=s-x,dz=t-z,k=((s+x)*dx+(t+z)*dz)*.5
+         const d=([a,b])=>dx*a+dz*b-k
+         let next=[]
+         for(let j=0;j<p.length;j++){
+            const a=p[j],b=p[(j+1)%p.length],l=d(a),h=d(b)
+            if(l<=0)next.push(a)
+            if((l>0)!==(h>0))next.push([a[0]+(b[0]-a[0])*l/(l-h),a[1]+(b[1]-a[1])*l/(l-h)])
+         }
+         p=next
+      }
+      const seed=((i+n)%n+n*((j+n)%n))*857+61344,rng=randomizer(seed)
+      const face=p.map(([a,b])=>[x+(a-x)*.945,z+(b-z)*.945])
+      path(face);c.fillStyle=tint[Math.floor(rng()*tint.length)];c.fill()
+      c.save();c.clip()
+      for(let j=0;j<face.length;j++){
+         const a=face[j],b=face[(j+1)%face.length],l=.44+rng()*.38
+         path([a,b,[x+((a[0]+b[0])/2-x)*l,z+((a[1]+b[1])/2-z)*l]])
+         c.fillStyle=a[1]>b[1]?'#50302d36':'#faf3cf46';c.fill()
+      }
+      for(let j=0;j<53;j++){
+        c.fillStyle=j%3?'#3c27191b':'#fff7df39'
+        c.fillRect(x+(rng()-.5)*pitch*1.47,z+(rng()-.5)*pitch*1.47,rng()*15,2+rng()*4)
+      }
+      c.restore()
+   }
+   const pixels=c.getImageData(0,0,w,h),raw=pixels.data
+   for(let j=0;j<raw.length;j+=4){
+      const noise=(r()-.5)*25
+      for(let k=0;k<3;k++)raw[j+k]+=noise
+   }
+   c.putImageData(pixels,0,0)
+   c.strokeStyle='#51443788';c.lineWidth=1.68
+   for(let k=0;k<23;k++){
+     c.beginPath();c.moveTo(k*w/23,0);c.lineTo(k*w/23,h);c.stroke()
+     if(k%3===0){c.beginPath();c.moveTo(0,k*h/23);c.lineTo(w,k*h/23);c.stroke()}
+   }
+ },true))
+}
+function oldStems(E){
+ return E.canvasMat('RunlianStems',()=>texture(768,1536,(c,w,h)=>{
+   const r=randomizer(2822)
+   for(let i=0;i<167;i++){
+      let x=r()>.42?0:w,z=r()*h,t=x?-1:1,u=r()*6-3
+      const len=9+r()**1.7*93
+      for(let j=0;j<len;j++){
+         const a=x,b=z
+         u=.82*u+(r()-.5)*5.8
+         x+=t*(3+9*r());z+=u*2.13
+         c.strokeStyle=i%3?'#623d27':'#98613d'
+         c.lineWidth=(1-j/len)*2.7+.68;c.beginPath();c.moveTo(a,b);c.lineTo(x,z)
+         if(r()>.43)c.lineTo(x-t*10*r(),z+(r()-.5)*37)
+         c.stroke()
+         if(r()<.19)for(let k=0;k<4;k++){
+            c.fillStyle=['#8c3821','#8f3721','#c76627','#bd5c28'][k]
+            c.beginPath();c.ellipse(x+r()*17,z+r()*14,1.8+r()*2.3,2+r()*6,r()*6,0,6.3);c.fill()
+         }
+      }
+   }
+ },true),{alphaTest:.48})
+}
+
+function cagedStones(E){
+ // Low wire gabions alongside the drain, behind the sign on the Runlian cut.
+ const r=randomizer(703),steel=0x6d4937
+ const a=E.anchored(371.044,43.18).sub(0,0,0,.141)
+ for(let i=0;i<11;i++){
+    const u=i*1.66
+    a.box(.185,.301,u,.301,.498,1.648,0x716557,0,1)
+    a.box(.172,.568,u,.457,.037,1.671,steel,0,1)
+    for(let j=0;j<6;j++){
+       a.box(-.054,.324,u-.83+j*.277,.027,.48,.021,steel,0,1)
+       for(let y=0;y<2;y++){
+         const c=[0xd4a677,0xc8beb0,0x938581,0xb69c7c,0xd6c6a9][Math.floor(r()*5)]
+         a.shape('stone',.069,.23+y*.208,u-.69+j*.277,.16,.176+r()*.028,.195,c,r()*.29,r()*.3,-.077,1)
+       }
+    }
+    a.box(-.056,.328,u,.025,.02,1.682,steel,0,2)
+    a.box(-.052,.564,u,.042,.061,1.67,steel,0,1)
+ }
+ a.block(.13,8.31,.417,18.32,.775,-.141,0,'hedge')
+}
 export function plantedCut(E,M,G){
- const wall=veneer(E,'rubble'),ivy=vines(E),r=randomizer(42855)
+ const wall=fieldstone(E),stems=oldStems(E),ivy=vines(E),r=randomizer(42855)
+ cagedStones(E)
  function strip(ax,az,bx,bz,dx,c,q=1,offset=.1){
     const y=ground((ax+bx)/2,(az+bz)/2)
     E.line(ax,ground(ax,az)-y+offset,az,bx,ground(bx,bz)-y+offset,bz,dx,c,q,'box')
@@ -53,7 +152,8 @@ export function plantedCut(E,M,G){
        const open=gap((low+high)/2,k,delta*.365)
        if(!open){
          const a=Math.min(x,u),b=Math.max(h,t)
-         E.panel((a+b)/2,.048,k,b-a,delta,0,wall,(b-a)/2.13,delta/3.175,[[x,z],[h,z],[t,v],[u,v]],0,0xa6a59e,a/2.13,-v/3.175)
+         E.panel((a+b)/2,.048,k,b-a,delta,0,wall,(b-a)/2.13,delta/3.175,[[x,z],[h,z],[t,v],[u,v]],0,0xf9f0de,a/2.13,-v/3.175)
+         E.panel((a+b)/2,.068,k,b-a,delta,0,stems,1,delta/11.88,[[x,z],[h,z],[t,v],[u,v]],1,0xffffff,0,-v/11.88)
          E.panel((a+b)/2,.084,k,b-a,delta,0,ivy,1,delta/12.16,[[x,z],[h,z],[t,v],[u,v]],1,0xffffff,0,-v/12.16)
          for(let f of [.04,.98]){
             strip(x+f*(h-x),z,u+f*(t-u),v,.127,0xbabbb4,1,.1)

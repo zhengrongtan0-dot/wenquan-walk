@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实测草坡与长梯 · 断面核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ec;color:#203e36;font:15px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;--sea:#00645d;--sub:#536f65;--rust:#b34f1f;--rule:#d7dfd5;font-variant-numeric:tabular-nums}
+main{max-width:1300px;margin:auto;padding:32px 42px}header,nav,.reading,.head,.subhead,.key,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid #204d41;padding-bottom:20px;align-items:flex-end}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:.035em;line-height:1.33}h2{font-size:18px}b{font-family:Georgia,serif;font-size:29px;font-weight:normal;line-height:1.3}
+.label{color:var(--sub);font-size:13px;letter-spacing:.08em;margin-bottom:7px;font-weight:bold}
+.total{display:flex;align-items:center;gap:25px}.total div{padding-left:20px;border-left:1px solid #c5cebe}.total b{margin-right:5px}
+small,.subhead,.copy,footer{font-size:13px;color:var(--sub)}small{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:21px;align-items:stretch;margin-top:23px}
+section{background:#fffef9;border-radius:13px;border:1px solid var(--rule);padding:22px 24px;min-width:0}
+.head{margin-bottom:10px}.head span{font-size:13px;color:var(--sub)}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:#50685f;font:13px 'Microsoft YaHei',sans-serif}
+#plan{margin:10px 0 8px}#chart,#plan{cursor:crosshair;touch-action:pan-y;user-select:none}
+#chart{margin:6px 0}.key{justify-content:start;flex-wrap:wrap;font-size:13px;margin:5px 0 14px}.key span{display:flex;align-items:center;gap:5px}
+.key i{display:inline-block;width:17px;height:3px;border-radius:3px}
+.copy{padding-top:14px;border-top:1px solid var(--rule);line-height:1.85}
+button{cursor:pointer;background:#f6f7ef;color:#224d43;border:1px solid #cad7cc;border-radius:100px;font:inherit;padding:5px 14px;font-size:13px;min-height:34px}button:hover{background:#e0ece6}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #e7a54e;outline-offset:3px}#peak{background:#045f55;color:white;border-color:#045f55}
+.range{background:#eef4eb;padding:12px 16px 10px;border-radius:9px}.range strong{font-size:16px;color:#154e43}
+input{width:100%;display:block;margin:9px 0 4px;height:23px;accent-color:var(--sea);cursor:ew-resize}nav{justify-content:start;gap:7px;flex-wrap:wrap;font-size:13px;margin-top:10px}nav label{margin-left:auto;font-size:12px;color:#4d635b}
+.mini{margin-top:19px}.mini h2{font-size:16px}.reading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule);padding:12px 0 10px}
+.reading div:nth-child(1){color:var(--rust)}.reading div:nth-child(2){color:var(--sea)}.reading>div+div{border-left:1px solid var(--rule);padding-left:17px}.reading b{font-size:clamp(19px,2vw,27px);margin-right:3px}
+#cross{margin:6px 0}.note{font-size:13px;color:var(--sub)}footer{margin:19px 0 0;align-items:start}.legend{height:7px;border-radius:3px;background:linear-gradient(90deg,#e9ce91,#b5cd91,#3b9675,#12645b)}.scale{display:flex;justify-content:space-between;font-size:12px;color:#506b61;gap:6px;margin:3px 0 14px}
+#tip{font-size:13px;color:#326152;margin:4px 0 0}
+@media(max-width:985px){main{padding:20px}.grid{grid-template-columns:1fr 1.2fr;gap:13px}section{padding:15px}.total{gap:12px}.total div{padding-left:12px}nav label{display:none}.reading>div+div{padding-left:10px}.reading{gap:6px}svg text{font-size:15px}}
+@media(max-width:810px){header{display:block}.grid{grid-template-columns:1fr}section#profile{order:-1}.total{margin-top:16px;justify-content:space-between}.total div:first-child{padding-left:0;border-left:0}.total b{font-size:25px}.total{font-size:13px}.reading b{font-size:22px}.head{flex-wrap:wrap}.head span{font-size:12px}#plan{max-width:475px;margin:auto}footer{display:block}}
+@media(max-width:520px){main{padding:16px 12px}.grid{margin-top:14px}section{padding:14px}h1{font-size:23px}h2{font-size:16px}.head{gap:3px}.total{gap:8px}.total b{font-size:21px}.total div{padding-left:8px}.range{padding:10px}.subhead{gap:4px;font-size:12px}.range strong{font-size:14px}.reading,.reading b{font-size:17px}.reading small{font-size:12px}.reading div{font-size:12px}.reading>div+div{padding-left:7px}button{font-size:12px;padding:4px 10px}.key{gap:9px;font-size:12px}nav{gap:4px}.note{font-size:12px}#chart text,#cross text{font-size:21px}#plan text{font-size:15px}}
+</style>
+<main>
+<header><div><div class="label">新疆师范大学温泉校区　/　图书馆至田径场</div><h1>实测草坡与长梯的高差</h1></div>
+<div class="total"><div><small>断面采样</small><b id="n"></b>次</div><div><small>平均绝对高差</small><b id="avg"></b>厘米</div><div><small>最大绝对高差</small><b id="max"></b>厘米</div></div></header>
+<div class="grid">
+<section id="map"><div class="head"><h2>平面位置</h2><span>沿下坡方向看，草坡在右</span></div>
+<svg id="plan" viewBox="0 0 450 435" role="img" aria-label="实测点、三角网、长梯与当前断面位置"><g id="mesh"></g><g id="trace"></g></svg>
+<div class="legend"></div><div class="scale"><span>较高　0 米</span><span>草坡相对高程</span><span>−12.79 米　较低</span></div>
+<div class="key"><span><i style="background:#c96131"></i>长梯</span><span><i style="background:#00645d"></i>实测边界</span><span><i style="background:#202e35"></i>当前断面</span></div>
+<p class="copy">白点代表 106 个实测点，三角网由 195 个面组成。楼梯平行于临梯两条边首尾相连的直线。中间测点向楼梯一侧凸出，所以两者间距会改变。</p>
+<p id="tip"></p></section>
+<section id="profile"><div class="head"><h2>沿梯向下逐段查看</h2><span>横轴为距梯顶的水平距离，单位为米</span></div>
+<div class="key"><span><i style="background:#b34f1f"></i>模型踏面</span><span><i style="background:#00645d"></i>实测边线插值</span></div>
+<svg id="chart" viewBox="0 0 650 172" role="img" aria-label="纵向剖面，单位米"><g id="base"></g><g id="cursor"></g></svg>
+<div class="range"><div class="subhead"><strong id="dist"></strong><span id="count"></span></div>
+<input type="range" step="1" min="0" id="station" aria-label="选择断面">
+<div class="subhead"><span id="begin"></span><span id="end"></span></div></div>
+<nav><button id="first">起点</button><button id="peak">高差最大处</button><button id="last">终点</button><label for="station">拖动滑块，或用方向键逐点查看</label></nav>
+<div class="reading" aria-live="polite">
+<div><small>踏面高程</small><b id="tread"></b>米</div><div><small>边线高程</small><b id="rim"></b>米</div><div><small id="higher"></small><b id="difference"></b>厘米</div></div>
+<div class="head mini"><h2>横断面</h2><span>从楼梯中心到草坡边线 · 竖向放大</span></div>
+<svg id="cross" viewBox="0 0 650 125" role="img" aria-label="当前断面的模型地面、踏步、实测边线"></svg>
+<p class="note">以边线为零向两侧比较高差。灰绿色线取自游戏地面，虚线跨过护栏附近的过渡带。横向和纵向比例不同。</p></section></div>
+<footer><div>实测区最高点为相对高程 0 米。仅检查边线与楼梯并行的区段，每隔约 5 厘米并在各级踏步前后取样。<br>模型中的楼梯和周围地面按校园线索估放。图中数值用于检查游戏里的衔接，不能用来判定现场施工精度。</div><strong>游戏内按 Z 查看 85–87</strong></footer>
+</main>
+<script>
+const {cuts,peak,avg,points,tri,hull,drops,width,run}=/*SURVEY*/
+const $=id=>document.getElementById(id),el=$('station'),brown='#b34f1f',green='#00645d',dark='#183b36'
+const line=(x,y,u,v,stroke='#c8d7cf',size=1,opt='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+stroke+'" stroke-width="'+size+'" '+opt+'/>'
+const word=(x,y,text,anchor='middle')=>'<text text-anchor="'+anchor+'" x="'+x+'" y="'+y+'">'+text+'</text>'
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.2"/>'
+const chain=(arr,c,w,opt='')=>'<polyline points="'+arr.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" '+opt+'/>'
+const cm=n=>(100*Math.abs(n)).toFixed(1),fmt=(v,n=2)=>v.toFixed(n).replace('-','−'),txt=(id,v)=>$(id).textContent=v
+txt('n',cuts.length.toLocaleString('en-US'));txt('avg',cm(avg));txt('max',cm(cuts[peak][2]-cuts[peak][3]))
+const start=cuts[0][0],finish=cuts.at(-1)[0]
+txt('begin',fmt(start)+' 米');txt('end',fmt(finish)+' 米')
+const mx=u=>42+u*4.24,my=v=>43+v*4.24,uv=i=>[mx(points[i][0]),my(points[i][1])]
+const color=h=>{
+ const ramp=[[233,206,145],[181,205,145],[59,150,117],[18,100,91]],f=Math.min(2.999,-h/12.79*3),s=Math.floor(f)
+ return 'rgb('+ramp[s].map((n,i)=>Math.round(n+(ramp[s+1][i]-n)*(f-s))).join(',')+')'
+}
+let map=tri.map(a=>'<polygon points="'+a.map(i=>uv(i).join(',')).join(' ')+'" fill="'+color(a.reduce((n,i)=>n+points[i][2],0)/3)+'" stroke="#30544c" stroke-opacity=".34" stroke-width=".75"/>').join('')
+map+=chain([...hull,hull[0]].map(uv),green,2.2)
+map+=points.map((p,i)=>dot(...uv(i),'#fefff8',1.65)).join('')
+map+='<rect x="'+mx(-width/2)+'" y="'+my(0)+'" width="'+4.24*width+'" height="'+4.24*run+'" rx="2" fill="#faead0" stroke="#b86b37"/>'
+for(const [v,rest] of drops)map+=line(mx(-width/2),my(v),mx(width/2),my(v),brown,rest?2:1)
+map+=word(42,25,'梯顶')+word(42,my(run)+22,'梯脚')+line(106,43,106,76,green,2)+line(100,68,106,76,green,2)+line(112,68,106,76,green,2)+word(106,29,'下坡')
+map+=line(18,412,102.8,412,green,2.6)+line(18,407,18,417,green,2)+line(102.8,407,102.8,417,green,2)+word(111,417,'20 米','start')
+$('mesh').innerHTML=map
+const lx=v=>51+578*(v-start)/(finish-start),ly=y=>10+(-y-3.25)*13.45
+let base=''
+for(let y of [-4,-8,-12])base+=word(41,ly(y)+6,'−'+(-y),'end')+line(51,ly(y),629,ly(y))
+for(let x=10;x<=60;x+=10)base+=line(lx(x),9,lx(x),143,'#e2e8df')+word(lx(x),165,x)
+base+=chain(cuts.map(([v,u,y])=>[lx(v),ly(y)]),green,4)+chain(cuts.map(([v,u,y,h])=>[lx(v),ly(h)]),brown,1.95)
+$('base').innerHTML=base
+el.max=String(cuts.length-1)
+function update(i){
+ el.value=i
+ const [v,u,y,h,samples]=cuts[i],delta=h-y
+ txt('dist','距梯顶 '+fmt(v)+' 米');txt('count','第 '+(i+1)+' / '+cuts.length+' 处')
+ txt('tread',fmt(h,3));txt('rim',fmt(y,3));txt('difference',cm(delta));txt('higher',Math.abs(delta)<.0005?'与边线齐平':delta>0?'踏面较高':'踏面较低')
+ txt('tip','当前断面从长梯中心线到实测边界的水平距离为 '+fmt(u)+' 米。')
+ $('trace').innerHTML=line(mx(0),my(v),mx(u),my(v),'white',5)+line(mx(0),my(v),mx(u),my(v),dark,2)+dot(mx(0),my(v),brown)+dot(mx(u),my(v),green)
+ $('cursor').innerHTML=line(lx(v),3,lx(v),144,dark,1.4,'stroke-dasharray="4 3"')+dot(lx(v),ly(y),green,6)+dot(lx(v),ly(h),brown,4.3)
+ const sx=q=>45+557*q/u,sy=q=>53-(q-y)*204,half=width/2,left=half+.455
+ const a=samples.map((height,j)=>[sx(left+(u-left)*j/30),sy(height)])
+ let cross=line(44,53,608,53,'#9cb8aa',1.1,'stroke-dasharray="5 5"')
+ cross+=line(45,sy(h),sx(half),sy(h),brown,3.3)+line(sx(half),sy(h),a[0][0],a[0][1],dark,1.75,'stroke-dasharray="4 3"')+chain(a,'#5a816a',2.6)
+ cross+=dot(45,sy(h),brown)+dot(602,53,green)+line(45,100,602,100)+line(sx(half),97,sx(half),104,dark)
+ cross+=word(45,120,'梯中心','start')+word(sx(half),120,'梯边')+word((sx(half)+602)/2,120,'接坡地面')+word(604,120,'实测边界','end')
+ cross+=word(608,41,'0','start')+word(45,delta>.088?sy(h)+23:sy(h)-9,(delta>0?'+':'')+fmt(delta*100,1)+' 厘米','start')
+ $('cross').innerHTML=cross
+}
+function select(v){
+ let n=0
+ for(let i=1;i<cuts.length;i++)if(Math.abs(cuts[i][0]-v)<Math.abs(cuts[n][0]-v))n=i
+ update(n)
+}
+for(const chart of [$('chart'),$('plan')]){
+ const move=e=>{
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM().inverse())
+   select(chart.id==='chart'?start+(finish-start)*(p.x-51)/578:(p.y-43)/4.24)
+ }
+ chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);move(e)}
+ chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))move(e)}
+}
+el.oninput=()=>update(+el.value)
+$('first').onclick=()=>update(0);$('peak').onclick=()=>update(peak);$('last').onclick=()=>update(cuts.length-1)
+update(peak)
+</script></html>

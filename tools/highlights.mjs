@@ -30,7 +30,7 @@ try{
  await page.screenshot({path:'预览/选景目录.jpg',quality:92,fullPage:true})
  assert.deepEqual(issues,[])
 }finally{await browser.close()}
-const shots={致远亭与长梯:'vr80',善思亭初雪:'vr81',活动中心玻璃顶大厅:'vr82',钟楼表盘:'vr83',图书馆广场:'still_end',图书馆双阶与平台:'still_double',文八门前的护坡:'still_bank',文科楼前柏油路:'still_asphalt',文一钟楼:'still_clock',校医院入口:'still_clinic',生科楼与高地停车场:'still_ridge',五餐长下坡:'still_longroad',图书馆至田径场剖面:'profile-field',二教至立行广场剖面:'profile-class',六餐至七餐剖面:'profile-dining',钟楼与球场:'vr32',校园航拍:'vr0'}
+const shots={文五南门:'vr88',胡杨大道:'vr89',润莲路护坡:'vr91',草坡与长梯俯瞰:'vr86',图书馆正面:'vr95',致远亭与长梯:'vr80',善思亭初雪:'vr81',活动中心玻璃顶大厅:'vr82',钟楼表盘:'vr83',图书馆广场:'still_end',图书馆双阶与平台:'still_double',文八门前的护坡:'still_bank',文科楼前柏油路:'still_asphalt',文一钟楼:'still_clock',校医院入口:'still_clinic',生科楼与高地停车场:'still_ridge',五餐长下坡:'still_longroad',图书馆至田径场剖面:'profile-field',二教至立行广场剖面:'profile-class',六餐至七餐剖面:'profile-dining',钟楼与球场:'vr32',校园航拍:'vr0'}
 for(const [file,key] of Object.entries(shots)){
  const source='.work/'+key+'.jpg'
  if(fs.existsSync(source))fs.copyFileSync(source,'预览/'+file+'.jpg')

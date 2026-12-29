@@ -86,5 +86,13 @@
   {"name":"实测草坡下沿","stop":23,"xyz":[172.8,-10.739149,-40.1],"yaw":2.71,"pitch":0.002,"fov":55,"aspect":1.777778,"light":0,"high":false},
   {"name":"坡脚回看长梯","stop":23,"xyz":[155.46,-10.618975,-68.4],"yaw":-1.183,"pitch":-0.117,"fov":57,"aspect":1.777778,"light":0,"high":false},
   {"name":"草坡与长梯俯瞰","stop":23,"xyz":[148,47,-94],"yaw":-2.884,"pitch":0.884,"fov":54,"aspect":1.777778,"light":0,"high":true},
-  {"name":"中轴长阶与停车平台","stop":0,"xyz":[21.66,18.7,108],"yaw":-0.382,"pitch":0.167,"fov":58,"aspect":1.777778,"light":0,"high":true}
+  {"name":"中轴长阶与停车平台","stop":0,"xyz":[21.66,18.7,108],"yaw":-0.382,"pitch":0.167,"fov":58,"aspect":1.777778,"light":0,"high":true},
+  {"name":"潭秋路 · 文五南门","stop":34,"xyz":[270.3,-11.054978,221],"yaw":-0.043,"pitch":-0.117,"fov":33,"aspect":1.777778,"light":{"season":3,"minutes":1009,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false,"building":101},
+  {"name":"胡杨大道 · 白桦树下","stop":4,"xyz":[37.33,1.735,247.48],"yaw":-1.204,"pitch":-0.055,"fov":36,"aspect":1.777778,"light":{"season":3,"minutes":923,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"茂林路 · 文四西侧","stop":14,"xyz":[234.7,-11.054978,245.13],"yaw":1.631,"pitch":-0.041,"fov":19,"aspect":1.777778,"light":{"season":3,"minutes":941,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"润莲路 · 石坡与冬藤","stop":34,"xyz":[364.41,-11.054978,54.12],"yaw":2.111,"pitch":0.076,"fov":26,"aspect":1.777778,"light":{"season":3,"minutes":899,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"树人大道 · 冬日路口","stop":2,"xyz":[-39.781,1.735,303.783],"yaw":2.097,"pitch":0.077,"fov":35,"aspect":1.777778,"light":{"season":3,"minutes":991,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"秀松路 · 四教东门","stop":7,"xyz":[-86.351,9.415,22.783],"yaw":-1.1016,"pitch":0.077,"fov":35,"aspect":1.777778,"light":{"season":3,"minutes":991,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"中轴广场 · 景观石","stop":0,"xyz":[-8,1.735,119],"yaw":-0.318,"pitch":-0.131,"fov":30,"aspect":1.777778,"light":{"season":1,"minutes":1201,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"黄文弼图书馆 · 正面","stop":0,"xyz":[-6.48,5.575,59.5],"yaw":0.03,"pitch":-0.356,"fov":51,"aspect":1.777778,"light":{"season":1,"minutes":941,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false}
 ]

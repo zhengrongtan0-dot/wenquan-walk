@@ -6,19 +6,27 @@ import {stair,stepAt,stairAngle,drops,surveyRuns,interval} from './survey-frame.
 
 // These are the same planted sites, with young, narrow crowns. Local seeds
 // isolate their branch details from the survey layout and the campus trees.
-export function sapling(E,x,z,h,planted){
+export function sapling(E,x,z,h,planted,birch=false){
  const phase=planted(),r=randomizer(Math.floor((x*2917+z*173)*41))
  const w=h*(.137+.056*r()),col=[0x678e40,0x86a342,0x658c45,0x87a84e][Math.floor(phase*4)]
  const a=E.anchored(x,z)
- const radius=.042+h*.0056
+ const radius=birch?.076+h*.0047:.042+h*.0056
  const angle=r()*TAU,dx=Math.cos(angle)*h*.049,dz=Math.sin(angle)*h*.049
- a.shape('post',0,.317,0,radius,1.117,radius,0x645040)
- a.shape('post',0,.38,0,radius+.003,.748,radius+.004,0xd5c9ad,angle,0,0,1)
- a.shape('post',0,.805,0,radius+.008,.047,radius+.008,0xaf7450,angle,0,0,2)
+ a.shape('post',0,.317,0,radius,1.117,radius,birch?0xe0d8c4:0x645040)
+ a.shape('post',0,.38,0,radius+.003,.748,radius+.004,birch?0xf0e7d6:0xd5c9ad,angle,0,0,1)
+ a.shape('post',0,.805,0,radius+.008,.047,radius+.008,birch?0xe2ab35:0xaf7450,angle,0,0,birch?0:2)
  const mid=h*(.444+.08*r())
- a.line(0,.737,0,dx*.32,mid,dz*.32,radius*.92,0x5e483b,0)
- a.line(dx*.32,mid,dz*.32,dx,h*.847,dz,.039,0x695142,0)
+ a.line(0,.737,0,dx*.32,mid,dz*.32,radius*.92,birch?0xf5ebde:0x5e483b,0)
+ a.line(dx*.32,mid,dz*.32,dx,h*.847,dz,birch?.057:.039,birch?0xc0b39f:0x695142,0)
  a.line(dx,h*.832,dz,dx*.67,h*1.056,dz*.71,.016,0x6a5543,1)
+ if(birch){
+    const seed=randomizer(Math.floor(389*x+z*76))
+    for(let i=0;i<16;i++){
+       const y=.194+(mid-.28)*(i+seed())/16,f=Math.max(0,(y-.737)/(mid-.737))
+       const t=seed()*TAU,rad=y>.86?radius*.91:radius+.001
+       a.shape('box',dx*.32*f+rad*Math.sin(t),y,dz*.32*f+rad*Math.cos(t),.032+.078*seed(),.015+seed()*.039,.022,i%4?0x66574d:0x907967,t,.07,.44*(seed()-.5),2)
+    }
+ }
  bareCrown(E,x,z,h,w*.931)
  const core=h*(.668+r()*.055)
  branches(E,x,core,z,w*1.19,h*.34,col,phase,true)
@@ -30,7 +38,7 @@ export function sapling(E,x,z,h,planted){
     const d=(k+planted()*.73)*pi/2,reach=w*(.523+planted()*.362)
     const u=reach*Math.sin(d),v=reach*Math.cos(d),y=h*(.536+planted()*.219)
     const tone=[0x82a742,col,0x5f843a,0x90aa43][k]
-    a.line(dx*.267,mid*.776,dz*.267,u*.68,y*.893,v*.68,.029,0x72533b,1)
+    a.line(dx*.267,mid*.776,dz*.267,u*.68,y*.893,v*.68,.029,birch?0xb4a18c:0x72533b,1)
     a.line(u*.68,y*.893,v*.68,u*1.18,y+h*.205,v*1.18,.016,0x544236,1)
     a.shape('twig',u*.77,y,v*.77,w*.36,h*.146,w*.387,tone,d,.113,.059,0)
     a.shape('spire',u,y+.113,v,w*.452,h*.233,w*.458,tone,d,.17,.044,2,'shoots')

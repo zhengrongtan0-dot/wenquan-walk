@@ -94,7 +94,8 @@ export function grounds(E,M){
    }
  }
  function lamp(x,z,ornate=false,y=0){
-   let a=area(x,z,0,y),h=ornate?5.85:4.7;
+   const garden=ornate==='garden'
+   let a=area(x,z,0,y),h=garden?2.93:ornate?5.85:4.7;
    a.shape('post',0,h/2,0,.077,h,.077,metal);a.shape('post',0,.46,0,.155,.92,.155,metal,0,0,0,1);
    a.shape('post',0,.15,0,.26,.29,.26,0x8e8271,0,0,0,1);
    a.shape('post',0,h-.5,0,.106,.1,.106,0xba924d,0,0,0,1);
@@ -103,8 +104,14 @@ export function grounds(E,M){
      a.shape('ball',u,v,k,r,r*1.29,r,0xfff1cf,0,0,0,0,'glow');
      a.panel(u,v,k,r*13,r*13,0,M.lamp,1,1,false,1);
      a.panel(u,v,k,r*13,r*13,pi/2,M.lamp,1,1,false,1);
-   };globe(0,h+.27,0,.268);
-   if(ornate){
+   };globe(0,h+.27,0,garden?.213:.268);
+   if(garden){
+     for(let i=0;i<4;i++){
+       const x=.443*Math.cos(i*pi/2),z=.443*Math.sin(i*pi/2)
+       a.line(0,h-.644,0,x,h-.466,z,.042,0x62472d,1)
+       globe(x,h-.224,z,.204)
+     }
+   }else if(ornate){
      const bronze=0x986125;
      a.shape('post',0,h*.41,0,.084,h*.77,.084,0xc1c7c3);
      a.shape('post',0,.47,0,.162,.93,.162,bronze,0,0,0,1);

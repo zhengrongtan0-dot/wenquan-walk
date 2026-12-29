@@ -2,6 +2,7 @@ import {pi,randomizer} from './engine.js'
 import {flights,tread,parking,ridgeLane} from './campus-grade.js'
 import {serviceDrives} from './north-halls.js'
 import {bays} from './parking.js'
+import {lowerSquare} from './lower-square.js'
 
 // Steps and collision in land.js share dimensions, including each long middle
 // tread. The meshed ground drops below the granite to avoid slivers in the sun.
@@ -102,12 +103,13 @@ function promenade(E,M,G){
    E.decal(0,.045,z+.937,64.82,.128,M.trim,24,.071,0,0xe0dbd4)
    for(let s of [-1,1]){
      for(let k=0;k<2;k++){
-       let u=(k?21.661:14.34)*s,v=z+3.076+(k?3.433:0)
+       // The first west tree sits past the stone. Keep the stair cheek visible.
+       let u=(k?21.661:i===0&&s<0?28.94:14.34)*s,v=z+3.076+(k?3.433:0)
        planting(E,M,G,u,v,4.84+r()*2.133,i%4===2?'spire':'broad','green',k?3.93:1.91,k?8.93:2.6)
        if(!k)graniteSeat(E,u,v+2.683)
        if(k)graniteSeat(E,u-s*2.631,v,-s*pi/2)
      }
-     if(i%2===0)G.lamp(s*17.66,z+8.359,true)
+     if(i%2===0)G.lamp(s*(i===0?12.72:17.66),z+8.359,true)
      if(i>0)planting(E,M,G,s*29.6,z+2.367,6.9+r()*1.9,'spire','green',2.16,3.4)
      E.decal(s*20.42,.043,z+11.498,23.8,.419,M.trim,8,.2,0,0xb9afac)
      E.decal(s*5.935,.044,z+13.73,11.87,.402,M.trim,4,.2,0,0xb1adac)
@@ -159,7 +161,7 @@ function restTable(E,M,G){
       const u=s*(s<0?34.38:42)
       planting(E,M,G,u,mid+j*8.8,6.84,'spire','green',2.274,4.1)
     }
-    G.lamp(s*20.11,91,true);G.lamp(s*20.7,31.58,true)
+    G.lamp(s*20.11,91,'garden');G.lamp(s*20.7,31.58,true)
  }
  for(let [i,f] of flights.slice(2).entries()){
    // The lateral stairs still meet the south wall. Main doors face the central landing.
@@ -209,6 +211,7 @@ function forecourt(E,M,G){
 export function axialCourt(E,M,G){
  E.groupAs('Avenue')
  promenade(E,M,G)
+ lowerSquare(E,M)
  for(let f of flights)stairwell(E,M,f)
  restTable(E,M,G)
  forecourt(E,M,G)

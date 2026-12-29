@@ -4,11 +4,11 @@
 
 以下命令从仓库根目录运行。开发环境使用 Node.js 24、npm 11 和 PowerShell 7。只想游玩时，直接[下载随身版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/奶蛙游新师_随身版.zip)即可。
 
-运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 88 个机位的总览图和重点场景。运行 `npm run build:qa` 和 `node tools/detail-shots.mjs after featured 1680` 可重拍图书馆北侧、博雅和北苑三张外景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
+运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 96 个机位的总览图和重点场景。运行 `npm run build:qa` 和 `node tools/detail-shots.mjs after featured 1680` 可重拍图书馆北侧、博雅和北苑三张外景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
 
 运行 `node tools/doors-test.mjs` 检查六处主门朝向、旧门封闭、三列往返和两组自动导航。先完成 `node tools/geometry-check.mjs --all`、`node tools/viewpoints.mjs` 和 `npm run guide`，再运行 `node tools/door-sheet.mjs` 生成主门示意图。
 
-构建测试版后可运行 `node tools/atrium-test.mjs`，检验从活动中心入口到双梯夹层的往返步行。保留仓库历史时，`node tools/changes.mjs --capture` 可生成离线的[改造前后对照页](../预览/校园改造前后对照.html)。再运行 `node tools/profile-survey.mjs` 和 `node tools/grade-sheet.mjs` 生成[草坡与长阶](../预览/草坡与长阶.jpg)。地形的五组对照取自 `a7bd6ce` 和当前版本，其余十四组取自 `7dea895` 和当前版本。
+构建测试版后可运行 `node tools/atrium-test.mjs`，检验从活动中心入口到双梯夹层的往返步行。保留仓库历史时，`node tools/changes.mjs --capture` 可生成离线的[改造前后对照页](../预览/校园改造前后对照.html)。再运行 `node tools/profile-survey.mjs` 和 `node tools/grade-sheet.mjs` 生成[草坡与长阶](../预览/草坡与长阶.jpg)。完成剖面检查后运行 `node tools/survey-sheet.mjs`，可生成并离线测试[断面核对图](../预览/草坡断面核对.html)。地形、街道和楼宇的十组对照取自 `a7bd6ce` 和当前版本，其余十四组取自 `7dea895` 和当前版本。
 
 修改地形后，按顺序运行 `node tools/slope.mjs`、`node tools/profile-survey.mjs`、`node tools/profile-north.mjs`、`node tools/profile-east.mjs` 和 `node tools/trace-trails.mjs`。检查脚本直接取角色踩到的地面高度，分别核对实测草坡与长梯、图书馆高地、文科区道路和三条路线。草坡的检验结果保存在 `.work/survey-profile.json`。
 

@@ -1,3 +1,4 @@
+import {birchGarden} from './avenue-garden.js'
 import {streetPlates} from './wayfinding.js'
 import {westClear} from './west-frame.js'
 import {branches} from './canopies.js'
@@ -21,6 +22,7 @@ export function avenuePlanting(E,M,G,stops){
    !E.squares.some(([u,v,w,d])=>Math.abs(x-u)<w/2+pad&&Math.abs(z-v)<d/2+pad)&&
    !E.entries.some(b=>Math.hypot(b.x-x,b.z-z)<9);
  E.groupAs('Greens');
+ birchGarden(E,M)
  for(const [u,v,a,b,w,tag] of E.roads){
     const len=Math.hypot(a-u,b-v);
     if(len<24||tag!=='lane'||w<5.22)continue;
