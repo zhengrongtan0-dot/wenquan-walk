@@ -3,3 +3,8 @@
 *.blend filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 三维模型/温泉校区.glb filter=lfs diff=lfs merge=lfs -text
+
+# Collapse bundled pages in GitHub diffs. Review the editable files in src and tools.
+奶蛙游新师.html linguist-generated=true
+三维模型/角色三视图与动作.html linguist-generated=true
+预览/温泉校区景色对照.html linguist-generated=true
