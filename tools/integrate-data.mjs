@@ -22,7 +22,7 @@ const raw40=JSON.parse(fs.readFileSync('src/layout.json','utf8')).P[40]
 places.recut={40:raw40.slice(1,9)}
 places.extra[115]=[raw40[0],raw40[1],...raw40.slice(8)]
 places.uses={...places.uses,9:'生科实验楼',40:'文科3号楼',108:'大学生活动中心',115:'文科2号楼'}
-places.aliases={...places.aliases,4:'实训楼',9:'生物实验楼',21:'文宗楼',40:'文源楼',41:'文泽楼',102:'文津楼',103:'文渊楼',115:'文汇楼'}
+places.aliases={...places.aliases,4:'实训楼',9:'生物实验楼',21:'文宗楼',40:'文源楼',41:'文泽楼',102:'文津楼',103:'文溯楼',115:'文汇楼'}
 // Names visible in the tour. The placement and orientation of these signs are scenic choices.
 places.streetSigns=[
  ['胡杨大道',-7.09,509,0],['树人大道',32.54,219.76,1.57],['秀松路',74.89,-62.64,1.57],

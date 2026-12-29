@@ -1,4 +1,4 @@
-import {hospitalDrive,eastDrive} from './arts-plan.js'
+import {hospitalDrive,clinicAccess,clinicLocal} from './arts-plan.js'
 import {artsStreet,leftTurn,toCenter,toTrack,hospitalVisit} from './trails.js'
 import {plazaRoute,ridgeRoute,toDining} from './campus-grade.js'
 import {inBounds,clamp} from './engine.js'
@@ -126,7 +126,11 @@ export function navigation(E){
    const plaza=(a,b)=>a>=195&&a<279&&b>=42&&b<=137;
    // Trails avoid the planted banks even when a grid shortcut is technically passable.
    const strip=(a,b)=>a>220&&a<370&&b>=39&&b<405
-   const clinic=(a,b)=>a>=393&&a<443&&b>=-27&&b<=47
+   const clinic=(a,b)=>{
+      if(a<379||a>446||b< -36||b>51)return false
+      const [i,j]=clinicLocal(a,b)
+      return i>=-12.14&&i<=29&&j>=-2.5&&j<76
+   }
    const science=(a,b)=>a> -112&&a< -44&&b< -85&&b> -162
    const activity=(a,b)=>a> -10&&a<56&&b< -100&&b> -178
    const dining=(a,b)=>a> -160&&a< -101&&b<=-227&&b>=-295
@@ -144,10 +148,9 @@ export function navigation(E){
    // is too steep to be a shortcut, even where a coarse grid can cross it.
    if(clinic(x,z)!==clinic(u,v)){
       const fromClinic=clinic(x,z),[a,b]=fromClinic?[u,v]:[x,z]
-      if(a<371&&b> -38){
-         const pts=hospitalVisit.slice(2,-1).filter(([,z],i)=>i>4||z>=b-11)
-         if(b<34)pts.unshift(eastDrive[0])
-         const r=via(pts,fromClinic);if(r)return r
+      if(a<382){
+         const pts=b>33?hospitalVisit.slice(2,-2):clinicAccess.slice(0,-1)
+         const r=via(pts,fromClinic)||via(clinicAccess.slice(0,-1),fromClinic);if(r)return r
       }else if(a>445||b< -55){
          const r=via(hospitalDrive.slice(2),fromClinic);if(r)return r
       }

@@ -57,7 +57,7 @@ export const stops=[
  ['博雅餐厅',42,'赶在午休前，看看热气腾腾的窗口。','食堂'],
  ['春晖农场',[-317,301,-308,321],'沿山腰木栈道走到农田，看看坡上的果树和种植行。','农场'],
  ['食堂旁草地',[245,-6.4,245,-23.5],'穿过食堂旁边的草地，从树荫下望向田径场。','草地'],
- ['校医院',79,'由文科楼前的柏油路转入上坡支路，在坡上找到门诊大厅。','门诊'],
+ ['校医院',79,'沿文科楼前的柏油路往北走，过街后爬上护坡步梯，穿过院门到门诊。','门诊'],
  ['体育馆',107,'从跑道旁的道路走进体育馆，里面有一排乒乓球桌。','体育馆'],
  ['大学生活动中心',108,'从图书馆向左沿路上坡，经过停车场，去活动中心看看学生社团的展台。','展厅'],
  ['学术交流中心',105,'穿过北苑食堂旁边的路，走到交流中心的大拱窗下。','大厅'],
@@ -173,8 +173,11 @@ export function makeCampus(scene,exportGroups=false){
      const a=road[j-1],b=road[j];if(Math.hypot(b[0]-a[0],b[1]-a[1])<.001)continue;
      const main=+id===26||+id===1&&j>=10&&j<eastDrive.length+8
      const diam=main?eastWidth:[1,25,26,33,34,48,49,51].includes(+id)?8.37:5.83;
-     G.road(...a,...b,diam);
-     decal(a[0],.012,a[1],diam,diam,M.junction)
+     // The linework includes walks along the sports apron. Preserve the
+     // digitised axes, switching the surface on the pedestrian sections.
+     const apron=+id===28&&j>1||+id===29||+id===30&&j<=4
+     G.road(...a,...b,diam,apron?'path':'lane');
+     if(!apron)decal(a[0],.012,a[1],diam,diam,M.junction)
    }
  }
 
@@ -215,7 +218,7 @@ export function makeCampus(scene,exportGroups=false){
  for(let i=0;i<4160;i++){
     const x=random()*1728-839,z=random()*1032-453;
     if(!inBounds(x,z)||westClear(x,z)||measured(x,z)||Math.abs(x)<48||E.contact(x,z,1,2,E.level(x,z))||E.level(x,z)-groundBase(x,z)>.12||x>119&&x<202&&z>27&&z<163)continue;
-    if(x>315&&x<398&&z> -3&&z<218)continue;
+    if(x>315&&x<399&&z> -27&&z<273||x>383&&x<436&&z> -38&&z<47)continue;
     if(insidePoly(x,z,places.lawn)||insidePoly(x,z,places.farm))continue;
     if(x< -475&&random()>.27)continue;
     if(E.plans.some(p=>Math.abs(x-p.x)<p.w*.51+3.3&&Math.abs(z-p.z)<p.d*.51+3.3)||E.squares.some(q=>Math.abs(x-q[0])<q[2]*.51+2&&Math.abs(z-q[1])<q[3]*.51+2))continue;

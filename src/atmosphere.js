@@ -52,7 +52,7 @@ export function surfaceWeather(E,M){
  E.world.traverse(o=>{
    if(o.userData.deciduous&&o.castShadow)o.customDepthMaterial=leafDepth;
    const m=o.material;if(!m?.isMeshLambertMaterial||m.transparent||m.userData.climate)return;
-   const grass=!!m.userData.meadow||m.map===M.field.map||m.map?.uuid===M.field.map.uuid,leaf=m===E.mats.foliage||m===E.mats.spray||m===E.mats.grassTips;
+   const grass=!!m.userData.meadow||m.map===M.field.map||m.map?.uuid===M.field.map.uuid,leaf=m.userData.vine||m===E.mats.foliage||m===E.mats.spray||m===E.mats.grassTips;
    const glass=E.twilight.includes(m);
    const asphalt=m===M.asphalt,grate=!!m.userData.grate,membrane=!!m.userData.membrane;
    const moving=m===E.mats.spray||m===E.mats.grassTips||m===E.mats.flowers;

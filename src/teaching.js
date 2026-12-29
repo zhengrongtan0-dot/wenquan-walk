@@ -97,14 +97,14 @@ export function academicWings(E,M,A,id,door,h){
 export function academyClock(E,M){
  const clock=E.canvasMat('clockFace',()=>texture(512,512,(c,w,h)=>{
    c.fillStyle='#e7d6ba';c.fillRect(0,0,w,h);c.translate(w/2,h/2);
-   for(let [r,fc] of [[228,'#826045'],[214,'#f9eed0'],[201,'#433e38'],[197,'#fff9de']]){
+   for(let [r,fc] of [[228,'#826045'],[214,'#e6ceb1'],[201,'#493227'],[197,'#57392a']]){
      c.fillStyle=fc;c.beginPath();c.arc(0,0,r,0,TAU);c.fill()
    }
    for(let i=0;i<60;i++){
-     if(i)c.rotate(pi/30);c.fillStyle='#483f36';c.fillRect(i%5?-2:-5,-192,i%5?4:10,i%5?11:26)
+     if(i)c.rotate(pi/30);c.fillStyle='#fff6d5';c.fillRect(i%5?-2:-5,-192,i%5?4:10,i%5?11:26)
    }
    c.rotate(pi/30)
-   c.fillStyle='#694a33';c.textAlign='center';c.textBaseline='middle';c.font='bold 33px Georgia,serif'
+   c.fillStyle='#fff6d5';c.textAlign='center';c.textBaseline='middle';c.font='bold 33px Georgia,serif'
    for(let i=1;i<=12;i++)c.fillText(String(i),Math.sin(i*pi/6)*142,-Math.cos(i*pi/6)*142)
    c.fillStyle='#674b33';c.beginPath();c.arc(0,0,16,0,TAU);c.fill()
  }));
@@ -142,7 +142,12 @@ export function academyClock(E,M){
  a.box(0,24.11,0,8.22,.41,8.22,0xe5c195);
  for(let ang of [0,pi/2,pi,pi*1.5]){
     let b=a.sub(0,0,ang);
-    b.panel(0,12.24,4.15,4.86,15.82,0,M.facade('atrium'),.73,1.24);
+    b.box(0,12.28,4.099,4.952,15.963,.126,0xdec395)
+    for(let j=-3;j<=3;j++){
+       const x=j*.65
+       b.box(x,12.541,4.219,.344,14.78,.222,0x974b3a)
+       b.box(x-.13,12.55,4.342,.102,14.742,.064,0x793a31,0,1)
+    }
     for(let s of [-1,1]){
        b.box(s*2.52,12.46,4.26,.26,15.96,.32,0xfbe2bc);
        b.box(s*3.79,12.46,4.15,.61,16.02,.49,0xeacb9e);
@@ -160,13 +165,13 @@ export function academyClock(E,M){
    b.panel(0,28.17,3.546,5.81,5.81,0,clock);
    b.shape('dialRim',0,28.17,3.56,2.53,2.53,2.94,0x89623f)
    b.shape('dialRim',0,28.17,3.59,2.65,2.65,1.98,0xf1d5a5)
-   b.shape('campusMinute',0,28.17,3.748,1,1,1,0x2f2b2a)
-   b.shape('campusHour',0,28.17,3.654,1,1,1,0x362c28)
+   b.shape('campusMinute',0,28.17,3.748,1,1,1,0xfff8df)
+   b.shape('campusHour',0,28.17,3.654,1,1,1,0xf2dfae)
    b.shape('disk',0,28.17,3.771,.158,.152,.158,0xaf7437,0,pi/2)
    b.shape('disk',0,28.17,3.862,.081,.066,.081,0x4b3127,0,pi/2)
    for(let j=0;j<12;j++){
       let r=j*pi/6;
-      b.shape('box',Math.sin(r)*2.051,28.17-Math.cos(r)*2.051,3.592,.122,.294,.084,0x4d3b30,0,0,r,1)
+      b.shape('box',Math.sin(r)*2.051,28.17-Math.cos(r)*2.051,3.592,.122,.294,.084,0xffedad,0,0,r,1)
    }
    for(let j of [-1,1]){
      b.box(j*3.3,28.05,3.52,.4,6.32,.469,0xf9e8c9)

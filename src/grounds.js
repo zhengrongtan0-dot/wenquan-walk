@@ -32,6 +32,7 @@ export function grounds(E,M){
    }
  }
  function tree(x,z,h=8,style='broad',type='green',y=0,decorative=false){
+   if(style==='fir')type='green';
    let r=rand(),col=pick(type==='gold'?autumn:type==='pink'?[0xffb7b5,0xf6c1bd,0xf4cebf,0xe88e88]:foliage),c=new T.Color(col);
    const tall=style==='spire',fir=style==='fir',w=h*(tall?.148:fir?.22:.30)*(1+r*.22);
    if(!decorative){block(x,z,h*.042,h*.042,h*.47,y,0,'tree');E.trees.push([x,z,w,col])}
@@ -143,8 +144,8 @@ export function grounds(E,M){
       a.sign((i?'←  ':'')+text+(!i?'  →':''),u,y,-.066,2.35,.42,pi,'#fff4df',null)
    }
  }
- function bike(x,z,ang){
-    let a=area(x,z,ang);const col=0x269ac7;
+ function bike(x,z,ang,col=0x269ac7){
+    let a=area(x,z,ang);
     for(let s of [-1,1]){
       a.shape('bikeRing',s*.55,.34,0,.33,.33,.33,0x273539,0,0,0,2);
       for(let j=0;j<5;j++){let dx=.31*Math.cos(j*pi/5),dy=.31*Math.sin(j*pi/5);a.line(s*.55-dx,.34-dy,0,s*.55+dx,.34+dy,0,.007,0xa6b8b2,2)}
@@ -155,12 +156,12 @@ export function grounds(E,M){
  E.addGeo('bikeRing',new T.TorusGeometry(1,.068,5,24));M.lamp.side=T.DoubleSide;
  function pitch(x,z,w,d,type,horizontal=false){
    const soccer=type==='soccer', track=type==='track';
-   const across=type==='volley'||horizontal,shuttle=type==='badminton';
+   const across=type==='volley'||type==='shuttleEast'||horizontal,shuttle=type==='badminton'||type==='shuttleEast';
    decal(x,track?.039:.048,z,across?d:w,across?w:d,M.sports(type),1,1,across?pi*.5:0);
-   E.squares.push([x,z,w,d,0,track?'#c77862':soccer?'#83b633':shuttle?'#497ea3':type==='basket'?'#d58869':across?'#eda75d':'#56b1a5']);
+   E.squares.push([x,z,w,d,0,track?'#c77862':soccer?'#83b633':type==='shuttleEast'?'#299b7c':shuttle?'#497ea3':type==='basket'?'#d58869':across?'#eda75d':'#56b1a5']);
    if(track)return;
    if(across&&!soccer||shuttle){
-     const a=area(x,z,across?pi*.5:0),span=(across?d:w)*.933,height=across?2.41:1.55,deep=across?.93:.70;
+     const a=area(x,z,across?pi*.5:0),span=(across?d:w)*.933,height=shuttle?1.55:2.41,deep=shuttle?.70:.93;
      for(const s of [-1,1]){
         a.box(s*span*.5,height*.5,0,.085,height+.15,.085,0x347988);
         a.block(s*span*.5,0,.132,.132,height+.15,0,0,'post')

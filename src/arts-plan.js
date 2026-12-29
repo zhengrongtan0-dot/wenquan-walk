@@ -20,36 +20,55 @@ export function outpatient(u,v){
  let c=Math.cos(clinicYaw),s=Math.sin(clinicYaw)
  return [clinicCorner[0]+u*c+v*s,clinicCorner[1]+v*c-u*s].map(a=>+a.toFixed(3))
 }
-export const clinicAccess=[[365.39,245.78],[372.4,231.5],[378.85,214.15],[381.49,194.8],[383.48,170.95],[386.16,131.33],[389.26,91.45],[391.38,62.34],[391.58,42.07],[391.07,26.75],[392.85,12.66],[395.58,-1.54],[400.19,-14.05]]
-export function accessX(z){
- let i=1;while(i<clinicAccess.length-1&&z<clinicAccess[i][1])i++
- let [x,v]=clinicAccess[i-1],[u,t]=clinicAccess[i]
- return x+(u-x)*Math.max(0,Math.min(1,(z-v)/(t-v)))
+// Court front faces local -u. The centre of the stairs lines up with the gate.
+// Directions established from the clinic panorama. Dimensions are model estimates.
+export function clinicLocal(x,z){
+ let c=Math.cos(clinicYaw),s=Math.sin(clinicYaw),a=x-clinicCorner[0],b=z-clinicCorner[1]
+ return [a*c-b*s,a*s+b*c]
 }
-export const hospitalDrive=[[536.11,-66.38],[504.45,-51.08],[476.14,-42.32],[445.35,-37.88],[425,-37.52],[411.68,-31.45],[405.75,-23.56],clinicAccess.at(-1)]
+export const stairCut={v:26.7,width:3.58,low:-22.05,high:-12.13,count:32}
+const S=stairCut
+S.rise=(deck.clinic-deck.liberal)/S.count
+S.step=(S.high-S.low)/S.count
+export function clinicStep(u,snap=true){
+ const t=Math.min(S.count,Math.max(0,(u-S.low)/S.step))
+ return deck.liberal+S.rise*(snap?Math.min(S.count,Math.floor(t+1e-5)+1):t)
+}
+export function clinicHeight(x,z){
+ if(x<379||x>397||z< -19||z> -5)return null
+ const [u,v]=clinicLocal(x,z)
+ if(Math.abs(v-S.v)>S.width/2+.155||u<S.low-.75||u>S.high+1.27)return null
+ return u<S.low?deck.liberal:clinicStep(u)
+}
+// The hospital road enters from the north. Only the stairs cross the cut.
+export const hospitalDrive=[[536.11,-66.38],[504.45,-51.08],[476.14,-42.32],[445.35,-37.88],[425,-37.52],[412.67,-34.44],outpatient(-6.65,.25),outpatient(-6.65,20.15),outpatient(-6.65,40.8)]
+export const clinicAccess=[[-29.26,27.5],[-23.13,27.5],[S.low-.32,27.5],[S.high+.32,27.5],[-10.33,27.5],[-6.65,27.3],[-1.58,26.7],[3.81,26.7],[11.63,26.7]].map(q=>outpatient(...q))
+// Traced arms and the rear extension of the clinic. Front gate stays open.
+export const clinicWings=[
+  [0,6.36,.06,22.9],[6.36,12.12,.06,7.53],
+  [0,6.82,30.52,53.32],[6.82,12.52,45.72,53.32],[16.08,26,53.4,73]
+]
 export const clockFoot=[282.64,369.73]
 export const wingPads=[
  // owner, xmin,xmax,zmin,zmax, floors, main window aspect
- [104,262.52,282.46,74.11,102.71,3,1],
+ [104,262.52,282.46,74.11,102.71,1,0],
  [104,300.49,316.31,64.87,78.43,3,1],
- [103,327.74,345.96,107.19,124.61,3,0],
- [102,258.98,282.46,132.76,159.69,3,1],
+ [103,327.74,345.96,107.19,124.61,1,0],
+ [102,258.98,282.46,132.76,159.69,1,0],
  [102,300.49,316.31,155.33,171.02,3,1]
 ]
-export const rotundas={
- 104:[325.166,50.47,4.858],103:[348.62,94.27,5.24],102:[348.62,140.48,5.24],
- 101:[317.59,186.28,4.868],41:[311.994,237.87,4.95],40:[293.17,282.69,4.94],
- 115:[272.04,332.57,3.67]
-}
 export const artsLinks=[
   // A bridge spans a walk. Args are both end points, width and number of enclosed storeys above the open ground floor.
-  [104,275.42,57.99,275.42,74.72,7.77,2],
+  [104,275.42,57.99,275.42,74.72,7.77,0],
   [104,308.53,57.78,308.53,65.36,4.71,2],
-  [103,282.05,93.51,299.18,93.51,4.45,2],
-  [103,334.87,101.73,334.87,107.68,4.86,1],
-  [102,282.05,141.52,299.26,141.52,4.45,2],
+  [103,308.53,78.14,308.53,86.69,4.71,2],
+  [103,282.05,93.51,299.18,93.51,4.45,0],
+  [103,334.87,101.73,334.87,107.68,4.86,0],
+  [102,334.87,124.17,334.87,132.96,4.86,0],
+  [102,282.05,141.52,299.26,141.52,4.45,0],
   [102,308.53,147.99,308.53,155.86,4.83,2],
-  [104,273.92,102.15,273.92,133.32,4.753,1],
+  [101,308.53,170.38,308.53,178.59,4.83,2],
+  [104,273.92,102.15,273.92,133.32,4.753,0],
   [41,271.45,245.01,271.45,274.86,4.197,1],
   [40,256.32,290.39,256.32,320.36,4.713,1],
   [115,237.9,336.82,237.9,364.15,4.212,1],
@@ -81,3 +100,13 @@ export const intervening=[
 export const northBend=[[527.52,-81.01],[430.82,-62.04],[406.58,-52.34],[392.31,-34.47],[373.62,-58.33],[356.89,-67.81],[342.63,-71.12]]
 export const toBoulevard=[northBend[3],[380.96,-21.33],[369.17,-5.14],[364.47,9.13],eastDrive[0]]
 export const eastWidth=10.68
+// At the northern curve the batter follows the outside edge of the road.
+// Return toe and crest of the exposed retaining face (not of the planted strip).
+export function bankBounds(z){
+ const j=z< -21.33?1:z< -5.14?2:z<9.13?3:4
+ const [x,v]=toBoulevard[j-1],[u,t]=toBoulevard[j]
+ const f=Math.min(1,Math.max(0,(z-v)/(t-v)))
+ const from=[8.96,8.91,7.61,7.14,7.1],through=[5.8,5.98,5.51,4.96,4.92]
+ const toe=(z>t?boulevard(z):x+f*(u-x))+from[j-1]*(1-f)+from[j]*f
+ return [toe,toe+through[j-1]*(1-f)+through[j]*f]
+}

@@ -28,7 +28,7 @@ export function createEngine(scene,exportGroups=false){
  const terrain=[];
  const coverRects=exportGroups?null:[];
  const world=new T.Group();world.name='Wenquan';scene.add(world);
- const cells=new Map(),panels=new Map(),decor=[],grid=new Map(), obstacles=[],floors=[],roads=[],plans=[],furniture=[],entries=[],squares=[],trees=[],markers=[],signs=[],views=[],textures=new Map();
+ const cells=new Map(),panels=new Map(),decor=[],grid=new Map(), obstacles=[],floors=[],sills=[],roads=[],plans=[],furniture=[],entries=[],squares=[],trees=[],markers=[],signs=[],views=[],textures=new Map();
  const tint=new T.Color(),temp=new T.Object3D(),vec=new T.Vector3(),up=new T.Vector3(0,1,0);
  const geo={box:new T.BoxGeometry(),post:new T.CylinderGeometry(1,1,1,10),disk:new T.CylinderGeometry(1,1,1,32),cone:new T.ConeGeometry(1,1,9),ball:new T.SphereGeometry(1,10,7),leaf:new T.IcosahedronGeometry(1,1),stone:new T.DodecahedronGeometry(1),bud:new T.IcosahedronGeometry(1,0)};
  for(let key of ['leaf','bud','stone']){
@@ -77,14 +77,14 @@ export function createEngine(scene,exportGroups=false){
    // Drape strips and road markings on the same surface sampled by the collision solver.
    const reachX=(Math.abs(w*co)+Math.abs(h*si))*.5,reachZ=(Math.abs(h*co)+Math.abs(w*si))*.5;
    if(coverRects&&flat&&y>=-.03&&y<.453&&!material.transparent)coverRects.push([x,z,w,h,ang,material]);
-   const drape=flat===true&&intersects(x,z,reachX,reachZ);
+   const drape=(flat===true||Array.isArray(flat))&&intersects(x,z,reachX,reachZ);
    const base=groundBase(x,z);
    if(material.userData?.lantern&&h>1.2){
       const power=clamp(w*.218,.43,1),ground=base;
       if(!lights.some(([u,v])=>Math.abs(x-u)<.32&&Math.abs(z-v)<.32))lights.push([x,z,ground,power])
    }
    if(drape){
-      pave(a,x,y,z,w,h,co,si,reachX,reachZ,u,v,offsetU,offsetV,tint);
+      pave(a,x,y,z,w,h,co,si,reachX,reachZ,u,v,offsetU,offsetV,tint,Array.isArray(flat)?flat:null);
       return
    }
    for(let [i,j] of [[0,0],[1,0],[1,1],[0,1]]){
@@ -133,7 +133,9 @@ export function createEngine(scene,exportGroups=false){
    for(let [name,{p,n,i,uv,cl,material,q,owner}] of panels){
      let g=new T.BufferGeometry();for(let [a,v,d] of [['position',p,3],['normal',n,3],['color',cl,3],['uv',uv,2]])g.setAttribute(a,new T.Float32BufferAttribute(v,d));
      g.setIndex(i);material.vertexColors=true;
-     let mesh=new T.Mesh(g,material);mesh.userData.owner=owner;mesh.name='Surface_'+name;bind(mesh,q,false)
+     let mesh=new T.Mesh(g,material);mesh.userData.owner=owner;mesh.name='Surface_'+name;
+     if(material.userData.vine){mesh.userData.deciduous=true;deciduous.push(mesh)}
+     bind(mesh,q,false)
    }
    cells.clear();panels.clear();
  }
@@ -171,6 +173,11 @@ export function createEngine(scene,exportGroups=false){
        let a=f.min===f.max?f.min:lerp(f.min,f.max,.5+.5*[v/f.d,-v/f.d,u/f.w,-u/f.w][f.dir]);
        h=Math.max(h,a)
      }
+   }
+   if(x>266&&x<355&&z>44&&z<390)for(const sill of sills){
+     const v=x-sill.x; if(v<0||v>sill.r)continue;
+     const d=sill.r-Math.hypot(z-sill.z,v);
+     if(d>=0)h=Math.max(h,.16+.11*Math.min(2,Math.floor(d/.353)))
    }
    return h+groundBase(x,z)
  }
@@ -215,5 +222,5 @@ export function createEngine(scene,exportGroups=false){
       sub:(a,b,rot=0,y=0)=>area(...at(a,b),yaw+rot,y+base,datum)}
  }
  const anchored=(x,z,yaw=0,datum=groundBase(x,z))=>area(x,z,yaw,0,datum)
- return {groupAs,season,anchored,terrain,world,coverRects,area,box,line,shape,addGeo,block,floor,level,contact,resolve,panel,decal,shade,sign,canvasMat,finish,cull,mats,obstacles,roads,plans,entries,squares,markers,trees,furniture,twilight,lights,views}
+ return {groupAs,season,anchored,terrain,world,coverRects,area,box,line,shape,addGeo,block,floor,level,contact,resolve,panel,decal,shade,sign,canvasMat,finish,cull,mats,obstacles,sills,roads,plans,entries,squares,markers,trees,furniture,twilight,lights,views}
 }

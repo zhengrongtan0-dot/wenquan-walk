@@ -9,16 +9,16 @@ export function lixing(E,M,G,x,z,w,d){
  E.groupAs('Lixing')
  const turf=E.canvasMat('立行广场铺面',()=>texture(1024,1536,(c,W,H)=>{
    const r=randomizer(18123);
-   c.fillStyle='#43ab9e';c.fillRect(0,0,W,H);
-   c.fillStyle='#59a763';c.fillRect(74,184,W-148,H-242);
+   c.fillStyle='#c96b52';c.fillRect(0,0,W,H);
+   c.fillStyle='#319ea5';c.fillRect(74,184,W-148,H-242);
    for(let i=0;i<24;i++){
-     c.fillStyle=i%2?'#5cb66617':'#2d9b7425';c.fillRect(74+i*36.5,184,36.5,H-242)
+     c.fillStyle=i%2?'#9fdac517':'#318ca125';c.fillRect(74+i*36.5,184,36.5,H-242)
    }
    for(let i=0;i<106000;i++){
      c.fillStyle=i%2?'#daf6b328':'#27553527';c.fillRect(r()*W,r()*H,r()*5,2)
    }
-   c.lineWidth=5.5;c.strokeStyle='#ffe76c';c.strokeRect(147,455,W-294,W-294);
-   c.lineWidth=2.5;c.strokeStyle='#e7f3bb';c.strokeRect(74,184,W-148,H-242)
+   c.lineWidth=5.5;c.strokeStyle='#ffb350';c.strokeRect(147,455,W-294,W-294);
+   c.lineWidth=2.5;c.strokeStyle='#fae9cd';c.strokeRect(74,184,W-148,H-242)
  }));
  E.decal(x,.043,z,w-.32,d-.31,turf);
  // North stage with side wings, a stone apron and the shallow curved fabric trim.

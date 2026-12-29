@@ -25,5 +25,5 @@ export function smallSteps(x,stairs=false){
 }
 export const onSmall=(x,z)=>Math.abs(z-T.z)<T.width*.5+.18&&x>=T.start-.4&&x<=T.end+.4;
 // Terraces reflect observed level changes. Absolute survey Z is reserved for the separate TIN.
-export const deck={lawn:-6.4,track:-12.78997802734375,north:-10.8,dormWest:5.5,clinic:4.8,homes:-7.4,liberal:-6.4,gate:-1.84};
+export const deck={lawn:-6.4,track:-12.78997802734375,north:-10.8,dormWest:5.5,clinic:-.64,homes:-7.4,liberal:-6.4,gate:-1.84};
 

@@ -1,15 +1,15 @@
 // Waypoints remain in the collision solver's frame. A look target is
 // [x, z, height above local ground]. Pauses are only at marked viewpoints.
 import {ridgeLane,ridgeRoute,toDining,plazaRoute,descent} from './campus-grade.js'
-import {eastDrive,clinicAccess} from './arts-plan.js'
+import {clinicLocal,clinicAccess,outpatient} from './arts-plan.js'
 const highLane=ridgeLane.slice().reverse()
 const toPlaza=[[0,21],[-34,16],[-68.5,16],[-87,16]]
 export const leftTurn=[[-87,16],[-105.92,33.8],[-151.81,33.8]]
 export const highParking=ridgeRoute.slice(2)
 export const toCenter=[[-77.2,-98.5],[-39.2,-98.5],[-17.37,-92.02],[-2.25,-96.45],...highLane.slice(1,7)]
 export const toTrack=[[-122.11,-247.5],[-126,-231.25],...descent.slice(2),[186,-239.3],[234.05,-240.11],[253,-223.41],[279,-204.3],[279,-177]]
-export const artsStreet=[[329.3,50.765],[348.9,50.765],[361.49,50.765],[361.49,94.44],[361.49,140.18],[361.49,185.84],[361.49,208.43],[322.25,209.12],[318.41,222.18],[320.84,238.15],[319.8,265.29],[299.54,265.29],[299.54,282.82],[298.31,331.33],[298.13,382.45],[290.24,382.45]]
-export const hospitalVisit=[[330.81,50.765],[349.2,50.765],[359,50.765],[364.06,69.28],[364.1,117.38],[364.22,191.34],eastDrive[1],...clinicAccess,[404.91,-15.71]]
+export const artsStreet=[[331.31,50.765],[348.9,50.765],[361.49,50.765],[361.49,94.44],[361.49,140.18],[361.49,185.84],[361.49,208.43],[322.25,209.12],[318.41,222.18],[320.84,238.15],[319.8,265.29],[299.54,265.29],[299.54,282.82],[298.31,331.33],[298.13,382.45],[290.24,382.45]]
+export const hospitalVisit=[[331.31,50.765],[349.2,50.765],[356.84,50.765],[356.83,29.93],[356.22,9.07],[359.94,-4.29],[369.27,-12.84],...clinicAccess,outpatient(12.45,26.7)]
 export const sceneTrails={
  7:{name:'图书馆到田径场',caption:'两段长阶、四教、山上停车场、生科楼、活动中心、五餐长下坡',id:10,
    start:plazaRoute[0],points:[
@@ -38,7 +38,7 @@ export const sceneTrails={
    start:artsStreet[0],points:[
     ['文八门前的护坡',artsStreet.slice(1,2),[381,29.4,1.24],3.66,1.68],
     ['回望文润楼',artsStreet.slice(2,3),[326,50.78,9.64],4.25,1.67],
-    ['文七 · 文渊楼',artsStreet.slice(3,4),[347.2,94.44,6.96],4.5,1.11],
+    ['文七 · 文溯楼',artsStreet.slice(3,4),[347.2,94.44,6.96],4.5,1.11],
     ['文六 · 文津楼',artsStreet.slice(4,5),[347.2,140.12,7.64],4.77,1.14],
     ['文五 · 文澜楼',artsStreet.slice(5,6),[317.72,186.19,9.12],5.27,1.24],
     ['穿过路口',artsStreet.slice(6,9),null,5.42],
@@ -49,14 +49,16 @@ export const sceneTrails={
     ['文一钟楼',[[298.26,355.35]],[282.64,369.73,21.42],4.26,1.74],
     ['文一 · 文宗楼',artsStreet.slice(14),[285.8,382.45,5.72],4.52]
    ]},
- 9:{name:'文八到校医院',caption:'从文八门前沿车道走，再沿路旁支路上到门诊',id:30,
+ 9:{name:'文八到校医院',caption:'沿平路往北走，过街后登上护坡步梯，穿过院门到门诊',id:30,
    start:hospitalVisit[0],points:[
-    ['文八门前',hospitalVisit.slice(1,3),[383.1,29.32,.61],4.6,1.09],
-    ['沿护坡走',hospitalVisit.slice(3,7),null,7.31],
-    ['上坡路口',hospitalVisit.slice(7,11),null,6.13],
-    ['沿支路上行',hospitalVisit.slice(11,15),null,6.31],
-    ['校医院南侧',hospitalVisit.slice(15,18),[411,21,5.72],5.37],
-    ['门诊入口',hospitalVisit.slice(18),[409,-14.48,4.32],4.56]
+    ['文八门前',hospitalVisit.slice(1,3),[381,27.1,.91],4.39,1.09],
+    ['沿柏油路往北',hospitalVisit.slice(3,5),null,5.27],
+    ['柏油路弯道',hospitalVisit.slice(5,7),[389.82,-10.52,1.72],4.04,1.13],
+    ['过街到坡脚',hospitalVisit.slice(7,10),[394,-8.5,1.65],3.92,.92],
+    ['沿护坡步梯向上',hospitalVisit.slice(10,11),[404,-5,4.2],2.21,1.01],
+    ['坡顶廊架',hospitalVisit.slice(11,13),[403.7,-4.91,3.8],2.45,1.23],
+    ['校医院院门',hospitalVisit.slice(13,15),[415,-.5,3.23],2.39,.71],
+    ['门诊入口',hospitalVisit.slice(15),[418,1.28,3.47],2.66]
    ]}
 }
 export function walkingScript(n){
@@ -83,7 +85,12 @@ export function streetZone(x,z){
  if(x> -119&&x< -80&&z> -87&&z< -38)return '四教到生科楼 · 上坡'
  if(x>=-134&&x<153&&z> -242&&z< -224)return '五餐到操场 · 长下坡'
  if(x>356&&x<377&&z>=19&&z<424)return '文科楼前 · 柏油路'
- if(x>=378&&x<400&&z<201&&z>1)return '校医院旁 · 上坡路'
+ if(x>372&&x<445&&z<43&&z> -39){
+    const [a,b]=clinicLocal(x,z)
+    if(Math.abs(b-26.7)<2.25&&a>=-23.1&&a< -12.13)return '校医院 · 护坡步梯'
+    if(a>=-12.13&&a<1.1&&b>=12&&b<42)return '校医院 · 院门'
+    if(a>1.1&&a<15.5&&b>3&&b<50)return '校医院 · 前院'
+ }
 }
 export function trailCards(E,begin){
  const by=id=>document.getElementById(id),pane=by('trailPanel'),btn=by('trailToggle')

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {clinicHeight} from './arts-plan.js'
 import {terracesAt,stairLevel} from './campus-grade.js'
 import {at,local,data,stair,flight,interval,nodes,bounds} from './survey-frame.js'
 import terrace from './terrace.json' with {type:'json'}
@@ -38,6 +39,7 @@ function terrain(x,z,real=false){
 export function measured(x,z){return (x>=107&&x<=201&&z>=-61&&z<=35)?terrain(x,z,true):null}
 export function groundBase(x,z){
    if(!fieldTest(x,z))return 0;
+   const clinic=clinicHeight(x,z);if(clinic!==null)return clinic;
    const axial=terracesAt(x,z);if(axial)return stairLevel(axial,z);
    if(x< -427&&z< -181&&z> -400){
        const [a,b]=westLocal(x,z);
@@ -51,7 +53,7 @@ export function groundBase(x,z){
    return terrain(x,z)
 }
 // Clip a paved rectangle against each supporting triangle; re-project UVs so tessellation never cuts a hole through a road.
-export function drape(a,x,y,z,w,h,co,si,hx,hz,repU,repV,offU,offV,tint){
+export function drape(a,x,y,z,w,h,co,si,hx,hz,repU,repV,offU,offV,tint,outline=null){
   const pool=new Set();
   for(let i=Math.floor(Math.max(x1,x-hx)*.125);i<=Math.floor(Math.min(x2,x+hx)*.125);i++)
    for(let j=Math.floor(Math.max(z1,z-hz)*.125);j<=Math.floor(Math.min(z2,z+hz)*.125);j++){
@@ -80,8 +82,20 @@ export function drape(a,x,y,z,w,h,co,si,hx,hz,repU,repV,offU,offV,tint){
   }
   for(let f of pool){
     let pg=f.points.map(p=>project(p[0],p[1],p[2]));
+    // Optional convex X,Z footprint. Cutting the same triangles at shared
+    // coordinates prevents open wedges on a bend in a retaining structure.
+    if(outline){
+       for(let i=0;i<outline.length&&pg.length;i++){
+          const [a,b]=outline[i],[c,d]=outline[(i+1)%outline.length]
+          for(const p of pg)p[5]=(p[2]-b)*(c-a)-(p[0]-a)*(d-b)
+          pg=cut(pg,5,0,1)
+       }
+       append(pg)
+       continue
+    }
     pg=cut(pg,3,0,1);pg=cut(pg,3,1,-1);pg=cut(pg,4,0,1);pg=cut(pg,4,1,-1);append(pg)
   }
+  if(outline)return
   let outside=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>project(x+a*w*.5*co-b*h*.5*si,0,z-a*w*.5*si-b*h*.5*co));
   for(let [axis,limit,sign] of [[0,x1,1],[0,x2,-1],[2,z1,1],[2,z2,-1]]){
     append(cut(outside,axis,limit,-sign));outside=cut(outside,axis,limit,sign)

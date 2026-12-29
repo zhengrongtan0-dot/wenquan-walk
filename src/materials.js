@@ -116,22 +116,27 @@ export function buildMaterials(E){
       c.strokeRect(48,48,928,1440);circ(512,768,122);c.strokeRect(48,768,928,0);
       for(let i=0;i<2;i++){c.save();if(i){c.translate(w,h);c.rotate(pi)}
         c.strokeRect(232,48,560,232);c.strokeRect(382,48,260,78);circ(512,199,117,.755,pi-.755);circ(512,199,3);circ(48,48,17,0,pi*.5);circ(976,48,17,pi*.5,pi);c.restore()}
+    }else if(type==='shuttleEast'){
+        rect(0,0,w,h,'#c9485e');rect(125,115,w-250,h-230,'#19926e')
+        c.lineWidth=3.8;c.strokeRect(125,115,w-250,h-230);c.strokeRect(192,115,w-384,h-230)
+        for(let y of [191,569,768,967,1345])rect(125,y,w-250,4,'#efeede')
+        rect(510,115,4,454,'#efeede');rect(510,967,4,454,'#efeede')
     }else if(type==='badminton'){
         rect(0,0,w,h,'#3f6b8b');rect(39,77,w-78,h-154,'#5181a2');
         c.lineWidth=5;c.strokeRect(39,77,w-78,h-154);c.strokeRect(117,77,w-234,h-154);
         for(let y of [158,572,768,964,1378])rect(39,y,w-78,5,'#fff6dc');
         rect(510,77,5,495,'#fff6dc');rect(510,964,5,495,'#fff6dc');
       }else if(type==='volley'){
-      rect(0,0,w,h,'#3c9d91');rect(144,166,w-288,h-332,'#dd8c57');
-      c.strokeRect(144,166,w-288,h-332);
-      for(let j of [-1,0,1])rect(143,765+200*j,w-286,6,'#fff8df');
+      rect(0,0,w,h,'#c9485e');rect(122,108,w-244,h-216,'#149570');c.lineWidth=4;
+      c.strokeRect(122,108,w-244,h-216);
+      for(let j of [-1,0,1])rect(122,766+221*j,w-244,4,'#fff8df');
     }else if(tennis||basket){
-      rect(0,0,w,h,basket?'#cb7250':'#5a9f8b');rect(78,66,w-156,h-132,basket?'#4c9891':'#568aba');
+      rect(0,0,w,h,basket?'#c65c63':'#5a9f8b');rect(78,66,w-156,h-132,basket?'#26997b':'#568aba');
       c.strokeRect(78,66,868,1404);c.strokeRect(78,768,868,0);
       if(basket){
         circ(512,768,106);
         for(let i=0;i<2;i++){c.save();if(i){c.translate(w,h);c.rotate(pi)}
-          rect(375,66,274,290,'#d58758');c.strokeRect(375,66,274,290);circ(512,356,98);circ(512,146,374,0,pi);
+          rect(375,66,274,290,'#cc475c');c.strokeRect(375,66,274,290);circ(512,356,98);circ(512,146,374,0,pi);
           c.strokeRect(138,66,0,80);c.strokeRect(886,66,0,80);c.restore()}
       }else{c.strokeRect(192,66,640,1404);c.strokeRect(192,400,640,736);c.strokeRect(512,400,0,736)}
     }else{
