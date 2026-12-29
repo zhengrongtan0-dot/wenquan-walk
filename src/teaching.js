@@ -1,7 +1,7 @@
 export {academyClock} from './clocktower.js'
 import {roofAir,windowTrim} from './facade-trim.js'
 import {pi} from './engine.js'
-// 由高处远景中可见的三个拱窗端部，重建齐学楼和治学楼的上部排楼。底层沿原图轮廓。
+// 由高处远景中可见的三个拱窗端部，重建齐学楼和治学楼的上部排楼。底层沿校正后的分翼轮廓。
 export function academicWings(E,M,A,id,door,h){
  const east=id===38,side=east?1:-1;
  const cream=0xe9d5b6,wall=0xd8c1a2,brown=0x885d54,trim=0xf7dfbe,roof=0xa3988a;
@@ -53,8 +53,8 @@ export function academicWings(E,M,A,id,door,h){
    }
  }
  for(let [row,z] of [94.46,130.97,166.21].entries()){
-    let near=(east?[50,49.08,48.97]:[-37.5,-38.39,-38.718])[row];
-    let far=(east?[124.4,125.91,127.22]:[-108.94,-111.7,-119.55])[row];
+    let near=east?49.39988:-38.365;
+    let far=east?125.2758:[-115.25,-113.2,-120.1][row];
     const angle= -side*pi/2;
     if(row===0){
       const split=near+19.73*side;
@@ -82,7 +82,7 @@ export function academicWings(E,M,A,id,door,h){
     a.box(0,21.62,-4.58,13.96,2.02,9.66,wall);
     a.box(0,22.974,-3.62,13.49,.099,11.43,roof)
  }
- const near=east?49.25:-38.27;
+ const near=east?49.39988:-38.365;
  for(let z of [112.8,148.55])bar(near+side*14.86,z,29.64,17.95,9.06);
  bar(east?114.15:-101.79,137.72,17,51,16.31);
  const a=door.a;
@@ -95,7 +95,7 @@ export function academicWings(E,M,A,id,door,h){
 }
 // The three tall recessed arches seen across the green. A clear doorway is required on the north end of B038.
 export function eastPortals(E,M,A,id){
- const fronts=id===5?[[119.05,58.04,.074,false]]:[[125.2758,108.9,.0628,true],[127.131,165.788,.1339,false]];
+ const fronts=id===5?[[119.05,58.04,0,false]]:[[125.2758,108.9,0,true],[125.2758,165.788,0,false]];
  for(let [x,z,s,entry] of fronts){
    const a=E.area(x,z,pi*.5-s);
    if(!entry)A.arch(a.sub(0,2.54),13.77,18.27);

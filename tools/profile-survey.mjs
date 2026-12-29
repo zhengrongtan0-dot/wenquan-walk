@@ -45,12 +45,13 @@ const rises=(n,points)=>{
 }
 const checkSteps=Array.from({length:7},(_,i)=>rises(stair.flights*stair.risers,t=>stepAt(stair.x+(i-3)*1.335,stair.start+t*(stair.end-stair.start))))
 const bank=[...plazaSteps.axes.map(z=>[plazaSteps,z]),[secondarySteps,secondarySteps.z]].map(([s,z])=>rises(s.flights*s.risers,t=>[s.start+t*(s.end-s.start),z]))
-const spots={toe:[175,-69],grass:[245,-23.5],court:[149,-112],track:[279,-177],plaza:[222,73],road:[364,50],clinic:[416,0],north:[359,-220],hall1:[97,265],hall2:[90,128],admin:[77,370],gate:[0,536.4]}
+const spots={toe:[175,-69],grass:[245,-23.5],court:[149,-112],track:[279,-177],plaza:[222,73],road:[364,50],clinic:[416,0],north:[383,-213],hall1:[97,265],hall2:[90,128],admin:[77,370],gate:[0,536.4]}
 const levels=Object.fromEntries(Object.entries(spots).map(([k,p])=>[k,round(ground(...p))]))
-for(const title of ['grass','court','track','road'])assert(Math.abs(levels[title]+interval)<.002,title)
+for(const title of ['grass','court','road'])assert(Math.abs(levels[title]+interval)<.002,title)
 for(const title of ['hall1','hall2','admin'])assert.equal(levels[title],0,title)
 assert.equal(levels.gate,-1.84)
-assert.equal(levels.north,-10.8)
+assert(Math.abs(levels.track-deck.track)<.001 && levels.track<levels.court)
+assert(Math.abs(levels.north-deck.frontDorm)<.001 && levels.north>levels.track)
 assert(Math.abs(levels.plaza-deck.plaza)<.001)
 const recess=round(lowShelter.top+.027-levels.plaza)
 assert(recess>0&&recess<1)

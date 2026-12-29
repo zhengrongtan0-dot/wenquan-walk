@@ -82,7 +82,7 @@ export function photoDetails(E,M,G,A,terrain){
       a.shape('ball',i*6,.292,j*3.88,.347,.343,.347,0xb1a999,0,0,0,1);a.block(i*6,j*3.88,.48,.48,.66,0,0,'post')
    }
  }
- // A plaza row of narrow luminous columns and granite seats.
+ // The central avenue retains its own narrow columns and granite seats.
  function column(x,z){
    const a=area(x,z);
    a.box(0,1.85,0,.281,3.7,.281,0x4e5451);a.box(0,.344,0,.42,.684,.42,dark);
@@ -98,20 +98,6 @@ export function photoDetails(E,M,G,A,terrain){
     column(x,z);box(x,.28,z+2,.64,.569,2.13,0x8c877d,0,1);block(x,z+2,.64,2.13,.57,0,0,'bench')
  }
 
- const front=E.entries.find(b=>b.id===10);
- if(front){
-    const a=area(front.x,front.z,front.yaw);
-    G.square(...a.at(0,22),73,44,M.stone,front.yaw);
-    for(let j=-3;j<=3;j++)for(let side of [-1,1]){
-       column(...a.at(j*8.32+4.16,23+side*9));
-       if(j<3&&j!==-1){
-         let x=j*8.32+8.32,z=23+side*9;
-         a.box(x,.39,z,1.73,.79,.86,0x936441);
-         for(let k=0;k<3;k++)a.shape('bud',x-.54+k*.551,.869,z,.36,.259,.354,0x518147,0,0,0,1);
-         a.block(x,z,1.74,.89,.99,0,0,'hedge')
-       }
-    }
- }
  for(let k=0;k<11;k++)G.bike(-218+k*1.1,-198,.213);
  G.road(-145,92,-145,34,9.86,'path');
  shape('stone',-169,1.88,67,2.35,2.62,1.92,0x817970,1.13,0,.245);block(-169,67,4.39,3.97,4.4);

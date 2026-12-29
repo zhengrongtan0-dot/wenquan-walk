@@ -131,7 +131,7 @@ const eastCross=[[56.48,32.95,H.library],[78,32.78,H.library],[93,32.46,5.91],[1
 const backDrive=[[-83.57,-34.56,H.library],[-55.59,-71.3,mid],[-27.4,-82.55,H.science],[-19.32,-85.78,H.science],[-2.25,-96.45,H.science],[27.2,-92.04,H.science],[52.72,-88.2,H.library],[56.23,-85.06,H.library],[86.89,-57.6,.11],[88.73,-55.98,0]]
 const garageLane=[[35.91,-80.41],[41.46,-79.26],[49.25,-75.16],[52.41,-75.61],[53.19,-78.46],[52.72,-88.2]].map(p=>[...p,H.library])
 const labLane=[[44.38,80.58,0],[73.1,80.58,0],[82,85.48,0],[103,85.48,0],[136.16,85.48,0]]
-function drive(y,x,z,pts,core,side){
+export function drive(y,x,z,pts,core,side){
  let nearest=side,q=y
  for(let i=1;i<pts.length;i++){
    const [a,b,c]=pts[i-1],[u,v,h]=pts[i]

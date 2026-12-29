@@ -1,10 +1,11 @@
 import {eastGardens} from './east-scene.js'
-import {eastWidth,eastDrive} from './arts-plan.js'
+import {roadSpan} from './road-span.js'
 import {artsCampus} from './arts.js'
 import {axialCourt} from './axial-court.js'
 import {six,seven} from './canteen.js'
 import {westCampus} from './west-campus.js'
-import {westClear} from './west-frame.js'
+import {westClear,lampCourt} from './west-frame.js'
+import {fieldSide} from './field-side.js'
 import {westStand} from './stand.js'
 import * as T from 'three'
 import {createEngine,pi,TAU,rand,pick,inBounds,randomizer} from './engine.js'
@@ -37,8 +38,8 @@ export const stops=[
  ['四号教学楼',8,'面朝图书馆左转，穿过广场，正对笃学楼东门。进门找一间安静的教室。','教室'],
  ['昆仑讲堂',6,'走进讲堂，在红色座椅之间穿行。','讲堂'],
  ['生科实验楼',9,'从活动中心一侧穿过内院，走进生科实验楼东门。','实验室'],
- ['田径场',[places.track[0],places.track[1]+21,...places.track],'走到草地正中，面朝球门按空格射门。','踢球'],
- ['7号宿舍楼',48,'从运动场去北苑，寝室里有上下铺和书桌。','宿舍'],
+ ['田径场',[places.track[0],places.track[1]+21,...places.track],'下到跑道，向东能看见高处的北苑。走到足球旁，面朝球门按空格射门。','踢球'],
+ ['7号宿舍楼',48,'从运动场上坡到北苑，沿两栋宿舍之间的路去 7 号楼。','宿舍'],
  ['北苑商业街',49,'沿街走一走，也可以进小店里转转。','商店'],
  ['5号餐厅',13,'从生科楼往 9 号宿舍走，右手边是五餐。进门看看拌面和抓饭窗口。','食堂'],
  ['文科楼群',21,'穿过楼群和连廊，在球场边停一停。','教室'],
@@ -49,7 +50,7 @@ export const stops=[
  ['行知楼',5,'从长阶中间的停车平台往东，走进行知楼西门。','实验室'],
  ['林荫小径',[-87,-28,-87,10],'在树荫下的长椅旁，看阳光穿过树叶。','林荫道'],
  ['山坡弯道',[39.6,-186,21,-206],'沿弯道走过活动中心，回头看球场和远山。','观景'],
- ['公寓灯廊',10,'按 O 选冬日、夜晚和下雪，在宿舍楼前留下脚印。','灯廊'],
+ ['公寓灯廊',[...lampCourt.spawn,...lampCourt.goal],'从 13 号楼朝 12 号楼走，穿过广场上的两排灯。按 O 选冬夜和下雪，回头看看脚印。','广场'],
  ['测量实习草坡',[...at(-4.5,100),...at(17,118)],'从图书馆一侧下楼，右边是实测草坡。按 I 看三角网和高程。','实习点'],
  ['桃李山步道',[491,73,...Q[3]],'沿桃李山步道上行，在高处俯瞰家属区、钟楼和文科楼群。','观景'],
  ['家属区环路',[621,305,660,331],'沿环路穿过家属区，远处是山坡与成排的公寓。','漫步'],
@@ -75,7 +76,7 @@ export const stops=[
  ['立行广场',[222,99,222,73],'到广场中央看看北侧的舞台，再回望齐学楼的拱窗。','广场'],
  ['若水溪',[202.42,112.9,192.13,112.9],'从桥边抬头，可以看到跌水两旁的楼梯和坡顶的木廊。','木桥'],
  ['文科2号楼',115,'走进文汇楼，从门廊回望文科楼群。','教室'],
- ['12号宿舍楼',2,'院子对面是 13 号宿舍楼，从两栋楼之间走向主路。','宿舍'],
+ ['12号宿舍楼',2,'穿过两排灯之间的广场，对面就是 13 号宿舍楼。','宿舍'],
  ['13号宿舍楼',3,'楼南面是六餐和七餐。按 K 打开全景，选择 13 号楼窗外看雪。','宿舍'],
  ['15号宿舍楼',116,'沿红白相间的外墙，穿过两栋宿舍间的小院。','宿舍'],
  ['6号餐厅',[...six.spawn,...six.goal],'一楼是六餐。沿中央楼梯上楼就到七餐，两边都有就餐区。','一楼餐厅'],
@@ -92,8 +93,7 @@ function locate(E){
      if(!door)throw Error('缺少入口 '+b.where);
      const {x,z,yaw}=door;
      b.tx=x+Math.sin(yaw)*3.1;b.tz=z+Math.cos(yaw)*3.1;
-     if(b.id===22){b.tx=x+Math.sin(yaw)*18;b.tz=z+Math.cos(yaw)*18}
-     let options=b.id===7?[24,22,18,15,12]:b.id===19?[14,11]:[8,26,6].includes(b.id)?[15,13,11,10]:[23,19,17,14,11,9,7,5];if(b.id===22)options=[40,37,30];if(b.id===30)options=[11.74,10.2,8.54];if(b.id===31)options=[8.24,7.89];if(b.id===39)options=[7.5,6.5,5];
+     let options=b.id===7?[24,22,18,15,12]:b.id===19?[14,11]:[8,26,6].includes(b.id)?[15,13,11,10]:[23,19,17,14,11,9,7,5];if(b.id===30)options=[11.74,10.2,8.54];if(b.id===31)options=[8.24,7.89];if(b.id===39)options=[7.5,6.5,5];
      let len=options.find(v=>{
        for(let t=3;t<v+5.8;t+=.5)if(!valid(x+Math.sin(yaw)*t,z+Math.cos(yaw)*t,.62))return false;return true
      })||8;
@@ -108,15 +108,19 @@ function locate(E){
 function courts(E,G,Mats){
  const {area,shape,box,block,sign}=E;
  let [cx,cz]=fieldCenter;
+ // The tiled service strip links the gym, west stand and outdoor courts.
+ G.square(cx-80.8,cz,57.7,167.8,Mats.stone,0,.018);
  G.square(cx,cz,104,168);G.pitch(cx,cz,101,164,'track');G.pitch(cx,cz,63,103,'soccer');
  for(let s of [-1,1])for(let j=0;j<4;j++){
     if(s<0&&(j===1||j===2))continue;
-    let z=cz-66+j*44,x=cx+s*52;
+    let z=cz-66+j*44+(s>0&&j===0?8.8:0),x=cx+s*52;
+    block(x,z,.39,.39,22,0,0,'post');
     shape('post',x,11,z,.18,22,.18,0x676769);
     box(x,22,z,.34,2.45,5.3,0x474447);
     for(let i=0;i<6;i++)box(x-s*.22,22+(i%2)*1.21-.66,z-1.71+Math.floor(i/2)*1.73,.06,1.03,1.57,0xffffe5,0,1,'glow')
  }
  westStand(E,Mats,G,cx,cz);
+ fieldSide(E,Mats,G,R,cx,cz);
  for(let [type,x,z,w,d] of places.courts){
    G.square(x,z,w,d,undefined,0,.03117);
    if(type==='football')for(let side of [-1,1])G.pitch(x,z+side*13.82,49.1,26.64,'soccer',true);
@@ -167,13 +171,11 @@ export function makeCampus(scene,exportGroups=false){
  detailsFromPlan(E,G,A); panoramaDetails(E,M,G);
  E.groupAs('Details');photoDetails(E,M,G,A,terrain);
  E.groupAs('Roads');
- // All 53 digitized polylines are represented. Four junctions around the measured slope are fitted in survey-frame.js.
+ // Model centre lines retain all 53 source paths. Fitted bends are in survey-frame.js.
  for(let [id,road] of Object.entries(R)){
    for(let j=1;j<road.length;j++){
-     if(+id===54&&j===road.length-1||+id===31&&j===2||+id===45&&j===3)continue;
-     const a=road[j-1],b=road[j];if(Math.hypot(b[0]-a[0],b[1]-a[1])<.001)continue;
-     const main=+id===26||+id===1&&j>=10&&j<eastDrive.length+8
-     const diam=main?eastWidth:[1,25,26,33,34,48,49,51].includes(+id)?8.37:5.83;
+     const a=road[j-1],b=road[j],diam=roadSpan(+id,j,road.length)
+     if(!diam||Math.hypot(b[0]-a[0],b[1]-a[1])<.001)continue;
      // The linework includes walks along the sports apron. Preserve the
      // digitised axes, switching the surface on the pedestrian sections.
      const apron=+id===28&&j>1||+id===29||+id===30&&j<=4

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {restaurant,upstairs,westStairs} from './canteen.js'
-import {westLocal,westFlights,onWest} from './west-frame.js'
+import {westLocal,westFlights,onWest,inLampCourt} from './west-frame.js'
 import {rearRoute} from './levels.js'
 import {searchKey,matchesQuery} from './finder.js'
 import {inGlassHall} from './hall-plan.js'
@@ -330,6 +330,7 @@ async function main(){
    else if(p.x>125.17&&p.x<141&&Math.abs(p.z-108.9)<6)zone='二教后门';
    else if(p.x>160&&p.x<191&&Math.abs(p.z-112.9)<7.32)zone='若水溪 · 立行广场台阶';
    else if(nearSpawn?.id)zone=nearSpawn.name;
+   else if(inLampCourt(p.x,p.z))zone=stops[22].name;
    else if(nearest<14)zone=stops[nearId].name;
    else if(streetZone(p.x,p.z))zone=streetZone(p.x,p.z);
    else if(Math.abs(p.x)<35&&p.z>23&&p.z<144)zone='图书馆广场';

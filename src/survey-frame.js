@@ -54,12 +54,38 @@ export function alignRoads(R){
    const top=stepAt(stair.x,stair.start),bottom=stepAt(stair.x,stair.end);
    road[25].splice(-7,7,...[[62,-7.87],[61.94,71.75],[61.6,115.3],[54.66,125.3],[19.31,126.85],[-6,121.83],[-8.6,111.34],[-8.6,-9.6],[-14.86,-8.74]].map(q=>W(...q)));
    road[25].splice(12,8,...descent.slice().reverse());
+   // Trim the old overshoot into the 12/13 lawn at the adjusted road 25 centreline.
+   road[55][0]=W(61.96228,42.18889);
    road[33].splice(-4,4,[88.73,-55.98],[89.64,-49.31],[94.35,-39.81],[100.5,-13],[107.8,18],[111.8,34.9],[122,40.5]);
    road[32]=[[136.16,85.48],[103,85.48],[82,85.48],[73.1,80.58],[44.38,80.58]];
    road[31]=[[195.08,115.4],[194.22,108.9],[159.66,108.9],[136.16,108.9],[136.16,85.48],[134,37.97],[122,40.5],[111.8,34.9],[93,32.46],[56.48,32.95]];
    road[45]=[[197.08,22.68],[194,37.97],[189.31,37.97],[134,37.97]];
    road[44]=[road[44][0],[201,-64],[206,-22],[207,3.6],[197.08,22.68],road[44].at(-1)];
    road[54]=[road[54][0],[181,-75.6],bottom,top];
+   // Leave the tree strip outside the red apron. Move the shared junction
+   // within the gap between 7 and 8, preserving both street connections.
+   road[34][2]=road[37][1]=[340.35,-241.75];
+   // Keep the full carriageway in the gap between parallel housing wings.
+   road[1].splice(-9,2,[613,305.5],[648.1,326.6]);
+   // Keep rounded road edges outside re-traced house corners. Leave all
+   // shared endpoints in place, including the two loops and market stub.
+   road[4].splice(3,2,[751.8,354.2],[763.11,353.96]);
+   road[5].splice(2,3,[663.02,275.76],[670.87,261.91],[689.88,223.17]);
+   road[9].splice(17,3,[750.65,-48.78],[749.77,-60.27],[744.99,-71.96]);
+   road[15].splice(1,3,[803.8,117.15],[793.91,134.77],[777.86,145.5]);
+   road[21][3]=[721.28,-187.74];
+   road[18].splice(-1,1,[826,421],[788.26,419.84]);
+   road[34][9]=road[38][0]=road[39][0]=[421.91,-333.64];
+   road[24][1]=road[25][0]=[611.15,-99.79];
+   road[24][2]=[606.81,-174.58];road[24][3]=[683.91,-187.2];
+   road[35][5]=road[39][1]=[481.95,-345.53];
+   road[35][6]=[495.23,-346.71];road[35][7]=[515.84,-348.83];
+   road[40][1]=road[41][0]=[420.42,-226.15];
+   road[40][2]=[562.58,-257.21];road[40][3]=[572.27,-250.91];road[40][4]=[577.42,-193.8];
+   // The original outline clipped the two south corners of 3 and 5.
+   road[40].splice(-2,2,[568.15,-180.32],[425.92,-152.87]);
+   road[41][1]=road[43][0]=road[40].at(-1);
+   road[42][1]=[514.91,-152.87-(514.91-425.92)*27.45/142.23];
    road[20].splice(6,6,...hospitalDrive);
    road[26]=[...toBoulevard,eastDrive[1]];
    road[27][0]=eastDrive[0];

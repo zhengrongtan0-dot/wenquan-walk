@@ -41,7 +41,7 @@ try{
  let highs=await items.count();assert.ok(highs>=8);await photo('aerial')
  await page.click('#frameFilters button:nth-child(3)')
  assert.equal(await items.count(),8);await photo('class')
- for(let [q,v] of [['路牌',88],['石笼',91],['外国语学院',88],['四教东门',93],['玻璃顶',82],['表盘',83],['志远亭',80],['善思亭',4],['六餐',28],['二教后门',20],['十三号楼',30],['致远亭',80],['六七餐厅',28],['13',12],['01',0],['二教测绘课堂',23],['14号楼',24],['七餐',29],['旧湖',18],['五餐',27]]){
+ for(let [q,v] of [['两排灯',48],['12、13号楼中间',48],['路牌',88],['石笼',91],['外国语学院',88],['四教东门',93],['玻璃顶',82],['表盘',83],['志远亭',80],['善思亭',4],['六餐',28],['二教后门',20],['十三号楼',30],['致远亭',80],['六七餐厅',28],['13',12],['01',0],['二教测绘课堂',23],['14号楼',24],['七餐',29],['旧湖',18],['五餐',27]]){
     await search.fill(q)
     assert.equal(await page.locator('#frameGrid button[value="'+v+'"]').isVisible(),true,q)
     assert.equal(await items.first().getAttribute('value'),String(v),q)

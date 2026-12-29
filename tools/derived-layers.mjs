@@ -6,7 +6,7 @@ import {sideFlight,sideElevation,trellisPath,northCourt} from '../src/dining-pla
 import {smallCourts} from '../src/arts-street.js'
 import {lowShelter} from '../src/timber.js'
 import {plazaSteps,qixue,stepsAlong,smallSteps,secondarySteps,rearRoute} from '../src/levels.js'
-import {westCourts,westFlights,westHeight,westLinks,W,annexShape,annex} from '../src/west-frame.js'
+import {westCourts,westFlights,westHeight,westLinks,W,lampOutline,annexShape,annex} from '../src/west-frame.js'
 import {canteen,diningRise} from '../src/canteen.js'
 import {flight,stair,stepAt as at} from '../src/survey-frame.js'
 import {groundBase} from '../src/land.js'
@@ -75,10 +75,11 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
   layers['23_步道参考点_估放']=points.map(([title,[x,z],y],i)=>feature('Point',EN(x,z),{seq:i+1,title,game_x:num(x),game_z:num(z),base_y:num(y??groundBase(x,z)),basis:'角色位置或景物中心，场景相对高度，平面估放。'}))
   layers['24_西区球场与附房_估放']=[
     ...westCourts.map(([u,v],i)=>outline([[-1,-1],[-1,1],[1,1],[1,-1]].map(([a,b])=>W(u+9.278*a,v+16.151*b)),{seq:i+1,title:'西区球场 '+(i+1),kind:'球场',height_m:0,basis:'参照学生公寓总平面图估放，独立于 ArcMap 球场点位'})),
-    outline(annexShape,{seq:5,title:'餐厅附房',kind:'附房',height_m:annex.h,basis:'参照新餐厅公示及用户照片。暂作单层，未登记为独立教学或住宿楼。'})
+    outline(annexShape,{seq:5,title:'餐厅附房',kind:'附房',height_m:annex.h,basis:'参照新餐厅公示及用户照片。暂作单层，未登记为独立教学或住宿楼。'}),
+    outline(lampOutline,{seq:6,title:'公寓灯廊',kind:'广场',height_m:0,basis:'据同学确认，两排灯所在的广场位于 12、13 号宿舍楼之间。铺地范围和灯距为场景估计。'})
   ]
   layers['25_新增步道与连接线_估放']= [
-    ...westLinks().map(([w,...p],i)=>feature('LineString',p.map(x=>EN(...x)),{seq:i+1,title:'西区接路 '+(i+1),width_m:w,basis:'校内通行衔接，按建筑和平台估设'})),
+    ...westLinks().map(([w,...p],i)=>feature('LineString',p.map(x=>EN(...x)),{seq:i+1,title:i===4?'公寓灯廊步道':'西区接路 '+(i+1),width_m:w,basis:'校内通行衔接，按建筑和平台估设'})),
     feature('LineString',[qixue.door,...rearRoute].map(p=>EN(...p)),{seq:7,title:'二教后门至立行广场',width_m:null,basis:'从二教后门出发，经善思亭旁，直行下阶。路线示意。'})
   ]
   const links=layers['25_新增步道与连接线_估放']
@@ -137,4 +138,3 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
     ...layers['26_楼内落点_场景设计'].map(({properties:q},i)=>[q.seq,q.model,q.title,q.room,q.storey,num(q.base_y),q.game_x,q.game_z,...rooms[i].door.map(num)])
   ])
 }
-

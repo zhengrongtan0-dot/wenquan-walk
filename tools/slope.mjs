@@ -1,6 +1,7 @@
 import {stepAt as at,stepLocal as local,drops,stair,flight,interval,bounds,nodes,data} from '../src/survey-frame.js'
 import {outpatient,bankBounds,stairCut as C,boulevard,hospitalDrive,northBend,toBoulevard} from '../src/arts-plan.js'
 import cdt2d from 'cdt2d'
+import {fieldGrid,residencePads} from './field-ground.mjs'
 import {flights} from '../src/campus-grade.js'
 import {sideFlight as D,sideTread} from '../src/dining-plan.js'
 import fs from 'node:fs'
@@ -51,6 +52,7 @@ for(let z=-310;z<=54;z+=2)for(let x=42;x<359;x+=2){
    if((x>215||z< -106||x<80)&&((z+310)%4||(x-42)%4))continue;
    grid(x,z)
 }
+fieldGrid(grid)
 // Keep long faces of the eastern verge out of the flat lawn.
 for(let z=-30;z<=12;z+=2)for(let x of [217.5,219,220.5,221])grid(x,z)
 for(let x=216;x<=276;x+=2)for(let z of [3,4])grid(x,z)
@@ -103,7 +105,12 @@ for(let lane of [hospitalDrive,northBend,toBoulevard])for(let j=1;j<lane.length;
 for(const p of pads){
   for(let i=0;i<p.p.length;i++){
     let [x,z]=p.p[i],[u,v]=p.p[(i+1)%p.p.length];
-    let n=Math.ceil(Math.hypot(x-u,z-v)/5.8);
+    const len=Math.hypot(x-u,z-v)
+    if(p.id in residencePads)for(let j=0;j<=Math.ceil(len/2.1);j++){
+       const t=j/Math.ceil(len/2.1)
+       for(const s of [-.65,.65])grid(mix(x,u,t)+s*(v-z)/len,mix(z,v,t)-s*(u-x)/len)
+    }
+    let n=Math.ceil(len/5.8);
     for(let j=0;j<n;j++)for(const [dx,dz] of [[0,0],[-5,0],[0,-5],[5,0],[0,5]])grid(mix(x,u,j/n)+dx,mix(z,v,j/n)+dz)
   }
 }

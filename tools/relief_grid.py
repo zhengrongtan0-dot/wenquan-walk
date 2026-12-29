@@ -22,9 +22,13 @@ b.WriteArray(z)
 b.FlushCache()
 b.ComputeStatistics(False)
 b=None
+d=None
+# ArcGIS handoff keeps its overview pyramid in the paired .tif.ovr file.
+d=gdal.Open(str(target),gdal.GA_ReadOnly)
 d.BuildOverviews('AVERAGE',[2,4,8,16])
 d=None
 d=gdal.Open(str(target))
+assert d.GetRasterBand(1).GetOverviewCount()>=4
 check=d.ReadAsArray()
 assert np.array_equal(check,z) and int((check!=-9999).sum())==h['count']
 print(h['nx'],h['ny'],h['count'],np.round(check[check!=-9999].min(),2),np.round(check.max(),2),target.name)

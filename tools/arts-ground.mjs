@@ -22,7 +22,7 @@ export function gardenBed(x,z,h){
  const lane=nearest(x,z,northBend),street=nearest(x,z,toBoulevard)
  const offset=Math.abs(x-F.x)
  const far=smooth(z,-73,-65.6)
- const grade=mix(deck.north,road,Math.min(1,Math.max(0,(z+66.43)/31.96)))
+ const grade=mix(deck.dining,road,Math.min(1,Math.max(0,(z+66.43)/31.96)))
  const ramp=Math.max(grade,F.level-.2184*Math.max(0,-z-29.82))
  // The paved path slants towards the track. The two planting rings and
  // the trellis sit on a single table that is held above the road.
@@ -69,8 +69,8 @@ export function artsGround(x,z,old){
  }
  let bed=x>lip?pad:face
  if(z< -22){
-    bed=mix(bed,deck.north,smooth(z,-35,-71))
-    if(x>431)bed=mix(bed,mix(upper,deck.north,smooth(x,439,539)),smooth(z,-9,-38)*smooth(x,431,444)*smooth(z,-76,-42))
+    bed=mix(bed,deck.dining,smooth(z,-35,-71))
+    if(x>431)bed=mix(bed,mix(upper,deck.dining,smooth(x,439,539)),smooth(z,-9,-38)*smooth(x,431,444)*smooth(z,-76,-42))
  }
  // Across the lower road the masonry is interrupted by a single staircase.
  // Grade the underlay just below the tread tops, including the lead-ins.
@@ -80,11 +80,11 @@ export function artsGround(x,z,old){
  }
  let final=mix(y,bed,smooth(x-q,5.75,7)*smooth(x,546,479)*smooth(z,-87,-48)*smooth(z,461,429))
  if(x>378&&z<22){
-    const base=mix(upper,deck.north+2.15,Math.min(1,Math.max(0,(x-439)/97)))
+    const base=mix(upper,deck.dining+2.15,Math.min(1,Math.max(0,(x-439)/97)))
     final=mix(final,base,smooth(nearest(x,z,hospitalDrive),9.71,4.04))
  }
  if(z<20&&x>335){
-    const grade=mix(deck.north,road,Math.min(1,Math.max(0,(z+66.43)/31.96)))
+    const grade=mix(deck.dining,road,Math.min(1,Math.max(0,(z+66.43)/31.96)))
     const strength=smooth(x,335,344)*smooth(z,19,4)
     final=mix(final,grade,smooth(nearest(x,z,northBend),13.22,5.67)*strength)
     final=mix(final,grade,smooth(nearest(x,z,toBoulevard),6.95,5.62)*strength)

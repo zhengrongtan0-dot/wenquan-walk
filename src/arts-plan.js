@@ -1,4 +1,4 @@
-// Scene metres. Primary footprints live in places.recut / places.extra.
+// Scene metres. The assembled footprints live in sites.js.
 // Sources for this interpretation are listed in 地图资料/建模对照说明.md.
 // Survey data does not extend into this area. Do not treat an elevation here as an absolute Z.
 export const artsOrder=[104,103,102,101,41,40,115,21]

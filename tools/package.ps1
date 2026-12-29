@@ -18,7 +18,7 @@ if($Source){
     $names=@(
         'package.json','package-lock.json','README.md','.gitignore','.gitattributes',
         '文档/README.md','文档/版本记录.md','文档/游玩说明.txt',
-        'src/README.md','tools/README.md','地图资料/建模对照说明.md'
+        'src/README.md','tools/README.md','地图资料/建模对照说明.md','地图资料/楼宇取边记录.json','地图资料/坐标转换.json'
     )
     foreach($folder in 'src','tools'){
         $files=Get-ChildItem -File -Recurse -LiteralPath (Join-Path $project $folder)

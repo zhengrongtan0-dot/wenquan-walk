@@ -2,6 +2,12 @@
 
 [返回首页](../README.md) · [建模依据、坐标换算与数据来源](建模对照说明.md)
 
+**需要规整的楼宇面**　下载[规整矢量 ZIP](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/地图资料/温泉校区_规整矢量.zip)，解压后，将 `Wenquan/楼宇轮廓与入口.lyrx` 拖进 ArcGIS Pro，保留旁边的 `shapefiles` 文件夹。青绿色为重画，蓝灰色为沿用，橙点为入口。打开“调整前的模型”可叠加原先边线，橙色外框表示东门商业楼待复核。
+
+也可以加载 Wenquan.gpkg 或 shapefiles 下的 footprints.shp。两种格式使用 ESRI 102025，坐标单位为米。叠加 before 可以比较调整前的模型，entries 为同坐标下的入口。主库保留原图的 01–03、14–16 层。
+
+[离线逐栋对照页](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/预览/操场与北苑校正对照.html)可按楼号切换视图。[打印核对图](楼宇轮廓核对.pdf)分 3 页标注了全校 75 栋楼的轮廓与主门，按模型号排列，图中各栋单独缩放。[楼宇规整对照表](楼宇规整对照.csv)中有 64 栋重画、11 栋沿用。保持正交角的 footprints 与保持旧转换的 registered 各有用途，核对测点、步道与室内落点时请用主库图层。楼角、门位和场外高度均按模型估计。
+
 **只想看校园布局**　打开 [4 页校园图册](温泉校区图册.pdf)，依次查看全校、实习草坡、二教后门和西区。
 
 | 要做什么 | 打开或下载 |

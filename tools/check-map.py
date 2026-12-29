@@ -13,6 +13,10 @@ for item in layers:
     n=db.execute('select count(*) from "'+name+'"').fetchone()[0]
     assert n==item['count'] and (dim==1)==(item['dimension']=='XYZ') and crs==102025
     report[name]=dict(features=n,z=dim,type=t)
+plaza=db.execute('SELECT title,category,model,game_x,game_z FROM "05_游览点_估放" WHERE site_no=23').fetchone()
+mid=db.execute('SELECT avg(game_x),avg(game_z) FROM "05_游览点_估放" WHERE site_no IN (49,50)').fetchone()
+assert plaza[:2]==('公寓灯廊','广场') and not plaza[2] and all(abs(a-b)<.01 for a,b in zip(mid,plaza[3:]))
+assert db.execute('SELECT kind FROM "24_西区球场与附房_估放" WHERE title=?',('公寓灯廊',)).fetchone()==('广场',)
 faces=dict(db.execute('SELECT name,face_cn FROM "04_模型入口_估放"'))
 for name,want in [('一号教学楼','西'),('行政楼','西'),('行知楼','西'),('行远楼','东'),('四号教学楼','东'),('生科实验楼','东')]:
     assert faces[name]==want,(name,faces[name])

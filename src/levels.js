@@ -2,8 +2,11 @@ import data from './survey.json' with {type:'json'}
 // Preserve both survey datums. Only the *modelled* lower campus is graded
 // against the low point. The relative falls outside the hull are estimates.
 const toe=data.low-data.zero
-export const deck={track:toe,lawn:toe,liberal:toe,plaza:toe-.32,clinic:toe+5.76,
- north:-10.8,dormWest:5.5,homes:-7.4,gate:-1.84}
+// The pitch is a shallow cut. Across the lane, two benches of residences
+// rise above the dining court. These offsets are visual estimates only.
+export const deck={track:toe-1.6,lawn:toe,liberal:toe,plaza:toe-.32,clinic:toe+5.76,
+ dining:-10.8,shops:toe+4.2,frontDorm:toe+5.4,north:toe+8.4,
+ eastDorm:toe+4.6,outerDorm:toe+3.8,dormWest:5.5,homes:-7.4,gate:-1.84}
 // Positive x goes from the rear entrance of the second teaching building toward the square.
 export const plazaSteps={start:160.6,flights:4,risers:18,run:4.68,landing:1.44,drop:-deck.plaza,z:112.9,channel:2.64,lane:5.36}
 const S=plazaSteps;

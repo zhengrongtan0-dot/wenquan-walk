@@ -1,9 +1,10 @@
 import * as T from 'three'
 import {texture,pi} from './engine.js'
-import {nodes,data} from './survey-frame.js'
+import {nodes,data,alignRoads} from './survey-frame.js'
 import {qixue} from './levels.js'
 import layout from './layout.json' with {type:'json'}
-import places from './places.json' with {type:'json'}
+import {sites} from './sites.js'
+import {libraryFootprint} from './library.js'
 
 // A through hallway between the two mapped facade lines. The rooms and exhibit are an interpretation.
 export const inQixue=(x,z)=>x>49.24&&x<125.65&&z>104.81&&z<114.52||
@@ -88,10 +89,10 @@ export function secondFloorHall(E,M,G,A,opening,decorate){
    }
    path(layout.P[1],'#e6eaba','#3e6b53');
    path(layout.P[36],'#94b573');path(layout.P[78],'#94b573');
-   for(let p of Object.values(layout.R))path(p,null,'white',13,false);
-   for(let [id,f] of Object.entries({...layout.P,...places.extra})){
+   for(let p of Object.values(alignRoads(layout.R)))path(p,null,'white',13,false);
+   for(let [id,f] of Object.entries(sites)){
       if([1,36,43,22,78].includes(+id))continue;
-      path(f,id==='38'?'#d64829':id==='7'?'#1e786c':'#d39a6e','#a47753',2)
+      path(id==='7'?libraryFootprint():f,id==='38'?'#d64829':id==='7'?'#1e786c':'#d39a6e','#a47753',2)
    }
    c.lineWidth=6;c.strokeStyle='#db4326';c.beginPath();c.arc(91,127,76,0,pi*2);c.stroke();c.restore();
    c.fillStyle='#245848';c.font='bold 39px Microsoft YaHei';c.fillText('温泉校区',52,98);

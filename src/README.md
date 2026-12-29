@@ -1,5 +1,9 @@
 # 场景与交互源码
 
+[sites.js](sites.js) 将原模型、补充轮廓和[本轮取边结果](footprints.json)合并，入口、楼体、地坪、导航图和 GIS 由同一组索引取形。图书馆裙楼与大学生活动中心的弧墙另从各自的平面模块读取。
+
+操场与北苑的相对高度在 [levels.js](levels.js)，跑道围栏及步道在 [field-side.js](field-side.js)，西侧看台在 [stand.js](stand.js)。[road-span.js](road-span.js) 记录每段路面的宽度。
+
 [返回首页](../README.md) · [构建与测试](../tools/README.md)
 
 从 [main.js](main.js) 开始读。它把校园、角色、地图和相机放进同一场景。[page.html](page.html) 是构建模板，运行时请打开项目根目录的 `奶蛙游新师.html`。

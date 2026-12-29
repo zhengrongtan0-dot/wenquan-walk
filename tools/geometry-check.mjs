@@ -9,9 +9,10 @@ try{
   import {makeCampus,stops} from './src/campus.js'
   import {inBounds} from './src/engine.js'
   import {navigation} from './src/path.js'
+  import {lampCourt,inLampCourt,W} from './src/west-frame.js'
   import {insidePoly} from './src/buildings.js'
   const {E}=makeCampus(new T.Scene())
-  window.world={E,nav:navigation(E),stops,insidePoly,inBounds}
+  window.world={E,nav:navigation(E),stops,insidePoly,inBounds,lampCourt,inLampCourt,W}
  `,resolveDir:process.cwd()},bundle:true,write:false,format:'iife'})).outputFiles[0].text
  await page.addScriptTag({content:js})
  if(issues.length)throw Error(issues.join(' '))
@@ -32,6 +33,26 @@ try{
      entries.push({id:b.id||7,name:b.name,x,z,yaw,y,width,depth,type:b.type,valid})
    }
    E.entries.forEach(entrance);
+   // Locate the plaza independently from the two built entrance centres.
+   const {lampCourt:plaza,inLampCourt,W}=window.world
+   const doors=[2,3,10].map(id=>E.entries.find(e=>e.id===id))
+   const [{x:x1,z:z1},{x:x2,z:z2},ten]=doors,place=stops[22]
+   if(Math.hypot(place.tx-(x1+x2)/2,place.tz-(z1+z2)/2)>.03||!inLampCourt(place.x,place.z))
+     bad.push([22,'lamp court away from 12/13'])
+   const bulbs=E.lights.filter(([x,z])=>inLampCourt(x,z))
+   const same=(x,z,u,v)=>Math.hypot(x-u,z-v)<.04
+   if(bulbs.length!==plaza.rows.length*plaza.stations.length||plaza.rows.length!==2||
+      !E.squares.some(([x,z,w,d])=>same(x,z,place.tx,place.tz)&&w===plaza.w&&d===plaza.d))
+     bad.push([22,'missing plaza or lamp rows'])
+   for(const u of plaza.rows)for(const v of plaza.stations){
+     const [x,z]=W(u,v)
+     if(!bulbs.some(([a,b])=>same(x,z,a,b))||check(x,z,.05)!=='post')bad.push([22,'column',u,v])
+   }
+   for(const [a,b] of [[W(plaza.u,17),W(plaza.u,81)],[plaza.goal,W(...plaza.link)]]){
+     if(!nav.lineClear(...a,...b)||!nav.lineClear(...b,...a))bad.push([22,'crossing',a,b])
+   }
+   const [tx,tz]=[ten.x+Math.sin(ten.yaw)*22,ten.z+Math.cos(ten.yaw)*22]
+   if(E.squares.some(([x,z,w,d])=>same(x,z,tx,tz)&&w>60&&d>35))bad.push([22,'old slab in front of 10'])
    // The alley beside Boya has its own stepped route. A pathfinder detour
    // via the main junction must not hide a blocked stair or a floating tread.
    const garden=[[355.12,16],[355.12,-24],[355.12,-30.06],[357.03,-48.92],[356.89,-67.81],[366.8,-80],[367,-88]]

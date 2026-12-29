@@ -1,3 +1,5 @@
+import {deck} from '../src/levels.js'
+import {H} from '../src/campus-grade.js'
 import {start} from './browser.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -33,7 +35,7 @@ try{
  await page.setViewportSize({width:393,height:808});report.phone=await station(10,0,'phone')
  await page.setViewportSize({width:844,height:390});report.small=await station(44,46,'wide')
  assert.match(report.top,/高 13\.0 m/);assert.match(report.dining,/高 5\.8 m/)
- assert.match(report.via,/低 13\.1 m/);assert.match(report.down,/低 12\.8 m/)
- assert.match(report.phone,/高 20\.5 m/)
+ assert.match(report.via,/低 13\.1 m/);assert(report.down.includes('低 '+(-deck.track).toFixed(1)+' m'))
+ assert(report.phone.includes('高 '+(H.library-deck.track).toFixed(1)+' m'))
  assert.deepEqual(issues,[]);fs.writeFileSync('.work/routesProfile.json',JSON.stringify(report,null,2))
 }finally{await browser.close()}

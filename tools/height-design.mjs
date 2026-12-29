@@ -1,4 +1,5 @@
 import {H} from '../src/campus-grade.js'
+import {sportsDistrict,residences,residencePads} from './field-ground.mjs'
 import {artsGround} from './arts-ground.mjs'
 import {artsPads} from '../src/arts-plan.js'
 import fs from 'node:fs'
@@ -8,7 +9,7 @@ import {local,stepLocal,stair,drops,shoulder,interval,flight,bounds,at,nodes,dat
 const context=JSON.parse(fs.readFileSync('.work/relief.json'))
 const P=JSON.parse(fs.readFileSync('src/layout.json')).P
 import {westLocal,westBase,westFlights,westHeight,worksZone} from '../src/west-frame.js'
-const {extra,recut}=JSON.parse(fs.readFileSync('src/places.json'))
+import {sites} from '../src/sites.js'
 const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t
 const smooth=(v,a,b)=>{const k=clamp((v-a)/(b-a));return k*k*(3-2*k)}
 export function bg(x,z,land=false){
@@ -103,13 +104,13 @@ function core(x,z){
      if(x<100&&z>-21&&z<26)t=0
    }
    if(z< -68){
-      // Playing surface and the bank of basketball courts share a common level.
+      // The larger recreation bench surrounds the separate track cut.
       t=mix(t,-interval,smooth(x,51,85)*smooth(z,-67,-94)*smooth(z,-339,-267));
    }
-   // North dormitories below the administrative axis, with a ramp from the stadium.
+   // Base at the lower dining court, before the northern benches are graded.
    if(z<=-47){
      const eastDorm=smooth(x,332,348);
-     t=mix(t,deck.north,eastDorm*smooth(z,-47,-77))
+     t=mix(t,deck.dining,eastDorm*smooth(z,-47,-77))
    }
    // Road around the foot of the eastern hill, clinic above the market and lower sports grounds.
    const clinic=smooth(x,361,375)*smooth(z,-75,-43)*smooth(x,535,458)*smooth(z,148,80);
@@ -123,19 +124,19 @@ function core(x,z){
 }
 // Surveyed points always take precedence. Use flat pads to keep the remaining roofs, openings and floors level.
 const pads=[];
-for(const [idText,p] of Object.entries({...P,...recut,...extra})){
+for(const [idText,p] of Object.entries(sites)){
  const id=Number(idText);
  if([1,22,36,43,78].includes(id))continue;
  const xs=p.map(v=>v[0]),zs=p.map(v=>v[1]);
  let y=id===2||id===3||id>=10&&id<=15||id===110?deck.dormWest:
      id===107?-interval:id===79?deck.clinic:id>=58&&id<=77||id===114?deck.homes:
-     id>=44&&id<=57||[105,106,109,111,112,113].includes(id)?deck.north:
+     id in residencePads?residencePads[id]:
      id===20||id===21||[40,41,42,101,102,103,104,115].includes(id)?deck.lawn:0;
  if(id in westBase)y=westBase[id];
  if(id in platformById)y=platformById[id];
  if(id in artsPads)y=artsPads[id];
- const a=id===79?6:[4,5].includes(id)?4.18:id===6?3.9:id===38?6.4:6.2,
- b=[4,5,6].includes(id)?7.11:id===79?11:id===108?11.2:15.6;
+ const a=id in residencePads?2.14:id===79?6:[4,5].includes(id)?4.18:id===6?3.9:id===38?6.4:6.2,
+ b=id in residencePads?7.25:[4,5,6].includes(id)?7.11:id===79?11:id===108?11.2:15.6;
  pads.push({p,id,y,a,b,minX:Math.min(...xs)-b,maxX:Math.max(...xs)+b,minZ:Math.min(...zs)-b,maxZ:Math.max(...zs)+b})
 }
 function flat(x,z,y){
@@ -195,6 +196,7 @@ export function height(x,z){
    }
  }
  model=northTerrain(x,z,model,-interval);
+ model=residences(x,z,model);
  model=flat(x,z,model);
  model=finishNorth(x,z,model,-interval);
  // Link the new west compounds uphill of No. 10, then the lower dorms near No. 5.
@@ -222,6 +224,13 @@ export function height(x,z){
  // Lower terrace. The stage, bridges and paving share a single bench. Leave
  // a gentle fall in the verge from the toe of the survey to the stage.
  model=artsGround(x,z,model)
+ model=sportsDistrict(x,z,model)
+ // Hold every corner of each northern foundation, including where a
+ // higher access road passes close to a recessed facade.
+ if(x>341&&x<735&&z< -76&&z> -372)for(const f of pads){
+   if(!(f.id in residencePads)||x<f.minX||x>f.maxX||z<f.minZ||z>f.maxZ)continue
+   model=mix(model,f.y,smooth(-distance(x,z,f.p),2.65,.86))
+ }
  if(x>124&&x<276&&z>0&&z<195){
     const floor=mix(deck.lawn,deck.plaza,smooth(z,4,32)*smooth(z,182,148)*smooth(x,272,250))
     const east=smooth(x,185.03,191.7)
@@ -290,7 +299,7 @@ export function height(x,z){
  let target=bed,weight=smooth(v,73,78.2)*smooth(v,169,153)
  if(s< -half){
     const d=-s-half,t=clamp(.94*d/Math.max(1,z+94+.94*d))
-    target=mix(top,deck.track,t*(.53+.47*t*(3-2*t)))
+    target=mix(top,deck.lawn,t*(.53+.47*t*(3-2*t)))
     target=mix(bed,target,smooth(d,0,1.02))
     weight=smooth(v,77.7-Math.min(18,d*.558),78.1+Math.min(17,d*.88))*smooth(x,62,85)*smooth(v,169,153)*smooth(z,-109,-94)
  }else if(s>half){
@@ -303,7 +312,7 @@ export function height(x,z){
     const measured=mix(top,mix(lo.y,hi.y,along),t)
     const near=mix(top,h,clamp(a/(d+a))*smooth(v,78.8,first.v))
     const start=mix(near,measured,smooth(v,first.v-4,first.v))
-    target=mix(start,mix(top,deck.track,t),smooth(v,last.v,last.v+5.48))
+    target=mix(start,mix(top,deck.lawn,t),smooth(v,last.v,last.v+5.48))
     target=mix(bed,target,smooth(a,0,1.05))
     weight*=smooth(t,1.34,1)*smooth(v,77.8+Math.min(1.47,a*.35),78.2+Math.min(9.42,a*2.48))
     if(a>.15&&(v<first.v||v>last.v))weight*=smooth(d,0,Math.min(2.2,a*.72))

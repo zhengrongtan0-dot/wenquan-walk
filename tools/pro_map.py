@@ -248,6 +248,7 @@ def closeup(n):
     add(dest,25,'街巷 · 估放','FEFCF6',width=8,where='seq<7')
     if west:
         add(dest,24,'西区球场','7FB6AD','619E8C',.87,where='seq<5',labels=('$feature.title',9,'215F56'))
+        add(dest,24,'公寓灯廊','F8DAA0','B87A35',1.04,where='seq=6',labels=('$feature.title',8.4,'684422'))
         add(dest,24,'附房','E8C89F','AE8B66',1.05,where='seq=5',labels=('$feature.title',8.5,'694634'))
     b=add(dest,13,'建筑','DABF90','FFF8DC',1.)
     categories(b,'land_use',build_colors,'FFFDFA',1.16)
@@ -326,7 +327,7 @@ def paper(n,map_,extent,scale):
             word(lay,x+.207,y+.195,k,12.3,'FFFCED',True)
             word(lay,x+1.14,y+.203,name,11.9)
         word(lay,x,8.47,'图层与资料',14.1,bold=True)
-        for i,t in enumerate(['建筑轮廓依据个人 ArcGIS 工程和补充矢量绘制。','名称参考土地利用图、校园实拍及在线全景。','图中食堂旁的原景观湖按现状绘为草地。','部分楼名、位置和分界为推定，仅用于模型对照。']):
+        for i,t in enumerate(['以原图定位，结合卫星底图重绘 64 栋楼。','名称参考土地利用图、校园实拍及在线全景。','操场低于北苑，场外高差按地形关系估计。','部分楼名、位置和分界为推定，仅用于模型对照。']):
             word(lay,x,7.15-.861*i,t,11.42)
     elif n==2:
         word(lay,x,25.21,'从图书馆往田径场下行',21.5,bold=True)
@@ -372,7 +373,7 @@ def paper(n,map_,extent,scale):
         word(lay,x+10.7,14.89,'七餐    2F' if west else '广场方向',11.56,'20594A',True)
         word(lay,x,13.82,'场景楼梯剖面    ·    纵向放大示意    ·    高差为建模估值',10.74,'55776D')
         word(lay,x,12.22,'实机取景',14.6,bold=True)
-        options=[('25','西区二期鸟瞰'),('27','13 号楼窗外初雪'),('29','从六餐上楼'),('30','七餐回看楼梯')] if west else [('05','亭边花架'),('21','下课时分，二教后门'),('22','下行台阶'),('23','双阶与水道')]
+        options=[('25','西区二期鸟瞰'),('49','12、13 号楼之间的公寓灯廊'),('29','从六餐上楼'),('30','七餐回看楼梯')] if west else [('05','亭边花架'),('21','下课时分，二教后门'),('22','下行台阶'),('23','双阶与水道')]
         for i,(number,txt) in enumerate(options):
             y=10.75-i*1.247
             banner(lay,x,y-.474,1.45,.77,'23665A','机位 '+number)

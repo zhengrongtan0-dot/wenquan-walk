@@ -7,7 +7,7 @@ try{
  await load('.work/qa.html');await page.waitForFunction(()=>window.audit&&document.querySelector('#loader').hidden)
  await page.keyboard.press('h')
  const coords=[
-  ['class',128.25,114.33,1.105,-.218],['market',709.96,-145.12,.244,-.054],
+  ['class',132.35,115.51,1.105,-.218],['market',709.96,-145.12,.244,-.054],
   ['west',...W(-29.9,124.25),Math.PI-westAngle,.026],['library',-.515,81.84,0,-.124]]
  let results=[]
  for(let [key,...v] of coords)for(let [label,season,condition,minutes] of [['rain',1,3,935],['snow',3,5,854],['sun',1,0,810]]){

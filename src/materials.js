@@ -140,12 +140,36 @@ export function buildMaterials(E){
           c.strokeRect(138,66,0,80);c.strokeRect(886,66,0,80);c.restore()}
       }else{c.strokeRect(192,66,640,1404);c.strokeRect(192,400,640,736);c.strokeRect(512,400,0,736)}
     }else{
-      rect(0,0,w,h,'#c45d49');
-      for(let i=0;i<9;i++){let pad=15+i*17;c.beginPath();c.roundRect(pad,pad,w-pad*2,h-pad*2,(w-pad*2)/2);c.stroke()}
-      c.fillStyle='#4b9b79';c.beginPath();c.roundRect(154,154,w-308,h-308,358);c.fill();
-      for(let j=0;j<2;j++){c.save();if(j){c.translate(w,h);c.rotate(pi)}
-        for(let i=0;i<8;i++){let xx=23+i*17,yy=865+i*24;rect(xx-8,yy,17,4,'#fff4da');c.fillStyle='#fff4da';c.font='15px sans-serif';c.fillText(8-i,xx-4,yy-4)}
-        rect(15,603,138,4,'#fff4da');c.restore()}
+      // The white lanes are narrow lines on a red apron. Use metres in both
+      // axes, so the bends stay circular on the 101 x 164 m decal.
+      rect(0,0,w,h,'#c45b50')
+      c.save();c.translate(w/2,h/2);c.scale(w/101,h/164)
+      const arc=34.12,inside=36.8,pitch=1.195
+      c.lineWidth=.164
+      for(let i=0;i<=8;i++){
+        const r=inside+i*pitch
+        c.beginPath();c.roundRect(-r,-arc-r,2*r,2*(arc+r),r);c.stroke()
+      }
+      // Red end sectors and the paired dark green run-ups north of the goal.
+      for(const s of [-1,1]){
+         c.save();c.scale(s,1)
+         c.fillStyle='#367462';c.beginPath();c.moveTo(3,-54.5)
+         c.lineTo(5,-66.92);c.quadraticCurveTo(15,-65.95,26.7,-54.5)
+         c.closePath();c.fill()
+         if(s<0)c.scale(1,-1)
+         rect(inside,-arc-.08,pitch*8,.16,'#ffefd6')
+         rect(inside,arc-.08,pitch*8,.16,'#ffefd6')
+         for(let i=0;i<8;i++){
+           let x=inside+i*pitch,y=arc-5-i*3.68
+           rect(x,y,pitch,.145,'#fff5df')
+           c.fillStyle='#fff7e1';c.font='bold 1.12px Arial';c.textAlign='center'
+           c.fillText(i+1,x+pitch/2,y-.45)
+         }
+         c.rotate(pi);rect(47.32,-66.4,.137,33.6,'#f9e6ce')
+         rect(48.36,-66.4,.137,33.6,'#f9e6ce')
+         c.restore()
+      }
+      c.restore()
     }
     noise(c,w,h,12)
   }))

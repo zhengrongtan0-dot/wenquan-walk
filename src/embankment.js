@@ -32,7 +32,7 @@ function vines(E){
 }
 // Tile irregular stone courses without leaving straight seams across the bare
 // sections. U rises up the bank, V follows the kerb.
-function fieldstone(E){
+export function fieldstone(E){
  return E.canvasMat('RunlianFieldstone',()=>texture(768,768,(c,w,h)=>{
    const r=randomizer(1204),n=9,pitch=w/n
    const sites=Array.from({length:n*n},()=>[r()*.97,r()*.96])

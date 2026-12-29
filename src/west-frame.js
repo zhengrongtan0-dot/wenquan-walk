@@ -30,13 +30,25 @@ export const westSources={
    116:'第二套矢量宿舍楼 23 号覆盖范围北半部。按 14、15 号公寓总平面图估放',
    117:'公示名为二期 6 号学生食堂。按 2026 年秋季影像与用户确认的楼层分作一层六餐、二层七餐'
 }
+// The landing centres of 12 and 13 share this axis. The courtyard location
+// follows the student's correction. Lamp spacing and footprint are scenic estimates.
+const cu=(unit12[1][0]+unit12[3][0])/2,cv=49;
+export const lampCourt={
+  u:cu,v:cv,w:31,d:44,rows:[cu-8.32,cu+8.32],stations:[-20,-12,-4,4,12,20].map(v=>v+cv),
+  spawn:W(cu,cv+20.5),goal:W(cu,cv),link:[61.95,cv]
+};
+export function inLampCourt(x,z){
+  const [u,v]=westLocal(x,z);
+  return Math.abs(u-cu)<=lampCourt.w/2&&Math.abs(v-cv)<=lampCourt.d/2
+}
+export const lampOutline=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([a,b])=>W(cu+a*lampCourt.w/2,cv+b*lampCourt.d/2));
 export function westLinks(){
  return [
    [6.66,[-97,268],[-64,269],[-32,245],[4,219],[30,199],[57,185],[63.22,172],[63.22,137],[61.6,115.3]],
    [5.55,[61.6,115.3],[49.5,114.6],[1.1,110.58],[-4.83,105.69],[-10.176,103.61],[-14.86,102.917],[-14.86,60.9],[-14.86,-8.74]],
    [5.23,[-86.72,109.03],[-87.49,33.5],[-88.59,-8.59]],
    [6.48,[-58.59,132.4],[-56.47,190.97],[-50.13,199.05],[-14.81,199.71],[8.29,199.06],[21.62,193.78],[35.49,173.88],[53.542,173.88],[63.22,169]],
-   [5.76,[61.6,44.56],[41.73,46.6],[45.03,63.32],[60.98,67.8]],
+   [4.8,lampCourt.link,[cu+lampCourt.w/2,cv]],
    [4.9,[-15,56.01],[-31.38,55.48],[-39.3,55.22]]
  ].map(([w,...a])=>[w,...a.map(q=>W(...q))])
 }

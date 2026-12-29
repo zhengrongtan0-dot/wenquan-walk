@@ -1,0 +1,458 @@
+{
+ "4": {
+  "mode": "manual",
+  "edges": []
+ },
+ "5": {
+  "mode": "manual",
+  "edges": []
+ },
+ "6": {
+  "mode": "manual",
+  "edges": []
+ },
+ "8": {
+  "mode": "wings",
+  "edges": []
+ },
+ "9": {
+  "mode": "wings",
+  "edges": []
+ },
+ "10": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "11": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "12": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ "13": {
+  "mode": "manual",
+  "edges": []
+ },
+ "14": {
+  "mode": "manual",
+  "edges": []
+ },
+ "15": {
+  "mode": "manual",
+  "edges": []
+ },
+ "19": {
+  "mode": "wings",
+  "edges": []
+ },
+ "20": {
+  "mode": "angled",
+  "edges": []
+ },
+ "37": {
+  "mode": "wings",
+  "edges": []
+ },
+ "38": {
+  "mode": "wings",
+  "edges": []
+ },
+ "39": {
+  "mode": "wings",
+  "edges": []
+ },
+ "40": {
+  "mode": "manual",
+  "edges": []
+ },
+ "41": {
+  "mode": "wings",
+  "edges": []
+ },
+ "42": {
+  "mode": "manual",
+  "edges": []
+ },
+ "44": {
+  "mode": "wings",
+  "edges": []
+ },
+ "45": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "46": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "47": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "48": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "49": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ "50": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "51": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "52": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "53": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "54": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "55": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   0,
+   1
+  ]
+ },
+ "56": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "57": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ "58": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "59": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "60": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "61": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ "62": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "63": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "64": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "65": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "66": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "67": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "68": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "69": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "70": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "71": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "72": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "73": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "74": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "75": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "76": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "77": {
+  "mode": "strip",
+  "edges": [
+   0,
+   1,
+   0,
+   1
+  ]
+ },
+ "101": {
+  "mode": "manual",
+  "edges": []
+ },
+ "102": {
+  "mode": "manual",
+  "edges": []
+ },
+ "103": {
+  "mode": "manual",
+  "edges": []
+ },
+ "104": {
+  "mode": "manual",
+  "edges": []
+ },
+ "105": {
+  "mode": "wings",
+  "edges": []
+ },
+ "106": {
+  "mode": "wings",
+  "edges": []
+ },
+ "109": {
+  "mode": "strip",
+  "edges": [
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "112": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "113": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "114": {
+  "mode": "strip",
+  "edges": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "115": {
+  "mode": "wings",
+  "edges": []
+ }
+}

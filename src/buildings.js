@@ -17,10 +17,10 @@ import {academicWings,academyClock,eastPortals} from './teaching.js'
 import {secondFloorHall} from './qixue.js'
 import {qixue} from './levels.js'
 import {frontage} from './porches.js'
-import layout from './layout.json' with {type:'json'}
+import {sites} from './sites.js'
 import places from './places.json' with {type:'json'}
 import {groundBase} from './land.js'
-export const sites={...layout.P,...places.recut,...places.extra};
+export {sites}
 import {pi,clamp,rand,inBounds} from './engine.js'
 import {roomFixtures} from './interiors.js'
 export const insidePoly=(x,z,P)=>{
@@ -73,7 +73,7 @@ export function vectorBlocks(E,M,A,G){
        let roomW=liberal&&id!==21?11.82:house?11.42:kind==='cafe'||kind==='market'?18:14,roomD=id===79?9.92:house?9.35:kind==='cafe'||kind==='market'?16:14;
        if(entry){roomW=entry.width;roomD=entry.depth}
        if(e.length<roomW+.45)continue;
-       for(let f of entry?[entry.frac]:[...(id===38?[.762]:id===37?[.555]:id===41?[.722]:id===106?[northOpening]:[]),.5,.36,.64,.27,.73]){
+       for(let f of entry?[entry.frac]:[...(id===38?[(qixue.west[1]-e.z)/(e.v-e.z||1)]:id===37?[(148.456-e.z)/(e.v-e.z||1)]:id===41?[.722]:id===106?[northOpening]:[]),.5,.36,.64,.27,.73]){
           if(Math.min(f,1-f)*e.length<roomW/2+.22)continue;
           let a=e.a.sub((f-.5)*e.length,0);
           // Reject a door opening outside the campus, into a neighboring polygon or into the adjacent wing.

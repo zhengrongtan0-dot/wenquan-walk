@@ -1,7 +1,7 @@
 import {pi,texture,TAU} from './engine.js'
 // Reference is the view looking west from the grass pitch. The five gaps are accessible aisles.
 export function westStand(E,M,G,cx,cz){
- const {box,block,shape,line,sign}=E,stone=0xdac6a7,trim=0xffe7c2,brass=0xa17b55,metal=0x596576,blue=0x47769c;
+ const {box,block,shape,line,sign}=E,stone=0xdac6a7,trim=0xffe7c2,brass=0xa17b55,metal=0x596576;
  const emblem=E.canvasMat('体育场圆饰',()=>texture(384,384,(c,w,h)=>{
     c.translate(192,192);c.fillStyle='#414c5a';c.strokeStyle='#efdeb9';
     c.beginPath();c.arc(0,0,186,0,TAU);c.fill();
@@ -40,16 +40,40 @@ export function westStand(E,M,G,cx,cz){
        box(front+.121,1.142,l,.054,1.02,1.26,0x38444a);
        box(front+.153,1.142,l,.028,.97,.048,0x90765c,0,1)
     }
+    const center=Math.abs(dz)<20
     for(let i=7;i<16;i++){
        let x=front-.5-i,y=(i+1)*.321;
-       box(x-.054,y+.118,z,.376,.196,width-.22,(i+~~dz)%3?blue:0x6195b4);
-       box(x-.264,y+.143,z,.104,.291,width-.22,0x4c7398);
-       for(let j=-1;j<=1;j++)box(x-.115,y+.256,z+width*.25*j,.51,.033,.136,0x8eb2c0,0,1)
+       const gold=!center&&(i===9||i===13)
+       const seat=center?0xd94839:gold?0xf0c276:0x4cc2dd
+       const backrest=center?0xc73e34:gold?0xe7b069:0x32acda
+       box(x-.054,y+.118,z,.409,.221,width-.22,seat);
+       box(x-.27,y+.275,z,.112,.483,width-.22,backrest);
+       for(let j=-1;j<=1;j++)box(x-.115,y+.256,z+width*.25*j,.51,.033,.136,0xe2ddd4,0,1)
     }
  }
  const back=cx-69.65;
  box(back,4.27,cz,1.89,8.54,122.6,0xc0a98d);block(back,cz,1.9,122.61,8.61);
  for(let s of [-1,1]){
+    // The two small square stair towers and round side windows are
+    // visible above the paved apron from the sports-ground panorama.
+    const tower=E.area(cx-61.4,cz+s*62.9,s>0?0:pi)
+    tower.box(0,3.36,0,8.24,6.72,8.48,stone)
+    tower.block(0,0,8.24,8.48,6.88)
+    for(let h of [3.54,6.34,6.78])tower.box(0,h,0,8.51,.23,8.77,h>6.6?trim:0xba9876)
+    for(let i=-1;i<=1;i++){
+       const v=i*2.16
+       tower.box(v,1.71,4.252,1.36,2.71,.16,0xa47f5e)
+       tower.box(v,1.73,4.348,1.14,2.47,.08,0x495358)
+       tower.box(v,1.72,4.416,.083,2.51,.061,brass)
+       tower.box(v,5.11,4.26,.795,1.633,.13,0x485058)
+    }
+    for(let t of [-1,1]){
+       const bay=tower.sub(4.121*t,0,pi*t/2)
+       bay.shape('disk',0,4.89,.032,1.23,.14,1.23,trim,0,pi/2)
+       bay.shape('disk',0,4.89,.121,1.015,.128,1.015,0x354950,0,pi/2)
+       bay.box(0,4.89,.201,.077,2.04,.05,brass)
+       bay.box(0,4.89,.201,2.03,.077,.05,brass)
+    }
     const z=cz+s*51.21;
     box(back,8.61,z,2.23,.22,19.9,trim);
     for(let i=0;i<22;i++)box(back,9.13,z+(i-10.5)*.89,.145,1.066,.113,metal,0,1);
@@ -85,7 +109,7 @@ export function westStand(E,M,G,cx,cz){
  box(cx-68.59,9.99,cz,.6,3.55,70.56,0x6b655e);
  for(let i=0;i<48;i++){
     const z=cz+(i-23.5)*1.49;
-    box(cx-60.19,12.66,z,18.29,.24,1.516,i%2?0x9eaeb0:0xb9c2bf);
+    box(cx-60.19,12.66,z,18.29,.24,1.516,i%2?0xe8e6da:0xfaf6e9);
     box(cx-60.23,12.861,z,18.45,.118,.114,0xe0d7c3);
     if(i%2)box(cx-51.1,12.419,z,.18,.685,.104,0xb6ada3,0,1)
  }

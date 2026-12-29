@@ -3,6 +3,7 @@ import {start} from './browser.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
+import {W as westPoint,westAngle,lampCourt} from '../src/west-frame.js'
 import vistas from '../src/vistas.json' with {type:'json'}
 const [version='after',numbers='all',W='1280',custom]=process.argv.slice(2)
 const featured={bArc:'图书馆与活动中心',boEast:'博雅东侧的花架与台阶',boStand:'北苑食堂门前'}
@@ -20,6 +21,7 @@ for(const [k,v] of Object.entries({
  lawn:[235,null,13,.086,-.033,59],cen:[83,null,16,-1.107,-.14,55],
  north:[-106,56,-99,1.24,.40,44],gateIn:[8,null,505,2.66,-.209,49],
  front:[0,null,109,0,-.17,47],square:[-17,null,51,.31,-.132,48],ts:[47,72,-90,-2.596,.481,55],
+ lampCourt:[westPoint(75,lampCourt.v)[0],34,westPoint(75,lampCourt.v)[1],-Math.PI/2-westAngle,.34,58,1,1014,0],
  bArc:[53,65,-161,-2.631,.45,63],bOver:[-94,99,-188,1.968,.562,63],bWalk:[34,null,-93,-1.343,-.229,64],
  boEast:[380,17.6,-23,-1.497,.55,71],boStand:[368,15,-37.6,.25,.395,69],boFly:[383,25.84,-49,0,.533,67],
  ...custom?JSON.parse(fs.readFileSync(custom,'utf8')):{}
@@ -29,7 +31,7 @@ const width=Number(W), height=Math.round(width*9/16)
 const {page,browser,load,issues}=await start(width,height)
 try{
  await page.context().setOffline(true)
- await load(version==='rimold'?'.work/rim-before.html':version==='before'?'.work/refine/before/qa.html':'.work/qa.html')
+ await load(version==='north-old'?'.work/north-before.html':version==='rimold'?'.work/rim-before.html':version==='before'?'.work/refine/before/qa.html':'.work/qa.html')
  await page.waitForFunction(()=>window.audit&&document.querySelector('#loader').hidden,null,{timeout:70000})
  await page.keyboard.press('k')
  await page.evaluate(()=>{const s=document.querySelector('#quality');s.value='fine';s.dispatchEvent(new Event('change'))})

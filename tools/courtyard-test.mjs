@@ -38,6 +38,25 @@ try{
  assert.ok(status.min>=0&&c.every(x=>x[4]>=0))
  assert.ok(status.clear)
  assert.deepEqual(status.blocked,[])
+ await page.keyboard.press('Escape')
+ await page.keyboard.press('m')
+ await page.click('#stampView')
+ await page.fill('#lookup','两排灯')
+ assert.equal(await page.locator('#list button').count(),1)
+ assert.match(await page.locator('#list').innerText(),/公寓灯廊/)
+ await page.click('#vrJump')
+ assert.equal(await page.evaluate(()=>audit.state.panoramaIndex),48)
+ await page.click('#vrWalk')
+ await page.keyboard.press('m')
+ await page.fill('#lookup','公寓灯廊')
+ await page.click('#auto')
+ const stamp=await page.evaluate(()=>{
+    const {p,stops,visited,stepSim}=audit,s=stops[22]
+    for(let i=0;i<60&&audit.state.route;i++)stepSim(.4)
+    return {finished:!audit.state.route,hit:visited.has(s.id),distance:Math.hypot(p.x-s.tx,p.z-s.tz)}
+ })
+ assert.ok(stamp.finished&&stamp.hit&&stamp.distance<3,JSON.stringify(stamp))
+ console.log('PASS lamp court search, view 49, walk and stamp between dorms 12 and 13')
  assert.deepEqual(issues,[])
  console.log('PASS class-change crowd, all-weather capacity, drainage path and service lane')
 }finally{await browser.close()}

@@ -30,7 +30,7 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
       if(shot==='tracks')weather.setOptions({season:3,minutes:894,cover:true,condition:0})
       if(shot==='rain')weather.setOptions({season:1,condition:3,minutes:952,strength:.91})
     }
-    const indoors=['class','library','dining','up','seven'].includes(shot),actorsOn=!['open','class','arches','late','stream','lookout','survey','bird','stand','square','west','snowbank','rain','lapse','seven','climb','five','clock','double','ridge','bank','asphalt','corridor','four','longroad','clinic'].includes(shot);
+    const indoors=['class','library','dining','up','seven'].includes(shot),actorsOn=!['open','class','arches','late','stream','lookout','survey','bird','stand','northbench','square','west','snowbank','rain','lapse','seven','climb','five','clock','double','ridge','bank','asphalt','corridor','four','longroad','clinic'].includes(shot);
     const high=shot==='seven'||shot==='up'?21.03:undefined;
     function vista(id,turn=.14,dist=0,dy=0,drop=0){
        const v=points[id],{xyz:[x,y,z],yaw,pitch}=v,step=(u-(id===20?0:.5))*dist;
@@ -129,6 +129,10 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
     }
     case 'stand':{
        hero(320,-227.5);aim(a(322,319),p.y+a(1.55,2.03),a(-230,-221),211,2.95,a(-158,-162),26.15);break
+    }
+    case 'northbench':{
+       hero(279,-177);
+       aim(a(151,181),a(70,57),a(-37,-31),a(302,325),-14.38,-145,a(52,49));break
     }
     case 'track':{
        const start=1.02,b=life.ball.position;

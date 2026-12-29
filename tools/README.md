@@ -12,6 +12,13 @@
 
 修改地形后，按顺序运行 `node tools/slope.mjs`、`node tools/profile-survey.mjs`、`node tools/profile-north.mjs`、`node tools/profile-east.mjs` 和 `node tools/trace-trails.mjs`。检查脚本直接取角色踩到的地面高度，分别核对实测草坡与长梯、图书馆高地、文科区道路和三条路线。草坡的检验结果保存在 `.work/survey-profile.json`。
 
+## 校舍取边和高差复核
+
+1. 默认构建读取已提交的 `src/footprints.json`，无需在线地图。原项目中如有本次配准的底图，可运行 `node tools/trace-roofs.mjs "底图路径"` 复算。其他影像需先重新配准。底图不随代码分发。
+2. 重新取边后，用 `node tools/slope.mjs` 生成地面，再运行 `node tools/profile-field.mjs`、`node tools/roads-check.mjs --base` 和 `npm run test:all`，分别检查操场平整度、台地地坪、道路纵坡、路面与楼体的间距和全套交互。只在需要重算地面时使用原项目的地形输入。
+3. 运行 `node tools/regular-sites.mjs` 和 `python tools/regular-vectors.py` 生成并重读 GeoPackage、Shapefile 和对照表。需要 Python 的 GDAL 绑定，须先完成 `node tools/geometry-check.mjs --all`。独立包和主库的几何差异见[建模说明](../地图资料/建模对照说明.md)。需要带配色和分级标注的图层组时，在 ArcGIS Pro 的 Python 环境下继续运行 `python tools/regular-layer.py`。它核对各图层引用与数量，把相对路径的 `.lyrx` 加入同一份压缩包。运行 `node tools/footprint-book.mjs` 可从同一份 `.work/orthogonal.json` 生成三页 A3 轮廓核对图。
+4. 留存上个测试构建为 `.work/north-before.html`，用 `node tools/detail-shots.mjs north-old hero,from8,stand,side 1792 tools/field-views.json` 拍摄旧景，再把命令中的 north-old 换为 north-final 拍摄新景。历史地面采样从 .work/north-before.json 读取，缺少时可直接读取仓库中已有对照页的同断面数据。用 `node tools/north-sheet.mjs` 生成，`node tools/north-page-test.mjs` 检查离线页面、宽度和 75 个选择项。
+
 ## 获取项目
 
 安装 Git 和 Git LFS 后运行下面的命令。校园 GLB、Blender 公开版和两段短片共约 1.15 GB。若从 GitHub 下载源码 ZIP，这四个文件可能只包含几行 LFS 指针。
@@ -58,7 +65,7 @@ npm.cmd test
 
 | 输出 | 命令 |
 | --- | --- |
-| 校园和三只角色的 GLB，校园文件约 520 MB | `npm.cmd run models` |
+| 校园和三只角色的 GLB，校园文件约 735 MB | `npm.cmd run models` |
 | 角色 GLB、离线查看器和 21 个动作片段的测试 | `npm.cmd run characters` |
 | 96 张同角度画面、离线景色对照页与交互测试 | `npm.cmd run compare` |
 | 重新拍摄并生成 `文档/游览手册.pdf` | `npm.cmd run guide` |
@@ -80,6 +87,13 @@ npm.cmd run build:qa
 node tools/vista-test.mjs
 node tools/frames.mjs
 npm.cmd run build
+```
+
+如需更新西区广场位置图，在生成全景缩略图后运行以下两条命令。大图从侧路取景，小图取自 31、49 和 63 号机位。
+
+```powershell
+node tools/detail-shots.mjs lamps lampCourt 2112
+node tools/lamp-sheet.mjs
 ```
 
 ## 继续编辑三维模型

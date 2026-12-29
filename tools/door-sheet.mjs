@@ -6,8 +6,7 @@ import {readFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
 const {entries,site}=read('.work/geometry.json')
-const {recut,extra}=read('src/places.json')
-const shapes={...read('src/layout.json').P,...recut,...extra}
+import {sites as shapes} from '../src/sites.js'
 const shots=read('src/vistas.json')
 const paths=[
  [4,'行远楼','第一段长阶上来，往左看。'],

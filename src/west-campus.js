@@ -2,6 +2,7 @@ import {pi,TAU,texture,randomizer} from './engine.js'
 import {groundBase} from './land.js'
 import {W,westAngle,westLocal,westHeight,westBase,westFlights,westCourts,westLinks} from './west-frame.js'
 import {westArea} from './west-detail.js'
+import {lightCourt} from './lamp-court.js'
 import {twinLamp} from './afterclass.js'
 const iron=0x495058,edge=0xddccae,stone=0xa59888;
 const level=(u,v)=>groundBase(...W(u,v));
@@ -154,9 +155,10 @@ export function westCampus(E,M,G){
    walk(38.031,125.687,6.419,17.72);
    walk(-18.404,131.858,10.889,10.412,M.stone);
    walk(.682,133.15,21.11,4.166,M.walk);
-   // Two L-shaped pairs each enclose a green court. Move only along their internal sight lines.
-   for(let cx of [36.11,-41.84]){
-      let shift=cx>0?0:2.14;
+   lightCourt(E,M,G,t,r);
+   // The neighbouring 14/15 pair keeps its garden and twin lamps.
+   {
+      const cx=-41.84,shift=2.14;
       walk(cx,49.26+shift,4.899,60.284);
       walk(cx+8.33,35.24,26.451,3.519);
       walk(cx+8.33,66.8+shift,26.877,3.519);
