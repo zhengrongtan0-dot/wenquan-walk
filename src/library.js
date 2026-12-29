@@ -1,8 +1,8 @@
+import {curvedBays,atrium} from './north-halls.js'
 import * as T from 'three'
 import {texture,randomizer,pi} from './engine.js'
 import {H} from './campus-grade.js'
 import {dressed} from './stonework.js'
-import {roofAir} from './facade-trim.js'
 // A 17-vertex footprint in the second student map includes the curved library wings.
 // The pro map preserves a separate four-corner tower trace. Keep both sources intact.
 export function fanOutline(){
@@ -97,23 +97,8 @@ export function fanLibrary(E,M,G){
  // Solid backing prevents the camera cutting through a curved wall.
  for(let [x,z,w,d] of [[-32,-23,20,33],[33.24,-23,22.36,33],[4.39,-55.66,44.57,44.69],[-30.5,-44,20,33],[38.1,-44,25.72,29],[-50,-40,19,22],[58.05,-39,17.74,15.92]])a.block(x,z,w,d,top)
  E.plans.push({name:'',x:4,z:-44,w:137,d:76,points:poly,yaw:0,kind:'library',color:'#cfaa84'})
- // Recessed atrium behind the main tower. Roof clerestory with transverse north-light ribs.
- let rafter=a.sub(4.31,-55.64)
- rafter.box(0,13.825,0,43.92,.698,41.42,0xbaa898)
- for(let s of [-1,1]){
-   rafter.box(s*21.42,14.281,0,.58,.517,41.83,0xf1dcba)
-   rafter.box(0,14.281,s*20.46,42.44,.519,.54,0xf1dcba)
-   for(let k=0;k<4;k++){
-     const x=s*6.2,z=-13.45+9*k
-     rafter.shape('box',x,15.43,z,12.561,.151,8.72,k%2?0x427087:0x486c80,0,0,-s*.178)
-     for(let j=0;j<4;j++)rafter.shape('box',x,15.535,z-4.45+2.235*j,12.66,.082,.122,0xc0d0c7,0,0,-s*.178)
-   }
-   for(let j=1;j<=5;j++)rafter.box(s*2.49*j,16.726-j*.448,0,.112,.128,36.15,0x9db2b0)
-   roofAir(rafter,16.65*s,9,14.2,3)
-   roofAir(rafter,16.65*s,-9,14.2,3)
-   for(let j=0;j<4;j++)roofAir(a,4+s*(32+j*5.78),-34.2-j*1.764,top,2)
- }
- rafter.box(0,16.613,0,.32,.251,36.22,0xedebd3)
+ atrium(E,M,a,top)
+ curvedBays(E,M,G)
  for(let s of [-1,1]){
     const w=s>0?22.5:22.49
     let b=a.sub(s*33.23,-5.96)

@@ -1,3 +1,5 @@
+import {activityOutline} from '../src/hall-plan.js'
+import {gardenRoute} from '../src/dining-plan.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const input=JSON.parse(fs.readFileSync('.work/second-aligned.json','utf8'))
@@ -6,7 +8,7 @@ const src={
   105:['宿舍楼',10,'用地名称暂依土地利用图，轮廓参照第二份矢量。分类与作业图层有分歧'],
   106:['食堂',1,'食堂与宿舍、家属院重复面只选食堂'],
   107:['室外运动场',0,'按用地图和球场点位估放，保留两片排球场'],
-  108:['大学生活动中心',0,'依据第二份矢量轮廓修订活动中心及弯道'],
+  108:['大学生活动中心',0,'依据第二份矢量轮廓修订活动中心及弯道，北侧弧面参照近照和全景拟合'],
   110:['宿舍楼',23,'西区新识别的宿舍地块，楼号待核'],
   111:['宿舍楼',8,'北苑宿舍补翼，实际归属待核'],
   112:['宿舍楼',5,'北苑宿舍补翼，实际归属待核'],
@@ -16,6 +18,7 @@ const src={
 for(const [id,[k,j]] of Object.entries(src)){
    places.extra[id]=id==107?[[174,-227],[203,-227],[203,-185],[174,-185]]:input[k][j].map(q=>q.map(n=>+n.toFixed(2)))
 }
+places.extra[108]=activityOutline()
 places.uses={...places.uses,110:'西区公寓',111:'北苑西侧公寓',112:'北苑东侧公寓北翼',113:'北苑东侧公寓南翼',114:'家属区南楼'}
 // Split the two joined wings only in the modeled layer. The primary FID 40 remains intact.
 const raw40=JSON.parse(fs.readFileSync('src/layout.json','utf8')).P[40]
@@ -58,7 +61,7 @@ places.links=[
  [52,5.83,...from(52),[-107,-186]],
  [53,5.8,...from(53)],
  [54,5.8,...from(54)],
- [63,5.8,[369,24],[355,22],[356,-47],[357,-68]],
+ gardenRoute,
  [69,5.48,[362,430],[319,429],[296,431],[278,459]],
  [70,5.48,...from(70)],
  [73,4.81,[197.08,22.68],[192.5,115.7]],

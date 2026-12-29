@@ -1,6 +1,7 @@
 // Reconstruct the section in local metres. The exposed retaining slope, its
 // planted crest, the stairs and the clinic forecourt are distinct surfaces.
 // The measured library TIN is elsewhere and is never changed by this function.
+import {sideFlight as F,sideElevation} from '../src/dining-plan.js'
 import {deck} from '../src/levels.js'
 import {bankBounds,boulevard,hospitalDrive,northBend,toBoulevard,clinicLocal,stairCut as S,clinicStep} from '../src/arts-plan.js'
 import {mix,smooth} from '../src/campus-grade.js'
@@ -13,6 +14,36 @@ function nearest(x,z,line){
     best=Math.min(best,Math.hypot(x-mix(a,c,t),z-mix(b,d,t)))
  }
  return best
+}
+// The lower service court runs below a separate paved terrace surrounded by a
+// dry-stone wall. Keep the red walk, the high lawn and the through road distinct.
+export function gardenBed(x,z,h){
+ if(x<=345||x>=381||z<=-73||z>=0)return h
+ const lane=nearest(x,z,northBend),street=nearest(x,z,toBoulevard)
+ const offset=Math.abs(x-F.x)
+ const far=smooth(z,-73,-65.6)
+ const grade=mix(deck.north,road,Math.min(1,Math.max(0,(z+66.43)/31.96)))
+ const ramp=Math.max(grade,F.level-.2184*Math.max(0,-z-29.82))
+ // The paved path slants towards the track. The two planting rings and
+ // the trellis sit on a single table that is held above the road.
+ const crest=mix(ramp,F.level,smooth(x,359.22,362.89)*smooth(z,-52.5,-36.38))
+ const cut=smooth(x,351.75,352.21)*smooth(z,-17.72,-19.55)*smooth(x,381,377)
+ const flank=smooth(x,351.75,352.21)*smooth(x,379,372.61)*smooth(z,-17.48,-20.88)
+ const field=Math.max(cut,flank)
+ const emb=smooth(street,6.84,10.6)*smooth(lane,5.04,10.67)
+ const lower=smooth(x,346.55,347.63)*smooth(x,351.89,351.68)*smooth(z,-32.1,-31.43)
+ const upper=smooth(z,-31.42,-31.94)*smooth(x,348.68,350.68)*smooth(x,357.58,355.2)
+ let y=mix(h,road,lower)
+ const pad=Math.max(field*(1-lower),upper)
+ y=mix(y,crest,pad*emb*far)
+ // The descent rejoins the north lane without a dip at the kerb.
+ y=mix(y,ramp,smooth(x,351.34,353)*smooth(x,362.39,359.91)*smooth(z,-68,-61)*smooth(z,-40,-45))
+ if(offset<F.width/2+.98&&z>F.end-2.3&&z<F.z+.82){
+   const weight=smooth(offset,F.width/2+.605,F.width/2+.16)*smooth(z,F.end-2.25,F.end-.05)*smooth(z,F.z+.78,F.z+.21)
+   const recess=.144*smooth(z,F.end,F.end+.59)*smooth(z,F.z,F.z-.56)
+   y=mix(y,sideElevation(z,false)-recess,weight)
+ }
+ return y
 }
 export function artsGround(x,z,old){
  if(x<156||x>546||z< -89||z>487)return old
@@ -64,5 +95,5 @@ export function artsGround(x,z,old){
     const recess=.155*smooth(u,S.low-.81,S.low+.68)*smooth(u,S.high+.04,S.high-1.31)
     return mix(final,clinicStep(u,false)-recess,smooth(Math.abs(v-S.v),2.36,2.01))
  }
- return final
+ return gardenBed(x,z,final)
 }

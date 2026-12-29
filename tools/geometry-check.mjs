@@ -32,6 +32,11 @@ try{
      entries.push({id:b.id||7,name:b.name,x,z,yaw,y,width,depth,type:b.type,valid})
    }
    E.entries.forEach(entrance);
+   // The alley beside Boya has its own stepped route. A pathfinder detour
+   // via the main junction must not hide a blocked stair or a floating tread.
+   const garden=[[355.12,16],[355.12,-24],[355.12,-30.06],[357.03,-48.92],[356.89,-67.81],[366.8,-80],[367,-88]]
+   for(let j=1;j<garden.length;j++)if(!nav.lineClear(...garden[j-1],...garden[j])||
+       !nav.lineClear(...garden[j],...garden[j-1]))bad.push([42,'博雅东侧步道',j])
    for(let s of stops){
       let q=check(s.x,s.z,.48,s.yHint),v=check(s.tx,s.tz,.48,s.yHint),b=E.plans.find(b=>b.points&&(insidePoly(s.x,s.z,b.points)||insidePoly(s.tx,s.tz,b.points)));
       if((s.dining?b?.id!==117:!!b)||q||v||!nav.lineClear(s.x,s.z,s.tx,s.tz,s.yHint,s.yHint))obstacles.push([s.name,b?.id,q,v]);

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {sideHeight} from './dining-plan.js'
 import {clinicHeight} from './arts-plan.js'
 import {terracesAt,stairLevel} from './campus-grade.js'
 import {at,local,data,stair,flight,interval,nodes,bounds} from './survey-frame.js'
@@ -39,6 +40,7 @@ function terrain(x,z,real=false){
 export function measured(x,z){return (x>=107&&x<=201&&z>=-61&&z<=35)?terrain(x,z,true):null}
 export function groundBase(x,z){
    if(!fieldTest(x,z))return 0;
+   if(x>351&&x<359&&z> -21&&z< -5){const hall=sideHeight(x,z);if(hall!==null)return hall}
    const clinic=clinicHeight(x,z);if(clinic!==null)return clinic;
    const axial=terracesAt(x,z);if(axial)return stairLevel(axial,z);
    if(x< -427&&z< -181&&z> -400){

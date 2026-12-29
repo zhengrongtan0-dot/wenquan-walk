@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import vistas from '../src/vistas.json' with {type:'json'}
 const [version='after',numbers='all',W='1280',custom]=process.argv.slice(2)
+const featured={bArc:'图书馆与活动中心',boEast:'博雅东侧的花架与台阶',boStand:'北苑食堂门前'}
 const dest='.work/refine/'+version
 fs.mkdirSync(dest,{recursive:true})
 const shots=new Map(vistas.map(({name,xyz,yaw,pitch,fov},i)=>[String(i+1),[...xyz,yaw,pitch,fov]]))
@@ -19,9 +20,11 @@ for(const [k,v] of Object.entries({
  lawn:[235,null,13,.086,-.033,59],cen:[83,null,16,-1.107,-.14,55],
  north:[-106,56,-99,1.24,.40,44],gateIn:[8,null,505,2.66,-.209,49],
  front:[0,null,109,0,-.17,47],square:[-17,null,51,.31,-.132,48],ts:[47,72,-90,-2.596,.481,55],
+ bArc:[53,65,-161,-2.631,.45,63],bOver:[-94,99,-188,1.968,.562,63],bWalk:[34,null,-93,-1.343,-.229,64],
+ boEast:[380,17.6,-23,-1.497,.55,71],boStand:[368,15,-37.6,.25,.395,69],boFly:[383,25.84,-49,0,.533,67],
  ...custom?JSON.parse(fs.readFileSync(custom,'utf8')):{}
 }))shots.set(k,v)
-const set=numbers==='all'?[...shots.keys()]:numbers.split(',')
+const set=numbers==='featured'?Object.keys(featured):numbers==='all'?[...shots.keys()]:numbers.split(',')
 const width=Number(W), height=Math.round(width*9/16)
 const {page,browser,load,issues}=await start(width,height)
 try{
@@ -51,6 +54,7 @@ try{
    const m=await sharp(buf).metadata()
    assert.equal(m.width,width)
    fs.writeFileSync(p,buf)
+   if(numbers==='featured'&&version==='after')fs.copyFileSync(p,'预览/'+featured[id]+'.jpg')
    rec.push({id,pos,stats})
    if(rec.length%10===0||id===set.at(-1))console.log(version,rec.length,id,stats)
  }

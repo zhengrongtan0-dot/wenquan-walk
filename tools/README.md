@@ -4,7 +4,7 @@
 
 以下命令从仓库根目录运行。开发环境使用 Node.js 24、npm 11 和 PowerShell 7。只想游玩时，直接[下载随身版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/奶蛙游新师_随身版.zip)即可。
 
-运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 80 个机位的总览图和重点场景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
+运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 80 个机位的总览图和重点场景。运行 `npm run build:qa` 和 `node tools/detail-shots.mjs after featured 1680` 可重拍图书馆北侧、博雅和北苑三张外景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
 
 ## 获取项目
 
@@ -21,6 +21,8 @@ git lfs fsck
 只改网页时，可在克隆前设置 `$env:GIT_LFS_SKIP_SMUDGE = '1'`，克隆后移除该环境变量并跳过最后两条 LFS 命令。需要模型或视频时再执行 `git lfs pull`。
 
 ## 外景与路线检查
+
+- `node tools/profile-north.mjs` 从游戏地表复核两个长阶、行远和行知楼前停车平台、连桥净高、五餐到操场的坡向和博雅东侧步梯。一般测试只读 `src/terrace.json`，无需本地 GIS 原始数据。
 
 - `node tools/profile-east.mjs` 采样文科楼前柏油路高程，并从文八门口向校医院各段屋顶做地形遮挡检查。仅读取已生成的模型地面。
 - `node tools/trace-trails.mjs` 检查三条精选路线的转点、碰撞和台阶，输出模型剖面。

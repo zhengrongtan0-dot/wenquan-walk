@@ -1,3 +1,4 @@
+import {towerNorth} from './north-halls.js'
 import {fanLibrary,libraryLantern} from './library.js'
 import {southGate} from './entrance.js'
 import {headerArch,windowTrim,roofAir} from './facade-trim.js'
@@ -13,7 +14,7 @@ export function architecture(E,M,G){
    const r=Math.max(1,Math.round(h/3.94)),n=Math.max(1,Math.round(w/3.56)),m=Math.max(1,Math.round(d/3.8));
    const mat=M.facade(style);
    if(front)a.panel(0,y+h*.5,d*.5+.012,w,h,0,mat,n/4,r/4);
-   a.panel(0,y+h*.5,-d*.5-.012,w,h,pi,mat,n/4,r/4);
+   if(front)a.panel(0,y+h*.5,-d*.5-.012,w,h,pi,mat,n/4,r/4);
    for(let s of [-1,1])a.panel(s*(w*.5+.012),y+h*.5,0,d,h,s*pi*.5,mat,m/4,r/4)
  }
  function flat(a,x,z,w,d,h,style='normal',color=cream,solid=true){
@@ -216,6 +217,7 @@ export function architecture(E,M,G){
       }
    }
    libraryLantern(E,M,a)
+   towerNorth(E,M,a)
    a.panel(0,42.62,17.553,36,2.94,0,M.facade('atrium'),2.5,.25);
    a.box(0,42.63,18.38,7.19,7.17,1.52,trim);
    a.panel(0,42.63,19.213,5.68,5.89,0,M.facade('atrium'),.51,.51);

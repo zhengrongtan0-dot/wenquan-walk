@@ -1,3 +1,6 @@
+import {hallIds,hallTop,northOpening} from './dining-plan.js'
+import {hallWall,finishHalls} from './dining-halls.js'
+import {activityWall,labWall,labRoof} from './north-halls.js'
 import {isArts,clinicYaw,artsNumber} from './arts-plan.js'
 import {artsFacade,artsWall} from './arts-facades.js'
 import {clinicCourt,clinicWall} from './clinic.js'
@@ -24,7 +27,7 @@ export const insidePoly=(x,z,P)=>{
 }
 const types={
   2:['dorm',6,westAngle],3:['dorm',6,westAngle+pi],110:['dorm',6,westAngle+pi],116:['dorm',6,westAngle],117:['cafe',2,westAngle+pi],
-  4:['lab',5],5:['lab',5],6:['lecture',4],8:['classroom',5,0,true],9:['lab',4],
+  4:['lab',5],5:['lab',5],6:['lecture',4],8:['classroom',5,0,true],9:['lab',5],
   13:['cafe',3],14:['market',3],15:['hall',3],
   19:['hall',6,0,true],20:['hall',4,pi],21:['classroom',4],
   37:['classroom',5,pi/2,true],38:['classroom',5,-pi/2,true],39:['classroom',5,0,true],
@@ -43,7 +46,7 @@ export function vectorBlocks(E,M,A,G){
    E.groupAs((id>=100?'S':'B')+String(id).padStart(3,'0'));
    if(id===117){diningHall(E,M,G,A,points);continue}
    let [name,kind,nFloors,want=0,arches=false]=axisNames[id]||['家属区','housing',17+id%4];
-   const liberal=isArts(id);
+   const liberal=isArts(id),dining=hallIds.includes(id);
    if(liberal)want=pi/2;
    if(id===79)want=clinicYaw-pi/2;
    const dorm=kind==='dorm',house=kind==='housing',fw=kind==='market'?'atrium':dorm?'dorm':house?'wing':liberal||[4,5,8,39].includes(id)?'faculty':'normal';
@@ -53,7 +56,7 @@ export function vectorBlocks(E,M,A,G){
    let poly=area>0?points.slice().reverse():points;
    const X=points.map(p=>p[0]),Z=points.map(p=>p[1]),left=Math.min(...X),top=Math.min(...Z),w=Math.max(...X)-left,d=Math.max(...Z)-top;
    const centerX=left+w/2,centerZ=top+d/2,datum=groundBase(centerX,centerZ);
-   E.plans.push({id,name,points,x:centerX,z:centerZ,w,d,kind,nFloors,modelHeight:westRoof[id]??(special?23.46:id===21?31.84:h),derived:id>=100,color:colorByKind[kind],yaw:0});
+   E.plans.push({id,name,points,x:centerX,z:centerZ,w,d,kind,nFloors,modelHeight:westRoof[id]??(dining?hallTop:special?23.46:id===21?31.84:id===108?18.33:h),derived:id>=100,color:colorByKind[kind],yaw:0});
    const edges=poly.map(([x,z],i)=>{
      let [u,v]=poly[(i+1)%poly.length],ang=Math.atan2(z-v,u-x),length=Math.hypot(u-x,v-z);
      let a=E.anchored((x+u)*.5,(z+v)*.5,ang,datum);return {x,z,u,v,ang,length,a,i}
@@ -64,7 +67,7 @@ export function vectorBlocks(E,M,A,G){
      search:for(let e of preference){
        let roomW=liberal&&id!==21?11.82:house?11.42:kind==='cafe'||kind==='market'?18:14,roomD=id===79?9.92:house?9.35:kind==='cafe'||kind==='market'?16:14;
        if(e.length<roomW+.45)continue;
-       for(let f of [...(id===38?[.762]:id===37?[.555]:id===41?[.722]:[]),.5,.36,.64,.27,.73]){
+       for(let f of [...(id===38?[.762]:id===37?[.555]:id===41?[.722]:id===106?[northOpening]:[]),.5,.36,.64,.27,.73]){
           if(Math.min(f,1-f)*e.length<roomW/2+.22)continue;
           let a=e.a.sub((f-.5)*e.length,0);
           // Reject a door opening outside the campus, into a neighboring polygon or into the adjacent wing.
@@ -87,7 +90,7 @@ export function vectorBlocks(E,M,A,G){
       const geo=new T.ShapeGeometry(new T.Shape(ring));geo.rotateX(-pi/2);geo.translate(0,height+datum,0);
       const part=new T.Mesh(geo,new T.MeshLambertMaterial({color,side:T.DoubleSide}));part.name='GIS_'+k+'_roof';part.userData.owner=(id>=100?'S':'B')+String(id).padStart(3,'0');part.castShadow=part.receiveShadow=true;E.world.add(part)
    }
-   cap(westNums[id]?h-.62:special?4.554:h-.13,house?0x928a83:liberal?(artsNumber(id)>4?0xc6c6be:0x74b4a8):0x8a8380);
+   cap(westNums[id]?h-.62:special?4.554:h-.13,house?0x928a83:id===108?0x514c4a:dining?0x928f8c:liberal?(artsNumber(id)>4?0xc6c6be:0x74b4a8):0x8a8380);
    if((liberal||dorm||house)&&!westNums[id]){
       // Raised parapets, vents and strips of metal roofing inset from each traced edge.
       for(const {length:L,a} of edges){
@@ -116,7 +119,10 @@ export function vectorBlocks(E,M,A,G){
       }
    }
    for(let e of edges){
+      if(dining){hallWall(E,M,e,door,id,h);continue}
       if(liberal){artsWall(E,M,e,door,id,h);continue}
+      if(id===9){labWall(E,M,e,door,h);continue}
+      if(id===108){activityWall(E,M,e,door,h);continue}
       if(id===79){clinicWall(E,M,e,door,h);continue}
       if(westNums[id]){dormSide(E,M,e,door,id,h);continue}
       const {length:L,a,ang}=e,short=dorm&&L<33,main=e===door?.edge;
@@ -191,7 +197,7 @@ export function vectorBlocks(E,M,A,G){
        }
        a.box(3.336*s,1.86,-.02,1.881,3.64,.171,0x45616c);
        a.block(3.31*s,0,2.1,.46,3.7);
-       if(id===79||liberal)continue
+       if(id===79||liberal||dining)continue
        a.box(5.34*s,2.19,1.67,.48,4.41,.48,0xfce4b7);a.block(5.34*s,1.67,.55,.55,4.5);
        a.box(5.34*s,.352,1.67,.72,.69,.67,0xb1987f)
      }
@@ -206,17 +212,19 @@ export function vectorBlocks(E,M,A,G){
      E.decal(u,.057,v,rw,rd,M.indoor,rw/5,rd/5,ang);
      decorate(a,kind,rw,rd,4.52,name);
      }
-     if(id!==79&&!liberal){
+     if(id!==79&&!liberal&&!dining){
      a.box(0,4.43,.96,11.79,.28,2.66,0xf4dcb0);a.box(0,4.62,.98,11.99,.16,2.71,0x905c43);
      a.block(0,1,12,2.72,.47,4.22);
      if(!liberal&&!house&&!special&&!westNums[id])a.sign(name,0,4.83,2.383,Math.max(7.3,name.length*1.22),1.47,0,'#ffefb8',kind==='cafe'?'#1e5d51':kind==='lab'?'#244763':'#823e2a');
      else if(house)a.sign('家 属 区',0,4.28,2.385,4.09,.83,0,'#fffbe4','#455968');
      }
      if(id===79)clinicCourt(E,M,G,door,h);
+     else if(dining)finishHalls(E,M,G,id,door,h);
      else if(special)academicWings(E,M,A,id,door,h);
      else if(westNums[id])dormRoof(E,M,id,door);
      else if(liberal)artsFacade(E,M,G,id,door,h,nFloors,edges);
      else frontage(E,M,G,door,id,kind,h,nFloors);
+     if(id===9)labRoof(E,M,G,h);
      if(id===21)academyClock(E,M);
      if(id===38||id===5)eastPortals(E,M,A,id);
      if(id===39){

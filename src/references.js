@@ -1,3 +1,4 @@
+import {activityRoof} from './north-halls.js'
 import {pi,TAU} from './engine.js'
 import places from './places.json' with {type:'json'}
 
@@ -28,19 +29,7 @@ export function detailsFromPlan(E,G,A){
  E.squares.push([px,pz,8.1,8.1,pi*.25,'#68b2be']);
  f.block(0,0,6.55,6.55,.62);
  E.groupAs('S108');
- // Rounded gallery roof, following the long axis of the activity-centre outline.
- const hall=area(7.06,-147,-.009);
- for(let i=0;i<22;i++){
-    const a=(i/22-.5)*2.22,b=(i/22-.5+1/22)*2.22;
-    let x=16*Math.sin(a),y=6.94*Math.cos(a),u=16*Math.sin(b),v=6.94*Math.cos(b);
-    hall.shape('box',(x+u)*.5,10.87+(y+v)*.5,0,Math.hypot(x-u,y-v)+.025,.13,79.11,i%3===1?0x486b81:0x517b93,0,0,Math.atan2(v-y,u-x));
-    hall.box(x,10.97+y,0,.136,.17,79.4,0xc3cdd2);
-    for(let z of [-39.5,39.5]){
-       let h=Math.max(.13,10.83+(y+v)*.5-13.1);
-       hall.box((x+u)*.5,13.16+.5*h,z,u-x+.045,h,.14,0x80a5ac);
-       hall.line(x,11.04+y,z,u,11.04+v,z,.142,0xf9ead0,0)
-    }
- }
+ activityRoof(E)
  E.groupAs('B007');
  // Two points labelled as milk-tea outlets. Shop fittings, dimensions and signage are illustrative.
  const cup=(a,x,y,z,color)=>{

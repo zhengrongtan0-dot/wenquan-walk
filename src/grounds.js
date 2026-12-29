@@ -27,7 +27,7 @@ export function grounds(E,M){
    if(lane&&width>=7.65&&d>5.32){
       const gap=width>=10?0:Math.min(6.5,d*.24)
       decal(x,h+.006,z,.146,d-gap,M.paint,1,1,angle,0xeac24f)
-   }else if(lane)for(let i=-d/2+8;i<d/2-5;i+=6){
+   }else if(lane&&type!=='ridge')for(let i=-d/2+8;i<d/2-5;i+=6){
      const [u,v]=a.at(0,i);decal(u,h+.004,v,.13,2.8,M.paint,1,1,angle,0xeac759,1)
    }
  }

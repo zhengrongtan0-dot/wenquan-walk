@@ -2,6 +2,7 @@ import {at,local,stair,flight,interval,bounds,nodes,data} from '../src/survey-fr
 import {outpatient,bankBounds,stairCut as C,boulevard,hospitalDrive,northBend,toBoulevard} from '../src/arts-plan.js'
 import cdt2d from 'cdt2d'
 import {flights} from '../src/campus-grade.js'
+import {sideFlight as D,sideTread} from '../src/dining-plan.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const [x1,z1,x2,z2]=bounds
@@ -54,11 +55,16 @@ for(let z=18;z<=178;z+=2)for(let x=110;x<=210;x+=2)grid(x,z)
 for(let z=-96;z<=114;z+=3)for(let x=345;x<=481;x+=3)grid(x,z)
 for(let z=-55;z<45;z+=1)for(let x=90;x<131;x+=1)grid(x,z)
 for(let z=-103;z<-52;z+=2)for(let x=-64;x<96;x+=2)grid(x,z)
+for(let z=-100;z<=-44;z++)for(let x=19;x<=103;x++)grid(x,z)
 // Keep the edges of axial treads and the crown of the high road distinct.
 for(let z=-316;z<=108;z+=4)for(let x=-244;x<143;x+=4)grid(x,z)
 for(let z=-262;z<=-176;z+=2)for(let x=-150;x<=149;x+=3)grid(x,z)
 for(let z=-113;z<=-78;z+=2)for(let x=-115;x<66;x+=3)grid(x,z)
 for(let z=29;z<=90;z+=2)for(let x=-122;x<134;x+=3)grid(x,z)
+// Double rows keep triangles from cutting either end of the level apron.
+for(let z of [flights[1].z,flights[1].z+.24,flights[0].end-.24,flights[0].end])
+ for(let i=-221;i<=221;i++)grid(i*.15,z)
+for(let z=45.7;z<=77;z+=1.1)for(let x of [-33.26,33.26])grid(x,z)
 for(const f of flights){
  for(let x of [f.x-f.w/2-1.5,f.x-f.w/2-.47,f.x-f.w/2,f.x,f.x+f.w/2,f.x+f.w/2+.47,f.x+f.w/2+1.5]){
     for(let t=-1;t<=f.n+1;t++){
@@ -82,6 +88,10 @@ for(let i=-5;i<C.count+6;i++){
    grid(...outpatient(u,v+C.v))
 }
 for(let u=-12;u<33;u+=2.65)for(let v=-3;v<76;v+=2.1)grid(...outpatient(u,v))
+for(let z=-70;z<5;z+=1.2)for(let x=343;x<382;x+=1.2)grid(x,z)
+for(let z=-44;z< -5;z+=.483)for(let x of [351.68,351.754,352.22,352.293,357.997,358.25,358.64])grid(x,z)
+for(let z of [-37.17,-32.1,-31.425,-34.33,-33.5,-32.4,-23.2,-21.71,-21.23,-20.96,-20.24,-19.9,D.end,D.z,-5.7,...Array.from({length:18},(_,i)=>sideTread(i))])
+ for(let x of [350,351.66,352.008,352.22,353,D.x,357.6,358.03,358.42,359,360.5,364,368,371,372.49,373.2])grid(x,z)
 for(let lane of [hospitalDrive,northBend,toBoulevard])for(let j=1;j<lane.length;j++){
  const [x,z]=lane[j-1],[u,v]=lane[j],l=Math.hypot(u-x,v-z)
  for(let i=0;i<l;i+=1.47)for(let o of [-5.8,-3.49,-1.4,0,1.4,3.49,5.8])

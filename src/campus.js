@@ -54,7 +54,7 @@ export const stops=[
  ['桃李山步道',[491,73,...Q[3]],'沿桃李山步道上行，在高处俯瞰家属区、钟楼和文科楼群。','观景'],
  ['家属区环路',[621,305,660,331],'沿环路穿过家属区，远处是山坡与成排的公寓。','漫步'],
  ['行远楼',4,'穿过林荫小径，在行远楼前驻足。','实验室'],
- ['博雅餐厅',42,'赶在午休前，看看热气腾腾的窗口。','食堂'],
+ ['博雅餐厅',42,'沿东墙的宽台阶走上小广场，红柱黄格廊架就在右手边。','食堂'],
  ['春晖农场',[-317,301,-308,321],'沿山腰木栈道走到农田，看看坡上的果树和种植行。','农场'],
  ['食堂旁草地',[245,-6.4,245,-23.5],'穿过食堂旁边的草地，从树荫下望向田径场。','草地'],
  ['校医院',79,'沿文科楼前的柏油路往北走，过街后爬上护坡步梯，穿过院门到门诊。','门诊'],
@@ -62,7 +62,7 @@ export const stops=[
  ['大学生活动中心',108,'从图书馆向左沿路上坡，经过停车场，去活动中心看看学生社团的展台。','展厅'],
  ['学术交流中心',105,'穿过北苑食堂旁边的路，走到交流中心的大拱窗下。','大厅'],
  ['文科8号楼',104,'文润楼门前是平坦的柏油路。校医院在路对面的护坡上方。','讲堂'],
- ['北苑食堂',106,'从商业街沿路向南走，选个窗口吃午餐。','食堂'],
+ ['北苑食堂',106,'沿田径场过来，从圆窗塔楼旁的树荫走向大拱门。','食堂'],
  ['排球场',[322,257,322,296],'从网边绕到另一侧，抬头看看文科楼群。','球场'],
  ['小足球场',[319.4,327.81,330.5,328.18],'钟楼旁两片小足球场并排，走到北侧球场的中圈合影。','球场'],
  ['文育楼',20,'从文科楼群南边的门廊进楼，看看大厅。','大厅'],
@@ -184,6 +184,7 @@ export function makeCampus(scene,exportGroups=false){
  G.road(251,211,251,229,6,'path');
  for(let [id,w,...arr] of places.links)for(let i=1;i<arr.length;i++){
     const [x,z]=arr[i-1],[u,v]=arr[i];if(Math.hypot(u-x,v-z)<.35)continue;
+    if(id===63&&i===2)continue // modelled treads between the two landings
     G.road(x,z,u,v,w,w<5?'path':'lane');
     if(w>=5)decal(x,.012,z,w,w,M.junction)
  }
@@ -206,7 +207,7 @@ export function makeCampus(scene,exportGroups=false){
     if(len<18)continue;
     for(let j=14;j<len-9;j+=32){
       let u=ax+(bx-ax)*j/len+(w*.5+1.29)*(bz-az)/len,v=az+(bz-az)*j/len-(w*.5+1.29)*(bx-ax)/len;
-      if(u>355&&u<379&&v>12&&v<422)continue;
+      if(u>355&&u<379&&v>12&&v<422||Math.abs(u-318.4)<4.47&&v>8&&v<35)continue;
       if(!inBounds(u,v)||westClear(u,v)||E.contact(u,v,1.28,3,E.level(u,v))||E.level(u,v)-groundBase(u,v)>.15||u>119&&u<202&&v>27&&v<163||Math.abs(u)<39||E.plans.some(p=>Math.abs(u-p.x)<p.w*.52+2&&Math.abs(v-p.z)<p.d*.52+2)||E.squares.some(([x,z,w,d])=>Math.abs(u-x)<w/2+1&&Math.abs(v-z)<d/2+1))continue;
       G.lamp(u,v)
     }

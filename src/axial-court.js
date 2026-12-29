@@ -1,5 +1,6 @@
 import {pi,randomizer} from './engine.js'
 import {flights,tread,parking,ridgeLane} from './campus-grade.js'
+import {serviceDrives} from './north-halls.js'
 import {bays} from './parking.js'
 
 // Steps and collision in land.js share dimensions, including the long ninth
@@ -135,6 +136,7 @@ function upperLot(E,M,G){
    G.tree(u,-83.18,6.3,'spire','green')
  }
  for(let u of [-94,-61])G.lamp(u,-111.23)
+ serviceDrives(E,M,G)
  for(let i=1;i<ridgeLane.length;i++)G.road(...ridgeLane[i-1],...ridgeLane[i],6.27,'ridge')
 }
 function restTable(E,M,G){
