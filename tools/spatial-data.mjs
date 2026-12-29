@@ -1,4 +1,6 @@
 import fs from 'node:fs'
+import {libraryFootprint} from '../src/library.js'
+import {activityOutline} from '../src/hall-plan.js'
 import {nameplates,plateEnds} from '../src/road-plan.js'
 import {westSources} from '../src/west-frame.js'
 import {lightAt,additions} from './derived-layers.mjs'
@@ -29,7 +31,8 @@ for(let [k,fsrc] of Object.entries(source)){
 const modelPlans=plans.filter(p=>p.id).sort((a,b)=>a.id-b.id)
 layers['04_模型入口_估放']=modelPlans.map(p=>{
   const d=entries.find(v=>v.id===p.id)
-  return feature('Point',EN(d.x,d.z),{src_id:p.derived?null:p.id,model:tag(p.id),name:p.name,alias:places.aliases[p.id]||'',room:kinds[d.type],height_m:p.modelHeight??null,base_y:num(d.y),game_x:num(d.x),game_z:num(d.z),basis:p.derived?'补充图件估放，游戏入口估设':'矢量轮廓，游戏入口及高度估设'})
+  const face=['南','东','北','西'][((Math.round(d.yaw*2/Math.PI)%4)+4)%4]
+  return feature('Point',EN(d.x,d.z),{face_cn:face,yaw_rad:num(d.yaw),src_id:p.derived?null:p.id,model:tag(p.id),name:p.name,alias:places.aliases[p.id]||'',room:kinds[d.type],height_m:p.modelHeight??null,base_y:num(d.y),game_x:num(d.x),game_z:num(d.z),basis:p.derived?'补充图件估放，游戏入口估设':'矢量轮廓，游戏入口及高度估设'})
 })
 layers['05_游览点_估放']=site.map(b=>feature('Point',EN(b.tx,b.tz),{site_no:b.id+1,title:b.name,category:b.type,model:b.target?tag(b.target):b.id===0?'B007':'',src_id:b.target>=100?null:b.target??(b.id===0?7:null),game_x:num(b.tx),game_z:num(b.tz),basis:'游戏位置，不作实地定位'}))
 const adjusted=alignRoads(R),hasChange=i=>JSON.stringify(adjusted[i])!==JSON.stringify(R[i])
@@ -49,7 +52,8 @@ layers['12_山上取景_估放']=looks.map((v,i)=>feature('Point',EN(v.xyz[0],v.
 layers['13_楼宇用途_推定']=modelPlans.map(p=>{
  const d=entries.find(v=>v.id===p.id)
  const use=[4,5,6,7,8,9,37,38,39].includes(p.id)?'教学科研':[107,108].includes(p.id)?'文体活动':[13,14,15,42,49,79,106,109,117].includes(p.id)?'生活服务':['dorm','housing'].includes(d.type)?'住宿':'行政办公'
- return outline(p.derived?places.extra[p.id]:places.recut[p.id]||P[p.id],{src_id:p.derived?null:p.id,model:tag(p.id),title:p.name,alias:places.aliases[p.id]||'',land_use:use,room:kinds[d.type],basis:p.derived||places.recut[p.id]?sourceNote(p.id):'原图轮廓。用途据图推定，室内为场景设计'})
+ const special=p.id===7?libraryFootprint():p.id===108?activityOutline():null
+ return outline(special??(p.derived?places.extra[p.id]:places.recut[p.id]||P[p.id]),{src_id:p.derived?null:p.id,model:tag(p.id),title:p.name,alias:places.aliases[p.id]||'',land_use:use,room:kinds[d.type],basis:special?'按三维场景拟合主楼与裙楼，实际外墙和用途仍需复核':p.derived||places.recut[p.id]?sourceNote(p.id):'原图轮廓。用途据图推定，室内为场景设计'})
 })
 csv('补建建筑与入口',[
  ['模型编号','暂定名称','其他称呼','场景内容','模型高度（m，估设）','场景入口 x','场景入口 z','说明'],

@@ -1,3 +1,10 @@
+import {surveySections} from './survey-sections.mjs'
+import {flights,stairLevel} from '../src/campus-grade.js'
+import {hallPoint,hallSteps,hallEnd,hallSurface,stairAxis,highConnections,galleryLink,galleryWidth} from '../src/hall-plan.js'
+import {stairCut,clinicStep,outpatient,clinicAccess,wingPads,clinicWings,artsNumber,artsLinks,intervening} from '../src/arts-plan.js'
+import {sideFlight,sideElevation,trellisPath,northCourt} from '../src/dining-plan.js'
+import {smallCourts} from '../src/arts-street.js'
+import {lowShelter} from '../src/timber.js'
 import {plazaSteps,qixue,stepsAlong,smallSteps,secondarySteps,rearRoute} from '../src/levels.js'
 import {westCourts,westFlights,westHeight,westLinks,W,annexShape,annex} from '../src/west-frame.js'
 import {canteen,diningRise} from '../src/canteen.js'
@@ -14,11 +21,11 @@ export function lightAt(v){
 }
 
 export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num}){
-  const basis='游戏相对高度。图书馆前广场为零，级数及走向为场景设计，非实测台阶。'
+  const basis='模型相对高。中轴下广场为零，级数与走向为场景估计。'
   const profiles=[['路线编号','走向','水平里程（m）','场景 X','场景 Z','场景相对高度（m）','说明']]
   const stairs=[];
   function axis(title,start,end,plan,elev,note,count,width){
-     const N=Math.ceil(Math.abs(end-start)/.146),n=stairs.length+1;
+     const N=Math.max(2*count+1,Math.ceil(Math.abs(end-start)/.112)),n=stairs.length+1;
      let points=[],d=0,last;
      for(let i=0;i<=N;i++){
         const u=start+(end-start)*i/N,[x,z]=plan(u),y=elev(u);
@@ -37,13 +44,33 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
   for(let [i,p] of westFlights.entries())axis('西区'+(i?'东':'西')+'侧大台阶',p.start,p.end,u=>W(u,p.v),u=>westHeight(u,p,true),'参考公示图台地关系',p.count*p.risers,p.width)
   const c=canteen
   axis('一楼六餐至二楼七餐',c.start,c.end,v=>W(c.axis,v),v=>c.bottom+diningRise(v),'楼层关系由同学确认，内部布局估设',c.flights*c.risers,c.half*2)
+  // Preserve the historic first seven profile numbers in the ArcGIS atlas.
+  for(const [i,p] of flights.entries()){
+     const label=['中轴长阶下段','中轴长阶上段','行远楼旁侧阶','行知楼旁侧阶'][i]
+     axis(label,p.z,p.end,z=>[p.x,z],z=>stairLevel(p,z),'由下向上，包含中间休息平台',p.n,p.w)
+  }
+  const k=stairCut
+  axis('润莲路至校医院',k.low-.01,k.high,u=>outpatient(u,k.v),u=>u<k.low?clinicStep(k.high)-k.rise*k.count:clinicStep(u),'护坡与院门之间的步梯',k.count,k.width)
+  const b=sideFlight
+  axis('博雅餐厅东侧宽阶',b.z,b.end,z=>[b.x,z],z=>sideElevation(z),'沿东侧墙面向北上行至木廊',b.count,b.width)
+  const hall=hallSteps
+  for(let s of [-1,1]){
+      const xy=v=>hallPoint(s*stairAxis(Math.max(0,Math.min(1,(hall.start-v)/(hall.start-hallEnd)))),v)
+      axis('大学生活动中心玻璃厅 · '+(s<0?'西':'东')+'梯',hall.start+.01,hallEnd,xy,v=>{
+         const p=xy(v)
+         return groundBase(...p)+hallSurface(...p)
+      },'从一楼沿弧线至北端夹层',hall.count,hall.width)
+  }
   layers['22_楼梯轴线_模型相对高']=stairs
   csv('楼梯分段剖面',profiles)
   const points=[
     ['二教后门',qixue.door],['善思亭',qixue.pavilion],['下行起点',[plazaSteps.start,plazaSteps.axes[0]]],
     ['右阶上口',[plazaSteps.start,plazaSteps.axes[1]]],['瀑布下方',[plazaSteps.end,plazaSteps.z]],
     ['通向立行广场',rearRoute.at(-1)],['西区大台阶平台',W(-47,116.43)],['六餐',canteen.down],['七餐',canteen.up,canteen.bottom+canteen.rise],
-    ['餐厅附房',W(annex.u+annex.w/2,annex.v+annex.d/2)]
+    ['餐厅附房',W(annex.u+annex.w/2,annex.v+annex.d/2)],
+    ['致远亭亭面',[lowShelter.x,lowShelter.z],lowShelter.top+.027],['立行广场',[222,73]],
+    ['文五南门 · 外国语学院',[262.7,194.41]],['中轴下广场景观石',[-21.39,94.63]],
+    ['中轴停车平台',[0,59.5]],['馆前上广场',[0,25]],['中轴下广场',[0,104]]
   ]
   layers['23_步道参考点_估放']=points.map(([title,[x,z],y],i)=>feature('Point',EN(x,z),{seq:i+1,title,game_x:num(x),game_z:num(z),base_y:num(y??groundBase(x,z)),basis:'角色位置或景物中心，场景相对高度，平面估放。'}))
   layers['24_西区球场与附房_估放']=[
@@ -54,6 +81,15 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
     ...westLinks().map(([w,...p],i)=>feature('LineString',p.map(x=>EN(...x)),{seq:i+1,title:'西区接路 '+(i+1),width_m:w,basis:'校内通行衔接，按建筑和平台估设'})),
     feature('LineString',[qixue.door,...rearRoute].map(p=>EN(...p)),{seq:7,title:'二教后门至立行广场',width_m:null,basis:'从二教后门出发，经善思亭旁，直行下阶。路线示意。'})
   ]
+  const links=layers['25_新增步道与连接线_估放']
+  function addWay(title,width_m,points,basis='依据场景布置的连接路线，平面与宽度均为估计'){
+     links.push(feature('LineString',points.map(p=>EN(...p)),{seq:links.length+1,title,width_m,basis}))
+  }
+  for(const [name,w,path] of highConnections)addWay(name,w,path)
+  addWay('校医院院门与护坡步梯',stairCut.width,clinicAccess)
+  addWay('博雅餐厅北侧木廊',null,trellisPath)
+  addWay('图书馆至活动中心的空中连廊',galleryWidth,galleryLink,'空中建筑投影，地面未设置同宽道路')
+  for(const [x,z,u,v,w,kind] of intervening)addWay(kind==='wood'?'文五西侧木步道':'文科楼间步道',w,[[x,z],[u,v]])
   const rooms=roomDirectory({entries,plans})
   layers['26_楼内落点_场景设计']=rooms.map((p,i)=>{
     const e=entries.find(f=>p.building===f.id),[x,z]=[p.x,p.z];
@@ -69,6 +105,33 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
     ...[[60.7,79.44,185.43,188.92],[79.44,96.91,184.91,189.38],[96.91,131.98,185.01,189.07],[131.98,143.2,185.14,188.84]].map(([z1,z2,x1,x2])=>patch((x1+x2)/2,(z1+z2)/2,x2-x1,z2-z1,'水道','若水溪')),
     ...q.axes.map(z=>patch(qixue.bridge,z,6.02,5.18,'桥','木桥'))
   ]
+  const sites=layers['11_场地与绿地_估放']
+  sites.push(outline(northCourt,{title:'北苑食堂前场',basis:'室外桌椅与餐厅路口，边界按游戏估放'}))
+  smallCourts.forEach(([x,z,w,d],i)=>sites.push(patch(x,z,w,d,'羽毛球场','文四东侧羽毛球场 '+(i+1))))
+  const parts=layers['28_附楼与连廊_估放']=[]
+  function wing(id,name,kind,coords){
+     parts.push(outline(coords,{seq:parts.length+1,model:tag(id),title:name,kind,basis:'场景分部投影，主楼编号沿用图层 13。各分部可能相叠，不用于计算建筑面积。'}))
+  }
+  const rectangle=(l,r,t,b)=>[[l,t],[r,t],[r,b],[l,b]]
+  for(const [id,l,r,t,b] of wingPads)wing(id,'文科'+artsNumber(id)+'号楼附翼','附翼',rectangle(l,r,t,b))
+  for(const [i,part] of clinicWings.entries())wing(79,['校医院北厢','校医院北翼','校医院南厢','校医院南翼','校医院后附房'][i],'附翼',rectangle(...part).map(p=>outpatient(...p)))
+  function gallery(id,name,[x,z],[u,v],w){
+     const r=.5*w/Math.hypot(x-u,z-v),dx=(v-z)*r,dz=(x-u)*r
+     wing(id,name,'连廊',[[x+dx,z+dz],[u+dx,v+dz],[u-dx,v-dz],[x-dx,z-dz]])
+  }
+  for(const [id,x,z,u,v,w] of artsLinks)gallery(id,'文科'+artsNumber(id)+'号楼连廊',[x,z],[u,v],w)
+  gallery(7,'图书馆与活动中心连廊',...galleryLink,galleryWidth)
+  const {cuts}=surveySections()
+  const rows=[['断面编号','距梯顶水平里程（m）','至边界距离（m）','踏面相对高（m）','实测边界插值相对高（m）','踏面减边线（cm）','绝对高差（cm）']]
+  layers['29_长梯接坡断面_相对高差']=cuts.map(([dist,u,y,h],i)=>{
+     const seq=i+1,dz=num((h-y)*100),x=stair.x,v=stair.start+dist
+     rows.push([seq,dist,u,h,y,dz,Math.abs(dz)])
+     return feature('LineString',[EN(...at(x,v)),EN(...at(x+u,v))],{
+        seq,dist_m:dist,length_m:u,step_y:h,edge_y:y,diff_cm:dz,abs_cm:Math.abs(dz),
+        basis:'梯中心至实测边界，正值为踏面较高。约每 5 厘米取样并计入台阶两侧，含边段公共顶点。用于游戏接坡复核。'
+     })
+  })
+  csv('长梯接坡断面',rows)
   csv('室内位置与入口',[
     ['编号','模型编号','游戏名称','内容','层','对应地面相对高（m）','角色 X','角色 Z','入口 X','入口 Z'],
     ...layers['26_楼内落点_场景设计'].map(({properties:q},i)=>[q.seq,q.model,q.title,q.room,q.storey,num(q.base_y),q.game_x,q.game_z,...rooms[i].door.map(num)])

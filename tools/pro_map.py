@@ -139,7 +139,7 @@ add(m,1,'春晖山、桃李山 · 原图范围','B4D39D','93BB87',.54,where='src
 add(m,6,'道路 · 深色衬线','B9BBA5',width=3.1)
 add(m,6,'道路 · 游戏走向','FFFFFF',width=2.08)
 add(m,18,'补充道路 · 游戏走向','FFFEF6',width=1.42)
-add(m,11,'运动场与绿地','ABD191','82B77F',.42,labels=('$feature.title',7,'3E6142'))
+add(m,11,'运动场与绿地','ABD191','82B77F',.42,labels=('IIf(Find("文四东侧羽毛球场",$feature.title)>=0,"",$feature.title)',7,'3E6142'))
 add(m,19,'各球场单元','88BEA3','EDF2DA',.37)
 add(m,24,'西区场地与附房','99C4B6','FFFFFF',.59)
 add(m,25,'补充通行步道','FFFEF6',width=1.95)
@@ -149,9 +149,11 @@ add(m,9,'下行楼梯','BF6245',width=1.66)
 bld=add(m,13,'楼宇用途 · 75 个建模单体','C6A18B','FFFFFF',.56)
 categories(bld,'land_use',build_colors)
 label(bld,'When(Left($feature.title, 3)=="家属区", "", IsEmpty($feature.alias), $feature.title, $feature.alias)',7.25,'3B3B34')
+add(m,28,'校园附楼与连廊 · 场景投影','CCAC85','8A6A50',.4,show=False)
+add(m,22,'15 条楼梯轴线 · 相对高','B35429',width=1.6,show=False,labels=('$feature.title',8.12,'805033'))
 add(m,4,'首层游戏入口','23554D','FFFFFF',.83,4.89,False,labels=('$feature.model',7.2,'225340'))
 add(m,5,'54 处打卡点 · 序号','286E59','FFFFFF',.95,6.01,False,labels=('Text($feature.site_no,"00")',8.1,'285548'))
-add(m,20,'84 处模型全景 · 与 K 键对应','DE653A','FFFFFF',.95,7.06,False,labels=('Text($feature.station_no,"00")+" "+$feature.title',8.11,'883519'))
+add(m,20,'96 处模型全景 · 与 Z 键对应','DE653A','FFFFFF',.95,7.06,False,labels=('Text($feature.station_no,"00")+" "+$feature.title',8.11,'883519'))
 add(m,21,'路名牌 · 位置估放','186760','FFFDF0',.92,4.1,False,labels=('$feature.title',8.48,'305644'))
 grid=m.addDataFromPath(str(project_dir/'校内地面_模型相对高.tif'))
 grid.name='校内地面 · 相对图书馆广场 · 模型米'
@@ -176,6 +178,10 @@ categories(tri,'band_z',{i:(title+' m',col) for i,(title,col) in enumerate(zip(e
 add(survey,7,'106 个测点 · 高程读数','235751','FFFFFF',.57,4.34,False,labels=('Text($feature.survey_z, "0.000")',7.41,'3A5850'))
 add(survey,7,'106 个测点 · 08TP 编号','1B4A43','FFFFFF',.7,4.94,True,labels=('Text($feature.src_id, "000")',7.42,'163E3A'))
 add(survey,20,'实测区附近的模型机位','D55231','FFFFFF',.81,5.64,False,labels=('$feature.title',9.06,'853524'))
+add(survey,29,'长梯接坡断面 · 可查厘米高差','347577',width=.36,show=False,alpha=44)
+with arcpy.da.SearchCursor(path(29),['abs_cm','seq','dist_m']) as sections:
+    peak,peak_id,peak_dist=max(sections)
+add(survey,29,f'最大高差处 · 距梯顶约 {peak_dist:.0f} 米','804125',width=1.95,where=f'seq = {int(peak_id)}',labels=(f'"{peak:.1f} cm"',8.87,'653318'))
 slope_extent=view(survey,-531660,1691291,162,152)
 print('slope map',len(survey.listLayers()))
 # The ArcGIS scene uses the actual game triangle meshes, simplified into display groups.
@@ -253,7 +259,7 @@ def closeup(n):
     add(dest,22,'模型阶梯','904823',width=5.21,where='seq>4' if west else 'seq>1 AND seq<5')
     add(dest,22,'模型阶梯中心线','FFD26F',width=2.74,where='seq>4' if west else 'seq>1 AND seq<5')
     add(dest,23,'参考位置','145D56','FFFEF0',1,7,where='seq IN (7,8,9)' if west else 'seq IN (1,2,6)',labels=('$feature.title',9.75,'14564E'))
-    add(dest,20,'全景机位 · K 键','BD6044','FDF9EE',.82,6.72,False,labels=('Text($feature.station_no,"00") +" "+ $feature.title',9.25,'8F3D2C'))
+    add(dest,20,'全景机位 · Z 键','BD6044','FDF9EE',.82,6.72,False,labels=('Text($feature.station_no,"00") +" "+ $feature.title',9.25,'8F3D2C'))
     add(dest,26,'建筑内落点','238172','FDFDF4',1,6.17,False,labels=('$feature.title',8.68,'174B41'))
     if west:
         extent=view(dest,-532256,1691210,353,353)
@@ -314,7 +320,7 @@ def paper(n,map_,extent,scale):
         banner(lay,x+6.42,17.44,.6,.49,'ABD191','运动和绿地')
         word(lay,x+7.38,18.0,'运动场与绿地',12.41)
         word(lay,x,15.93,'在电脑上继续游览',14.1,bold=True)
-        for i,(k,name) in enumerate([('M','查找 75 处建筑入口，查看楼宇用途'),('J','依次前往 54 个打卡点'),('K','切换 84 处模型全景，拖动环视'),('I','查看草坡三角网与脚下高程')]):
+        for i,(k,name) in enumerate([('M','查找 75 处建筑入口，查看楼宇用途'),('J','依次前往 54 个打卡点'),('Z','按编号选 96 处模型全景，拖动环视'),('I','查看草坡三角网与脚下高程')]):
             y=14.43-i*1.259
             banner(lay,x,y-.52,.77,.77,'23665A',k+' 键')
             word(lay,x+.207,y+.195,k,12.3,'FFFCED',True)
@@ -338,7 +344,7 @@ def paper(n,map_,extent,scale):
         word(lay,x,12.05,'实测网最高点与最低点相差约 12.79 米。',12.4)
         word(lay,x,11.14,'网内任一位置按所在三角面线性插值。',12.4)
         word(lay,x,9.62,'位置说明',14.1,bold=True)
-        for i,t in enumerate(['测量采用独立坐标，垂直基准未知，数值按米使用。','原网保留测点高程和三角面连接关系。','图上的平面位置及朝向按实地描述估放，楼梯级数','为游览设计。楼梯整体落差取自测区高差。','本图仅供查看模型，不能用于测量放样。']):
+        for i,t in enumerate(['测量采用独立坐标，垂直基准未知，数值按米使用。','平面位置和朝向按实地描述估放，级数为估计。','临梯边界两端的连线与楼梯平行。沿线采样','1,235 次，踏面与边线高差最大约 17 厘米。','本图仅供查看模型，不能用于测量放样。']):
             word(lay,x,8.28-.892*i,t,11.37)
     else:
         west=n==4
@@ -346,7 +352,7 @@ def paper(n,map_,extent,scale):
         intro=['13 号楼南侧，一楼是六餐，二楼是七餐。','按总平面图摆放 12 至 15 号宿舍楼及四片球场。','照片中的平顶附房暂按一层处理，另设独立图层。'] if west else [
             '出齐学楼后门是平地，善思亭在路左侧。','继续直行，沿若水溪旁的阶梯下到立行广场。','橙色细线标示从后门出发的步行路线。']
         for i,line in enumerate(intro):word(lay,x,23.72-i*.913,line,11.66)
-        word(lay,x,20.17,'室内上行     /     约 5.76 米' if west else '室外下行     /     约 6.4 米',15.9,bold=True)
+        word(lay,x,20.17,'室内上行     /     约 5.76 米' if west else '室外下行     /     约 13.11 米',15.9,bold=True)
         # A side elevation of the actual stair positions used in the game.
         with arcpy.da.SearchCursor(path(22),['SHAPE@'],'seq='+('7' if west else '2')) as cur:
             line=next(cur)[0]
@@ -370,9 +376,9 @@ def paper(n,map_,extent,scale):
         for i,(number,txt) in enumerate(options):
             y=10.75-i*1.247
             banner(lay,x,y-.474,1.45,.77,'23665A','机位 '+number)
-            word(lay,x+.188,y+.234,'K '+number,10.95,'FFFCED',True)
+            word(lay,x+.188,y+.234,'Z '+number,10.95,'FFFCED',True)
             word(lay,x+1.85,y+.206,txt,11.87)
-        word(lay,x,5.48,'按 K 进入全景，点上方地点名可选择机位。',11.41)
+        word(lay,x,5.48,'按 Z 输入两位编号，选好画面后拖动环视。',11.41)
         word(lay,x,4.62,'楼层关系按同学说明还原，室内台阶位置为设计。' if west else '善思亭在二教后门，图书馆坡脚另有一亭。',11.03,'55776D')
     banner(lay,x,3.53,12.74,.032,'BACCBF','图记分隔')
     word(lay,x,3.25,'ESRI 102025     /     北亚阿尔伯斯等积圆锥投影',10.15,'46675E')
@@ -392,7 +398,11 @@ def paper(n,map_,extent,scale):
 papers=[paper(1,m,main_extent,8000),paper(2,survey,slope_extent,740),paper(3,rear,rear_extent,1040),paper(4,west,west_extent,1550)]
 print('layout count',len(papers))
 target=project_dir/'温泉校区对照.aprx'
-aprx.saveACopy(str(target))
+# Only replace this generated output after the project has been saved successfully.
+import uuid
+saved=target.with_name('atlas_'+uuid.uuid4().hex[:10]+'.aprx')
+aprx.saveACopy(str(saved))
+saved.replace(target)
 for i,lay in enumerate(papers,1):
     lay.exportToPNG(str(cache/f'proof{i}.png'),resolution=93)
     lay.exportToPDF(str(cache/f'pro{i}.pdf'),resolution=200,embed_fonts=True,georef_info=True,layers_attributes='LAYERS_ONLY')

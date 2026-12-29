@@ -50,7 +50,7 @@ index=json.loads((src/extra/'layers.json').read_text('utf8'))
 current=[q['fc'] for q in index.values()]
 mp=sorted({n for k,b in data.items() if k.endswith('.json') for n in
            re.findall(r'"dataset":"(Campus_\w+MP_\w+)"',b.decode('utf8'))})
-assert len(current)==27 and len(mp)==3
+assert len(current)==29 and len(mp)==3
 for fc in current+mp:
     assert re.fullmatch('Campus[a-zA-Z_0-9]+',fc)
     arcpy.management.Copy(str(dbold/fc),str(new/fc))

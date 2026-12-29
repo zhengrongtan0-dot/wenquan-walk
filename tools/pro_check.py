@@ -2,7 +2,7 @@ from pathlib import Path
 import arcpy,json,sys,math
 from pypdf import PdfReader
 root=Path(__file__).resolve().parent.parent
-d=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root/'地图资料'
+d=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path((root/'.work/current-gis-stage.txt').read_text('utf8')).resolve()
 import sqlite3,zipfile
 with zipfile.ZipFile(d/'温泉校区对照.aprx') as z:
     g=json.loads(z.read('GISProject.json'))
@@ -17,7 +17,7 @@ assert Path(p.defaultGeodatabase).resolve()==d/'温泉校区配套'/'CampusTerra
 assert Path(p.defaultToolbox).resolve()==d/'温泉校区配套'/'Campus.atbx' and Path(p.homeFolder).resolve()==d
 assert len(p.listLayouts())==4
 index=json.loads((d/'温泉校区配套/layers.json').read_text('utf8'))
-assert len(index)==27
+assert len(index)==29
 gpkg=d/'温泉校区对照.gpkg'
 db=sqlite3.connect(gpkg.resolve().as_uri()+'?mode=ro',uri=True)
 assert db.execute('PRAGMA quick_check').fetchone()[0]=='ok'
@@ -56,6 +56,10 @@ for mp in p.listMaps():
 for key,ds in index.items():
     source=Path(p.defaultGeodatabase)/ds['fc']
     assert int(arcpy.management.GetCount(str(source))[0])==ds['count']
+    if str(key)=='29':
+        with arcpy.da.SearchCursor(str(source),['dist_m','abs_cm']) as rows:
+            pairs=list(rows)
+        assert len(pairs)==1235 and abs(max(p[1] for p in pairs)-17.2846)<.001
     if str(key)=='20':
         dates={r[0]:r[1:] for r in arcpy.da.SearchCursor(str(source),['station_no','time_cn','solar_md'])}
         assert dates[21] in (('19:13','11 月 10 日'),('19:13:00','11 月 10 日')),dates[21]

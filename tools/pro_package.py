@@ -7,7 +7,7 @@ cache=root/'.work'
 d=Path((cache/'current-gis-stage.txt').read_text(encoding='utf8')).resolve()
 assert d.is_relative_to(cache) and d.parent.name.startswith('gis_stage_') and d.name=='温泉校区'
 report=json.loads((cache/'ArcGIS-relocated.json').read_text('utf8'))
-assert report['layers']==27 and len(report['model'])==3 and report['startup'][2]==13000
+assert report['layers']==29 and len(report['model'])==3 and report['startup'][2]==13000
 shutil.copy2(src/'建模对照说明.md',d/'建模对照说明.md')
 entries=[f for f in sorted(d.rglob('*')) if f.is_file()]
 assert not any(f.suffix in ('.lock','.log','.tmp') or '建模输入' in f.parts for f in entries)

@@ -98,7 +98,7 @@ blender --background 三维模型/奶蛙游新师.blend --python-exit-code 1 --p
 查看现成地图请先读[地图资料索引](../地图资料/README.md)。重制地图需要 ArcGIS Pro Python 和已导出的中间成果。
 
 1. 用 [pro_map.py](pro_map.py) 重建工作用的全校地图、专题图、三维场景和图册。
-2. 用 [pro_stage.py](pro_stage.py) 转存 27 个要素类、3 个 MultiPatch 图层和配套文件，校正启动视角和相对路径。临时目录路径写在 `.work/current-gis-stage.txt`。
+2. 用 [pro_stage.py](pro_stage.py) 转存 29 个要素类、3 个 MultiPatch 图层和配套文件，校正启动视角和相对路径。临时目录路径写在 `.work/current-gis-stage.txt`。
 3. 将临时目录作为 [pro_check.py](pro_check.py) 的位置参数。检查通过后运行 [pro_package.py](pro_package.py)，再用同一检查脚本复查 `.work/current-gis-unpacked.txt` 指向的解压目录。
 
 公开版已清除电脑名、本机路径和地理处理历史。重新制作的交接包需要单独检查元数据，确认适合分享后再发布。

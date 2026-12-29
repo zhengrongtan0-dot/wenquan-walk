@@ -45,6 +45,16 @@ try{
    await page.waitForFunction(()=>!document.getElementById('route').hidden,null,{timeout:4000});await capture('tour',1220)
    await page.keyboard.press('j');await page.keyboard.press('r');await page.keyboard.press('h');await capture('help')
    await page.keyboard.press('Escape')
-   const result={title:await page.title(),startup:elapsed,externalRequests:remote.length,photoBytes:fs.statSync('.work/camera.png').size,issues}
+   const directURL=page.url()+'#view=86'
+   await page.goto('about:blank')
+   await page.goto(directURL)
+   await page.waitForFunction(()=>document.getElementById('loader').hidden,null,{timeout:60000})
+   assert.equal(await page.inputValue('#vrList'),'85')
+   // The wrappers have no layout box. Check the controls the visitor can use.
+   assert.ok(await page.isVisible('#vrWalk')&&await page.isVisible('#vrList'))
+   assert.match(await page.locator('#vrList option:checked').innerText(),/坡脚回看长梯/)
+   await page.keyboard.press('Escape')
+   assert.ok(await page.isHidden('#vrWalk')&&await page.isHidden('#vrList'))
+   const result={directView:86,title:await page.title(),startup:elapsed,externalRequests:remote.length,photoBytes:fs.statSync('.work/camera.png').size,issues}
    console.log(JSON.stringify(result));fs.writeFileSync('.work/release.json',JSON.stringify(result,null,2));assert.deepEqual(remote,[]);assert.deepEqual(issues,[])
 }finally{await browser.close()}

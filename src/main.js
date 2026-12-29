@@ -825,6 +825,9 @@ async function main(){
   },party,p,visited,stops,directory,warp,guide,switchActor,weather,view:cycleView,life,nav,camera,renderer,tick,pose,get state(){return {leader,mode,vista,panoramaIndex,vrScale,yaw,pitch,zone,route,photo,paused,onGround,canKick,travel,t,companions,moving,frameMS}},place(x,z,d=0,y){p.set(x,E.level(x,z,y),z);yaw=d;heading=-yaw;vy=0;onGround=true;positionParty();updateZone();cameraStep(2)},get dt(){return t}};
  avatars();updateCount();warp(0,true);cameraStep(2);progress.value=85;await waitFrame();
  tick(.01);progress.value=100;await waitFrame();
- $('loader').hidden=true;$('hud').hidden=false;ready=true;canvas.focus();requestAnimationFrame(frame)
+ $('loader').hidden=true;$('hud').hidden=false;ready=true;canvas.focus();
+ const startView=/^#view=([0-9]{1,2})$/.exec(location.hash)
+ if(startView&&+startView[1]>0&&+startView[1]<=panoramas.length)showScene(+startView[1]-1)
+ requestAnimationFrame(frame)
 }
 main().catch(e=>{console.error(e);window.failCampus(e)})
