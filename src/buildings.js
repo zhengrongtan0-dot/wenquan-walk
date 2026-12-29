@@ -1,3 +1,5 @@
+import {isArts,clinicYaw,artsNumber} from './arts-plan.js'
+import {artsFacade} from './arts.js'
 import {windowTrim} from './facade-trim.js'
 import {diningHall} from './west-dining.js'
 import {dormSide,dormRoof} from './west-detail.js'
@@ -40,7 +42,10 @@ export function vectorBlocks(E,M,A,G){
    E.groupAs((id>=100?'S':'B')+String(id).padStart(3,'0'));
    if(id===117){diningHall(E,M,G,A,points);continue}
    let [name,kind,nFloors,want=0,arches=false]=axisNames[id]||['家属区','housing',17+id%4];
-   const dorm=kind==='dorm',house=kind==='housing',fw=kind==='market'?'atrium':dorm?'dorm':house?'wing':[4,5,8,39].includes(id)?'faculty':'normal';
+   const liberal=isArts(id);
+   if(liberal)want=pi/2;
+   if(id===79)want=clinicYaw-pi/2;
+   const dorm=kind==='dorm',house=kind==='housing',fw=kind==='market'?'atrium':dorm?'dorm':house?'wing':liberal||[4,5,8,39].includes(id)?'faculty':'normal';
    const special=id===37||id===38;
    let h=westParapet[id]??(4.6+(nFloors-1)*(house?3.09:dorm?3.39:3.98)+.69);
    const area=points.reduce((a,[x,z],i)=>{let [x1,z1]=points[(i+1)%points.length];return a+x*z1-x1*z},0);
@@ -50,15 +55,15 @@ export function vectorBlocks(E,M,A,G){
    E.plans.push({id,name,points,x:centerX,z:centerZ,w,d,kind,nFloors,modelHeight:westRoof[id]??(special?23.46:id===21?31.84:h),derived:id>=100,color:colorByKind[kind],yaw:0});
    const edges=poly.map(([x,z],i)=>{
      let [u,v]=poly[(i+1)%poly.length],ang=Math.atan2(z-v,u-x),length=Math.hypot(u-x,v-z);
-     let a=E.area((x+u)*.5,(z+v)*.5,ang);return {x,z,u,v,ang,length,a,i}
+     let a=E.anchored((x+u)*.5,(z+v)*.5,ang,datum);return {x,z,u,v,ang,length,a,i}
    });
    let preference=edges.slice().sort((l,r)=>Math.cos(r.ang-want)+.007*r.length-Math.cos(l.ang-want)-.007*l.length);
    let door=null,rear=null;
    {
      search:for(let e of preference){
-       let roomW=house?11.42:kind==='cafe'||kind==='market'?18:14,roomD=house?9.35:kind==='cafe'||kind==='market'?16:14;
+       let roomW=liberal&&id!==21?11.82:house?11.42:kind==='cafe'||kind==='market'?18:14,roomD=id===79?12.1:house?9.35:kind==='cafe'||kind==='market'?16:14;
        if(e.length<roomW+.45)continue;
-       for(let f of [...(id===38?[.762]:id===37?[.555]:[]),.5,.36,.64,.27,.73]){
+       for(let f of [...(id===38?[.762]:id===37?[.555]:id===41?[.722]:[]),.5,.36,.64,.27,.73]){
           if(Math.min(f,1-f)*e.length<roomW/2+.22)continue;
           let a=e.a.sub((f-.5)*e.length,0);
           // Reject a door opening outside the campus, into a neighboring polygon or into the adjacent wing.
@@ -81,8 +86,7 @@ export function vectorBlocks(E,M,A,G){
       const geo=new T.ShapeGeometry(new T.Shape(ring));geo.rotateX(-pi/2);geo.translate(0,height+datum,0);
       const part=new T.Mesh(geo,new T.MeshLambertMaterial({color,side:T.DoubleSide}));part.name='GIS_'+k+'_roof';part.userData.owner=(id>=100?'S':'B')+String(id).padStart(3,'0');part.castShadow=part.receiveShadow=true;E.world.add(part)
    }
-   const liberal=[21,40,41,101,102,103,104,115].includes(id);
-   cap(westNums[id]?h-.62:special?4.554:h-.13,house?0x928a83:liberal?0x548d84:0x8a8380);
+   cap(westNums[id]?h-.62:special?4.554:h-.13,house?0x928a83:liberal?(artsNumber(id)>4?0xbab2a5:0x537962):0x8a8380);
    if((liberal||dorm||house)&&!westNums[id]){
       // Raised parapets, vents and strips of metal roofing inset from each traced edge.
       for(const {length:L,a} of edges){
@@ -92,15 +96,15 @@ export function vectorBlocks(E,M,A,G){
            if(liberal&&L>6)a.box(0,h+.013,-.61,L-.9,.044,.625,0xe8cbab)
         }
       }
-      for(let u=left+3;u<left+w-2;u+=liberal?4.6:10.3){
+      for(let u=left+3;u<left+w-2;u+=liberal?6.64:10.3){
          let inside=null;
          for(let v=top+2;v<top+d;v+=1){
             const clear=v<top+d-2&&insidePoly(u,v,poly)&&insidePoly(u-1,v,poly)&&insidePoly(u+1,v,poly);
             if(clear&&inside===null)inside=v;
             if(!clear&&inside!==null){
               const len=v-inside-1;
-              if(len>5&&liberal)E.box(u,h+.018,inside+len/2,.132,.195,len,0x86bbaa);
-              if(len>10&&((id+Math.round(u))%2||!liberal)){
+              if(len>5&&liberal)E.box(u,h+.002,inside+len/2,.105,.148,len,artsNumber(id)>4?0xb0a99f:0x70917a);
+              if(len>10&&((id+Math.round(u))%4===1||!liberal)){
                 E.box(u,h+.342,v-3.21,1.675,.86,1.847,0xcbab89);
                 E.box(u,h+.796,v-3.21,1.92,.169,2.19,0x9b8774);
                 E.box(u,h+.916,v-3.21,1.41,.138,1.74,0x6e6456,0,1)
@@ -200,10 +204,11 @@ export function vectorBlocks(E,M,A,G){
      }
      a.box(0,4.43,.96,11.79,.28,2.66,0xf4dcb0);a.box(0,4.62,.98,11.99,.16,2.71,0x905c43);
      a.block(0,1,12,2.72,.47,4.22);
-     if(!house&&!special&&!westNums[id])a.sign(name,0,4.83,2.383,Math.max(7.3,name.length*1.22),1.47,0,'#ffefb8',kind==='cafe'?'#1e5d51':kind==='lab'?'#244763':'#823e2a');
+     if(!liberal&&!house&&!special&&!westNums[id])a.sign(name,0,4.83,2.383,Math.max(7.3,name.length*1.22),1.47,0,'#ffefb8',kind==='cafe'?'#1e5d51':kind==='lab'?'#244763':'#823e2a');
      else if(house)a.sign('家 属 区',0,4.28,2.385,4.09,.83,0,'#fffbe4','#455968');
      if(special)academicWings(E,M,A,id,door,h);
      else if(westNums[id])dormRoof(E,M,id,door);
+     else if(liberal)artsFacade(E,M,G,id,door,h,nFloors,edges);
      else frontage(E,M,G,door,id,kind,h,nFloors);
      if(id===21)academyClock(E,M);
      if(id===38||id===5)eastPortals(E,M,A,id);
@@ -213,7 +218,6 @@ export function vectorBlocks(E,M,A,G){
        }
      }
      if(places.aliases[id]&&id!==38)a.sign(places.aliases[id],0,3.95,-rd+.196,5.29,.71,0,'#fbebc8','#95523c');
-     if(places.aliases[id]&&[21,40,41,101,102,103,104,115].includes(id))a.sign(places.aliases[id],0,5.985,2.38,5.18,.866,0,'#fdf3d9','#673728',{script:true});
      let [ex,ez]=a.at(0,0);
      E.entries.push({id,name,x:ex,z:ez,y:datum,yaw:ang,width:rw,depth:rd,type:kind,...(id===38?{through:true,rear:[...qixue.door]}:{})});
      const [fx,fz]=a.at(0,4.76);G.square(fx,fz,12.26,9.59,M.walk,ang,.033+(id%17)*.00009)
@@ -223,7 +227,7 @@ export function vectorBlocks(E,M,A,G){
      e.sign(name,0,4.37,1.37,7.47,1.07,0,'#fff5ce','#82432b')
    }
    if(!door)throw Error('建筑入口未匹配 '+id);
-   if(!westNums[id]&&!special&&d>23&&w>21&&insidePoly(centerX,centerZ,poly)){
+   if(!westNums[id]&&!special&&!liberal&&id!==79&&d>23&&w>21&&insidePoly(centerX,centerZ,poly)){
       E.box(centerX,h+.49,centerZ,9,1.27,5.2,0xcbb494);E.box(centerX,h+1.16,centerZ,9.25,.189,5.48,0x866e60)
    }
  }

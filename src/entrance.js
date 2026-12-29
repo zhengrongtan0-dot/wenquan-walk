@@ -1,3 +1,5 @@
+import {inscription} from './insignia.js'
+import {gateTowers} from './gatehouse.js'
 import {texture,pi,TAU,randomizer} from './engine.js'
 // South entrance based on the ground-level panorama. The wall and towers are deliberately separate.
 export function southGate(E,M,G){
@@ -8,8 +10,8 @@ export function southGate(E,M,G){
    c.fillStyle=g;c.fillRect(0,0,w,h);
    for(let i=0;i<137000;i++){
       const x=r()*w,y=r()*h;
-      c.fillStyle=['#ffdea140','#44272352','#efd6ca42','#39231d36'][i%4];
-      c.fillRect(x,y,1+r()*4,1+r()*7)
+      c.fillStyle=['#ffdea120','#44272325','#efd6ca2e','#39231d24'][i%4];
+      c.fillRect(x,y,1+r()*2,1+r()*3)
    }
    for(let j=0;j<90;j++){
       c.strokeStyle=j%2?'#c698722c':'#fee6c13d';c.lineWidth=.7+r()*1.22;
@@ -17,15 +19,7 @@ export function southGate(E,M,G){
    }
    for(let j=1;j<9;j++){c.fillStyle='#36282342';c.fillRect(j*w/9,0,2,h)}
  },false))
- const seal=E.canvasMat('Gate_roundel',()=>texture(512,512,(c,w,h)=>{
-    c.translate(256,256);c.fillStyle='#f4e0c4';c.strokeStyle='#aa342f';
-    for(let q of [241,224,165]){c.beginPath();c.arc(0,0,q,0,TAU);if(q===241)c.fill();c.lineWidth=q>228?9:5;c.stroke()}
-    c.fillStyle='#a33730';c.font='bold 132px KaiTi,serif';c.textAlign='center';c.fillText('新师',0,41);
-    c.font='bold 38px KaiTi,serif';for(let [i,t] of [...'新疆师范大学'].entries()){
-       c.save();c.rotate((i-2.5)*.38);c.fillText(t,0,-184);c.restore()
-    }
-    c.font='bold 32px Arial';c.fillText('1978',0,115)
- }),{alphaTest:.4})
+ const tower=gateTowers(E)
  a.box(0,1.43,0,14.44,2.86,1.31,0x795347);
  a.box(0,.156,0,14.6,.31,1.56,0x624436);
  a.box(0,2.885,0,14.51,.083,1.37,0xae8571);
@@ -35,7 +29,7 @@ export function southGate(E,M,G){
    a.panel(0,1.49,s*.662,14.44,2.72,side,slab);
    if(s>0){
      a.sign('شىنجاڭ پېداگوگىكا ئۇنىۋېرسىتېتى',0,2.341,.69,11.41,.663,0,'#fff4d9',null,{face:'Microsoft Uighur',shadow:true});
-     a.sign('新 疆 师 范 大 学',0,1.48,.697,12.26,1.174,0,'#fff2d7',null,{script:true,shadow:true})
+     a.panel(0,1.539,.692,12.205,1.132,0,inscription(E))
    }else{
      a.sign('博 学 笃 行　为 人 师 表',0,1.69,-.701,11.89,1.12,pi,'#fff3d6',null,{script:true,shadow:true})
    }
@@ -44,28 +38,9 @@ export function southGate(E,M,G){
      a.box(u,h*.5,0,.709,h,.925,sand);a.box(u,h+.01,0,.717,.045,1.022,light)
    }
    // A lane on each side, with dark railings folded back at the gatehouses.
-   const g=a.sub(s*25.375,0);
-   g.box(0,5.47,0,11.22,10.94,7.09,sand);g.box(0,.48,0,11.73,.96,7.42,edge);
-   g.block(0,0,11.6,7.65,11.15);
-   g.box(0,10.98,0,11.68,.39,7.62,light);
-   g.box(0,11.29,0,11.77,.224,7.72,edge);
-   for(let j of [-1,1]){
-     let b=g.sub(0,3.59*j,j===1?0:pi);
-     b.box(0,7.3,0,9.42,5.42,.22,0xb3927b);
-     b.box(0,7.3,.13,8.56,4.74,.24,0xdac0a7);
-     for(let k of [-1,1]){
-       b.box(k*4.84,5.26,.15,.78,10.44,.51,light);
-       b.box(k*3.46,7.35,.267,.32,4.04,.31,light);
-       b.box(k*2.41,3,.19,3.69,3.11,.35,dark);
-       b.panel(k*2.41,3,.389,3.49,2.92,0,M.facade('atrium'),.25,.25);
-       b.box(k*2.41,1.28,.23,3.94,.326,.51,light);
-       b.box(0,7.28+2.15*k,.29,8.04,.35,.46,light)
-     }
-     b.box(0,7.24,.45,3.43,3.46,.36,light);b.panel(0,7.24,.645,2.91,2.91,0,seal)
-   }
-   g.panel(-s*5.619,3.1,0,4.89,3.02,-s*pi/2,M.facade('atrium'),.5,.25);
+   tower(a.sub(s*23.14,0),s)
    for(let j=0;j<9;j++){
-     let x=31.41+j*6.17;
+     let x=31.74+j*6.17;
      a.box(s*x,1.493,0,.84,2.986,.91,sand);a.box(s*x,3.04,0,1.03,.145,1.05,edge);
      a.box(s*(x+3.1),.39,0,6.21,.78,.52,edge);
      a.box(s*(x+3.1),2.43,0,6.21,.09,.095,dark);
@@ -113,12 +88,17 @@ export function southGate(E,M,G){
     E.box(0,.18,z,14.42+.28*j,.36,.61,0x538245);
     for(let k=0;k<61;k++){
        let x=(k-30)*.242;
-       E.shape('bud',x,.49+.11*(2-j),z,.255,.223,.27,0x619136,k,0,0,1);
-       E.shape('bud',x,.613+.13*(2-j)+r()*.05,z,.193,.161,.204,[0xe73e69,0xffc232,0xe7381c][j],r()*3,0,0,1)
+       E.shape('bud',x,.405+.078*(2-j),z,.255,.223,.27,0x619136,k,0,0,1);
+       E.shape('bud',x,.496+.079*(2-j)+r()*.05,z,.193,.161,.204,[0xe73e69,0xffc232,0xe7381c][j],r()*3,0,0,1)
     }
  }
+ for(let i=-49;i<=49;i++){
+   let x=.153*i;
+   a.box(x,.21,2.515,.094,.39,.039,0xf8f6e9,0,1);
+   a.shape('box',x,.412,2.516,.066,.066,.036,0xfaf8f0,0,0,pi/4,1)
+ }
+ for(let h of [.11,.318])a.box(0,h,2.48,15.183,.047,.038,0xf4efdf,0,1)
  E.block(0,532.65,14.92,2.035,.96,0,0,'hedge');
  E.plans.push({name:'南门',x:0,z:531,w:21.4,d:2.43,yaw:0,color:'#a7775d'});
- for(let s of [-1,1])E.plans.push({name:'',x:s*25.375,z:531,w:11.22,d:7.09,yaw:0,color:'#c6a184'})
+ for(let s of [-1,1])E.plans.push({name:'',x:s*25.44,z:531,w:11.95,d:7.09,yaw:0,color:'#c6a184'})
 }
-

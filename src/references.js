@@ -42,9 +42,6 @@ export function detailsFromPlan(E,G,A){
     }
  }
  E.groupAs('B007');
- for(let [x,z,w,d,h] of [[4,-57,45,45.5,16.4],[-28,-47,30,22,12.96],[35,-47,27,24,12.96],[-7,-39,73,14.7,12.21]]){
-   A.flat(area(x,z),0,0,w,d,h,'wing');
- }
  // Two points labelled as milk-tea outlets. Shop fittings, dimensions and signage are illustrative.
  const cup=(a,x,y,z,color)=>{
    a.shape('post',x,y+.128,z,.091,.25,.091,color,0,0,0,2);
@@ -59,7 +56,7 @@ export function detailsFromPlan(E,G,A){
    a.box(-1,1.4,.046,.56,.326,.119,0x214349);
    a.sign('欢 迎 光 临',-1,1.421,.11,.51,.16,0,'#feefd4','#38624d')
  }
- logo(area(-8.4,-1.3,pi,4.14),'图 书 馆  ·  奶 茶');
+ logo(area(-8.4,-1.3,pi),'图 书 馆  ·  奶 茶');
  E.groupAs('Market');
  const [,,sx,sz]=places.poi[1],tea=area(sx,sz,-.561);
  tea.box(0,1.47,-1.13,4.67,2.94,2.27,0x467361);tea.block(0,-1.13,4.67,2.27,3.24);
@@ -73,4 +70,3 @@ export function detailsFromPlan(E,G,A){
  G.bench(260.15,92.74,-1.34);
  G.guidepost(253.4,72.7,'立行广场','奶茶')
 }
-

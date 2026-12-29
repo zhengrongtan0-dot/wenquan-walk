@@ -1,4 +1,7 @@
+import {artsGround} from './arts-ground.mjs'
+import {artsPads} from '../src/arts-plan.js'
 import fs from 'node:fs'
+import {northTerrain,platformById,finishNorth,serviceRoads} from './terrace-design.mjs'
 import {plazaSteps as S,secondarySteps as T,stepsAlong,smallSteps,deck} from '../src/levels.js'
 import {local,stair,interval,flight,bounds,at,nodes,data} from '../src/survey-frame.js'
 const context=JSON.parse(fs.readFileSync('.work/relief.json'))
@@ -128,7 +131,10 @@ for(const [idText,p] of Object.entries({...P,...recut,...extra})){
      id>=44&&id<=57||[105,106,109,111,112,113].includes(id)?deck.north:
      id===20||id===21||[40,41,42,101,102,103,104,115].includes(id)?deck.lawn:0;
  if(id in westBase)y=westBase[id];
- const a=id===79?6:id===6?3.9:id===38?6.4:6.2,b=id===6?7.5:id===79?11:15.6;
+ if(id in platformById)y=platformById[id];
+ if(id in artsPads)y=artsPads[id];
+ const a=id===79?6:[4,5].includes(id)?4.18:id===6?3.9:id===38?6.4:6.2,
+ b=[4,5,6].includes(id)?7.11:id===79?11:id===108?11.2:15.6;
  pads.push({p,id,y,a,b,minX:Math.min(...xs)-b,maxX:Math.max(...xs)+b,minZ:Math.min(...zs)-b,maxZ:Math.max(...zs)+b})
 }
 function flat(x,z,y){
@@ -154,8 +160,8 @@ export function height(x,z){
  if(x< -126&&x> -756&&z<54){
    const [u,v]=westLocal(x,z);
    if(u>-176&&u<290&&v>=-93&&v<410){
-     let west=mix(13.71,12.36,smooth(u,58,71));
-     west=mix(west,5.5,smooth(u,254,292));
+     let west=mix(13.71,westBase[10],smooth(u,54,70));
+     west=mix(west,westBase[11],smooth(u,145,166));
      // Both pairs of student housing blocks form internal courtyards, on two levels.
      west=mix(west,8.07,smooth(u,0,-15.51));
      let plateau=mix(west,15.27,smooth(v,105,129));
@@ -187,11 +193,32 @@ export function height(x,z){
      if(u>=-60&&u<=-36&&v>=127&&v<=137)model=15.27
    }
  }
+ model=northTerrain(x,z,model,-interval);
  model=flat(x,z,model);
+ model=finishNorth(x,z,model,-interval);
+ // Link the new west compounds uphill of No. 10, then the lower dorms near No. 5.
+ if(x<-120&&x> -387&&z< -166&&z> -392){
+    const [u,v]=westLocal(x,z);
+    if(u>=48&&u<=307&&v<85&&v> -70){
+       const blend=smooth(u,48,54)*smooth(u,307,291)*smooth(v,-65,-17)*smooth(v,82,46)
+       const table=mix(mix(13.71,westBase[10],smooth(u,54,66)),westBase[11],smooth(u,151,162))
+       const road=mix(13.71,westBase[11],smooth(u,59,177))
+       const depth=v+7.9-2.6*smooth(u,67,157)
+       let profile=mix(table,road,smooth(Math.abs(depth),depth<0?8.61:13.9,4.19))
+       model=mix(model,profile,blend)
+    }
+ }
+ if(x< -120&&x> -393&&z< -195&&z> -385){
+    for(const p of pads)if([10,11,12].includes(p.id)&&x>p.minX&&x<p.maxX&&z>p.minZ&&z<p.maxZ){
+       model=mix(model,p.y,smooth(-distance(x,z,p.p),6.5,2.1))
+    }
+ }
+ if(x>=60&&x<=124.5&&z>44.12&&z<=73.47)model=2.88;
+ model=serviceRoads(x,z,model);
  // Limit TIN effects to its actual footprint and nearby transition.
  const [inside,d,h]=edge(x,z);
  if(inside)return h;
- if(d<16)model=mix(h,model,smooth(d,0,x<104?5:12.4));
+ if(d<16)model=mix(h,model,smooth(d,0,2.4+10*smooth(x,125,148)));
  if(z>=-126&&z<1){
     const [u,v]=local(x,z),across=Math.abs(u-stair.x);
     const fade=smooth(across,4.83,7.95),ends=smooth(v,75,79)*smooth(v,160,153);
@@ -203,11 +230,12 @@ export function height(x,z){
     let a=stepsAlong(x)-.215*smooth(x,S.start-.3,S.start+1.37)*smooth(x,S.end+.36,S.end-1.05);
     model=mix(model,a,path);
     // The wooden lookout and rear entrance occupy the same level ground.
-    model=mix(model,0,smooth(x,165,158.32)*smooth(z,62,78)*smooth(z,144,119));
+    model=mix(model,0,smooth(x,165,158.32)*smooth(x,121.5,130.8)*smooth(z,62,78)*smooth(z,144,119));
     // A narrower straight line of steps cuts through the adjoining planted bank.
     let b=smallSteps(x)-.198*smooth(x,T.start-.38,T.start+1.43)*smooth(x,T.end+.3,T.end-1.28);
     model=mix(model,b,smooth(Math.abs(z-T.z),6.17,1.78)*smooth(x,120,130)*smooth(x,198,191));
  }
+ if(x>=59&&x<122.4&&z>=47&&z<72)model=2.88;
  if(x>=192&&x<=255&&z>=24&&z<=154)model=deck.lawn;
  if(x>=179&&x<192&&z>51&&z<155){
     const edge=smooth(x,179,184.52)*smooth(z,51,61)*smooth(z,155,144);
@@ -219,7 +247,7 @@ export function height(x,z){
     model=mix(model,-1.68,near);
     if(x<=158.13&&x>149&&z>80&&z<105)model=0;
  }
- return model
+ return artsGround(x,z,model)
 }
 export {ring}
 

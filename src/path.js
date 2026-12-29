@@ -1,3 +1,6 @@
+import {hospitalDrive,eastDrive} from './arts-plan.js'
+import {artsStreet,leftTurn,toCenter,toTrack,hospitalVisit} from './trails.js'
+import {plazaRoute,ridgeRoute,toDining} from './campus-grade.js'
 import {inBounds,clamp} from './engine.js'
 import {restaurant,upstairs,canteen as hall} from './canteen.js'
 import {W as atWest,westLocal} from './west-frame.js'
@@ -121,6 +124,47 @@ export function navigation(E){
    const track=(a,b)=>a>107&&a<355&&b>=-305&&b< -112;
    const teaching=(a,b)=>a>=18&&a<128&&b>=91&&b<=132;
    const plaza=(a,b)=>a>=195&&a<279&&b>=42&&b<=137;
+   // Trails avoid the planted banks even when a grid shortcut is technically passable.
+   const strip=(a,b)=>a>220&&a<370&&b>=39&&b<405
+   const clinic=(a,b)=>a>=393&&a<443&&b>=-27&&b<=47
+   const science=(a,b)=>a> -112&&a< -44&&b< -85&&b> -162
+   const activity=(a,b)=>a> -10&&a<56&&b< -100&&b> -178
+   const dining=(a,b)=>a> -160&&a< -101&&b<=-227&&b>=-295
+   const fourth=(a,b)=>a< -119&&a> -185&&b>10&&b<62
+   const forecourt=(a,b)=>a>=-40&&a<=41&&b>=-21&&b<=116
+   const use=(a,b,path)=>{
+       const back=b(x,z)&&a(u,v)
+       return back||a(x,z)&&b(u,v)?via(path,back):null
+   }
+   if(strip(x,z)&&strip(u,v)&&Math.abs(z-v)>57){
+      const pts=artsStreet.slice(2,-1).filter(([,b])=>b>Math.min(z,v)-.8&&b<Math.max(z,v)+.8)
+      if(pts.length>1){const r=via(pts,z>v);if(r)return r}
+   }
+   // The clinic stands behind a cut. The clear patch between two road bends
+   // is too steep to be a shortcut, even where a coarse grid can cross it.
+   if(clinic(x,z)!==clinic(u,v)){
+      const fromClinic=clinic(x,z),[a,b]=fromClinic?[u,v]:[x,z]
+      if(a<371&&b> -38){
+         const pts=hospitalVisit.slice(2,-1).filter(([,z],i)=>i>4||z>=b-11)
+         if(b<34)pts.unshift(eastDrive[0])
+         const r=via(pts,fromClinic);if(r)return r
+      }else if(a>445||b< -55){
+         const r=via(hospitalDrive.slice(2),fromClinic);if(r)return r
+      }
+   }
+   if(forecourt(x,z)&&forecourt(u,v)&&Math.max(z,v)>79&&Math.min(z,v)<38){
+      const r=via(plazaRoute.slice(1,6),v>z);if(r)return r
+   }
+   const above=(x,z)=>science(x,z)||activity(x,z)
+   const fromHall=(forecourt(x,z)?z:v)>83?plazaRoute.slice(1,-1):[]
+   const trip=use(forecourt,fourth,[...fromHall,...ridgeRoute.slice(0,2),...leftTurn])
+      ||use(forecourt,above,[...fromHall,...ridgeRoute,...(activity(x,z)||activity(u,v)?toCenter.slice(1,10):[])])
+      ||use(fourth,above,[...leftTurn.slice().reverse(),...ridgeRoute.slice(3)])
+      ||use(science,activity,toCenter.slice(0,10))
+      ||use(science,dining,toDining)
+      ||use(activity,dining,toDining.slice(1))
+      ||use(dining,track,toTrack.slice(1,-1))
+   if(trip)return trip
    if(library(x,z)&&track(u,v)||track(x,z)&&library(u,v)){
        const path=via([at(stair.x,stair.start-.61),at(stair.x,stair.end+.63)],track(x,z))
        if(path)return path
@@ -176,5 +220,5 @@ export function navigation(E){
    const [x,z]=points.at(-1);
    return Math.abs(E.level(x,z,height)-E.level(x,z,ty))<.39
  }
- return {plan,lineClear:low.lineClear,check}
+ return {plan,lineClear:low.lineClear,check,rejoin:low.plan}
 }

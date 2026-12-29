@@ -3,6 +3,9 @@ import {spawnSync} from 'node:child_process'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 const cases=[
+ "profile-east",
+ "trace-trails",
+ "trail-test",
  "gallery-test",
  "landings-test",
  "courtyard-test",

@@ -13,15 +13,22 @@ export function grounds(E,M){
  }
  function road(ax,az,bx,bz,width=9,type='lane'){
    let x=(ax+bx)/2,z=(az+bz)/2,angle=Math.atan2(bx-ax,bz-az),d=Math.hypot(ax-bx,az-bz),a=area(x,z,angle);
-   E.roads.push([ax,az,bx,bz,width,type]);let lane=type==='lane',m=lane?M.asphalt:type==='wood'?M.wood:M.walk;
+   E.roads.push([ax,az,bx,bz,width,type]);let lane=type==='lane'||type==='ridge',m=lane?M.asphalt:type==='wood'?M.wood:M.walk;
    let h=(lane?.013:type==='wood'?.028:.021)+E.roads.length*.000015;
    decal(x,h,z,width,d+width*.32,m,width/6,d/6,angle);
    for(let s of [-1,1]){
      let [u,v]=a.at(s*(width/2-.09),0);
-     decal(u,h+.002,v,.15,d,M.trim,1,d,angle,lane?0xffe7af:0xb7b4b1)
+     if(lane){
+       const [p,q]=a.at(s*(width/2-.294),0)
+       decal(p,h+.004,q,.137,d,M.paint,1,1,angle,0xeee9dc)
+       decal(u,h+.002,v,.123,d,M.trim,.047,d/3.2,angle,0xdad0be,1)
+     }else decal(u,h+.002,v,.15,d,M.trim,1,d,angle,0xb7b4b1)
    }
-   if(lane)for(let i=-d/2+8;i<d/2-5;i+=6){
-     const [u,v]=a.at(0,i);decal(u,h+.004,v,.13,2.8,M.trim,.01,.38,angle,0xffe9b6,1)
+   if(lane&&width>=7.65&&d>5.32){
+      const gap=width>=10?0:Math.min(6.5,d*.24)
+      decal(x,h+.006,z,.146,d-gap,M.paint,1,1,angle,0xeac24f)
+   }else if(lane)for(let i=-d/2+8;i<d/2-5;i+=6){
+     const [u,v]=a.at(0,i);decal(u,h+.004,v,.13,2.8,M.paint,1,1,angle,0xeac759,1)
    }
  }
  function tree(x,z,h=8,style='broad',type='green',y=0,decorative=false){
@@ -146,13 +153,13 @@ export function grounds(E,M){
     a.box(-.19,.92,0,.26,.084,.19,0x263c43,0,2);a.box(.37,1.045,0,.05,.06,.52,0x283837,0,2);a.shade(0,.065,0,1.95,.49)
  }
  E.addGeo('bikeRing',new T.TorusGeometry(1,.068,5,24));M.lamp.side=T.DoubleSide;
- function pitch(x,z,w,d,type){
+ function pitch(x,z,w,d,type,horizontal=false){
    const soccer=type==='soccer', track=type==='track';
-   const across=type==='volley',shuttle=type==='badminton';
+   const across=type==='volley'||horizontal,shuttle=type==='badminton';
    decal(x,track?.039:.048,z,across?d:w,across?w:d,M.sports(type),1,1,across?pi*.5:0);
    E.squares.push([x,z,w,d,0,track?'#c77862':soccer?'#83b633':shuttle?'#497ea3':type==='basket'?'#d58869':across?'#eda75d':'#56b1a5']);
    if(track)return;
-   if(across||shuttle){
+   if(across&&!soccer||shuttle){
      const a=area(x,z,across?pi*.5:0),span=(across?d:w)*.933,height=across?2.41:1.55,deep=across?.93:.70;
      for(const s of [-1,1]){
         a.box(s*span*.5,height*.5,0,.085,height+.15,.085,0x347988);
@@ -169,7 +176,7 @@ export function grounds(E,M){
      return
    }
    for(let s of [-1,1]){
-     let a=area(x,z+s*d*(soccer?.466:.46),s===1?pi:0);
+     let a=horizontal?area(x+s*w*.466,z,-s*pi/2):area(x,z+s*d*(soccer?.466:.46),s===1?pi:0);
      if(soccer){
        for(let i=0;i<3;i++)a.box(0,2.51-i*.07,-i*.81,7.5,.114,.114,0xfff4ea);
        for(let j of [-1,1]){
@@ -185,28 +192,6 @@ export function grounds(E,M){
      }
    }
  }
- function streets(){
-   addTerrain(E,M);
-   square(0,120,65,190);square(0,5,106,42);
-   for(let x of [-27,-24,-10,10,24,27])decal(x,.041,116,Math.abs(x)===24?.45:1.02,183,M.trim,.6,57);
-   for(let i=0;i<8;i++){
-     let z=35+i*22;
-     decal(0,.039,z,53,.37,M.trim,18,.2);
-     for(let x of [-12,12]){decal(x,.043,z,2.52,2.52,M.trim,.52,.52,pi/4);decal(x,.044,z,1.62,1.62,M.stone,.36,.36,pi/4)}
-   }
-   for(let s of [-1,1]){
-     for(let i=0;i<12;i++){
-       let z=18+i*16;if([34,114,210,226,290].includes(z))continue;
-       tree(s*23,z,6.12+rand()*1.37,i%4===2?'spire':'broad',i%5===3?'gold':'green');
-       if(i%2===0)lamp(s*18.6,z+3.6,true);
-       if(i%3===1)bench(s*20.1,z+4.6,-s*pi/2);
-       if(i%3!==2)bed(s*22.4,z+1,4.1,11,i%2===0?[0xe8444c,0xff5367,0xec3845]:[0xffd140,0xfff7dd,0xff9033])
-     }
-     for(let i=0;i<5;i++){
-       let z=37+i*37.9;
-       bed(16*s,z,2.3,11.4,[0xf7483c,0xffda44,0xff9836]);
-     }
-   }
- }
+ function streets(){addTerrain(E,M)}
  return {bed,lamp,tree,square,road,bench,guidepost,pitch,bike,streets}
 }

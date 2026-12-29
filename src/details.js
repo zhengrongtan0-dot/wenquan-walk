@@ -8,12 +8,12 @@ export function photoDetails(E,M,G,A,terrain){
  const hill=groundBase;
  for(let i=0;i<32;i++){
     let u=-64+rs()*122,v=i%2?-132:-190;
-    if(Math.abs(u-42)<18&&v===-190||u< -14&&v===-132||u>=-16&&u<=31||hill(u,v)<.06||E.roads.some(([a,b,x,z,w])=>gap(u,v,a,b,x,z)<w*.5+1.2))continue;
+    if(E.contact(u,v,1,3,E.level(u,v))||E.plans.some(b=>Math.abs(u-b.x)<b.w*.52+2&&Math.abs(v-b.z)<b.d*.52+2)||Math.abs(u-42)<18&&v===-190||u< -14&&v===-132||u>=-16&&u<=31||hill(u,v)<.06||E.roads.some(([a,b,x,z,w])=>gap(u,v,a,b,x,z)<w*.5+1.2))continue;
     G.tree(u,v,3.4+rs()*4,'broad','green')
  }
  for(let i=0;i<850;i++){
     let x=-65+rs()*119,z=-161+(17+rs()*22)*(i%2?1:-1);
-    if(Math.abs(x-43)<24&&Math.abs(z+170)<12||x>-16&&x<31&&z>-203||E.roads.some(([a,b,u,v,w])=>gap(x,z,a,b,u,v)<w*.5+.58))continue;
+    if(E.plans.some(b=>Math.abs(x-b.x)<b.w*.52+1&&Math.abs(z-b.z)<b.d*.52+1)||Math.abs(x-43)<24&&Math.abs(z+170)<12||x>-16&&x<31&&z>-203||E.roads.some(([a,b,u,v,w])=>gap(x,z,a,b,u,v)<w*.5+.58))continue;
     let y=0,h=.11+rs()*.287;
     shape('cone',x,y+h*.45,z,.087,h,.082,rs()<.5?0x74944a:0x96b948,rs()*6,.22,.16,2);
     if(i%7===0)shape('bud',x,y+h,z,.056,.045,.057,0xffe062,i,0,0,2)
@@ -81,14 +81,6 @@ export function photoDetails(E,M,G,A,terrain){
  shape('post',poleX,2.23,poleZ+.054,.083,.036,.083,0x185961,0,pi/2,0,1);
 
  E.groupAs('Details');
- G.road(-87,-29,-87,43,5.62,'lane');
- for(let i=0;i<11;i++){
-    let z=-24+i*6;
-    box(-82.4,1.84,z,.5,3.67,6.02,0xe3ca9d);box(-82.4,3.72,z,.73,.19,6,0xd2b281);
-    box(-82.4,1.99,z-2.96,.69,4.12,.46,0xe5c396);block(-82.4,z,.69,6,4.16);
-    for(let side of [-1,1])G.tree(-87+side*3.57,z,6.83+rs()*1.35,'broad','green');
-    if(i%2)G.bench(-84.43,z+2.2,-pi/2)
- }
   // Staggered crossing stripes and stone bollards
  for(let [cx,cz,ang] of [[136,95,0],[80,212,pi/2],[38,256,0],[-41,258,0],[184,211,pi/2]]){
    let a=area(cx,cz,ang);
@@ -109,7 +101,7 @@ export function photoDetails(E,M,G,A,terrain){
    a.box(0,4.11,0,.653,.093,.653,0x465153);
    a.block(0,0,.389,.389,4.11,0,0,'post')
  }
- for(let x of [-25.55,25.55])for(let z of [40,61,84,125,161,205]){
+ for(let x of [-25.55,25.55])for(let z of [99,125,161,205]){
     column(x,z);box(x,.28,z+2,.64,.569,2.13,0x8c877d,0,1);block(x,z+2,.64,2.13,.57,0,0,'bench')
  }
 
@@ -128,8 +120,7 @@ export function photoDetails(E,M,G,A,terrain){
     }
  }
  for(let k=0;k<11;k++)G.bike(-218+k*1.1,-198,.213);
- G.square(-145,68,62,59);A.staircase(-145,71,34,12,3.39,18,1);A.staircase(-145,45,34,11,3.39,18,-1);
- box(-145,1.68,57.5,34,3.39,3.1,0xc0a785);block(-145,57.5,34,3.18,3.18);E.floor(-145,57.5,34,3.17,3.39);
+ G.road(-145,92,-145,34,9.86,'path');
  shape('stone',-169,1.88,67,2.35,2.62,1.92,0x817970,1.13,0,.245);block(-169,67,4.39,3.97,4.4);
  G.bed(-169,69.45,6,1.61,[0xf6e68b,0xff9938,0xe86147]);G.lamp(-162,81,true);G.lamp(-127,81,true);G.lamp(-132,47,true)
 }

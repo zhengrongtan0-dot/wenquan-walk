@@ -1,3 +1,4 @@
+import {libraryFootprint} from './library.js'
 import {shadedRelief,walkProfile,graphProfile} from './map-relief.js'
 import {boundary,clamp,pi,TAU} from './engine.js'
 import {stops,fieldCenter} from './campus.js'
@@ -44,6 +45,13 @@ export function mapSystem(E,directory,nav){
  }
  for(let v=stair.start;v<=stair.end;v+=1.34)line(c,...at(stair.x-4.2,v),...at(stair.x+4.2,v),.64,'#ae8965');
  for(let [x,z,w,d,r,col] of E.squares)rect(x,z,w,d,col,r);
+ for(let [a,b,u,v,w,t] of E.roads)if(t==='steps'){
+    rect(a,(v+b)*.5,w,b-v,'#cabaa7')
+    for(let i=0;i<9;i++)line(c,a-w/2,b+(v-b)*i/9,a+w/2,b+(v-b)*i/9,.397,'#977c5e')
+ }
+ for(let [x,z] of [[-75,-97.4],[-24.21,61.29],[24.21,61.29]]){
+   circle(c,x,z,4.98,'#56869c');c.fillStyle='#fff';c.font='bold 7.67px sans-serif';c.textAlign='center';c.fillText('P',x,z+2.72)
+ }
  rect(222,74,48,74,'#509f89');rect(222,72,42,64,'#78b873');rect(222,42.14,20.6,5.55,'#b45040');
  rect(222,76,29,29,'#edf9be');rect(222,76,27,27,'#8cc986');
  for(let [x,z,r,col] of E.trees)circle(c,x,z,Math.max(r,2),'#'+(col).toString(16).padStart(6,'0')+'9b');
@@ -170,7 +178,7 @@ export function mapSystem(E,directory,nav){
      const chosen=all[selected];
      for(let b of directory){
        let p=b.plan,steps=p.points??layout.P[7];
-       if(p.id===7)steps=[[-53,-43],[53,-43],[53,-6],[22,-6],[22,0],[-22,0],[-22,-6],[-53,-6]];
+       if(p.id===7)steps=libraryFootprint();
        const active=b===chosen;
        fc.beginPath();for(let [x,z] of steps)fc.lineTo(x,z);fc.closePath();
        fc.fillStyle=groups[b.category][1];fc.fill();

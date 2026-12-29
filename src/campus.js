@@ -1,3 +1,7 @@
+import {eastGardens} from './east-scene.js'
+import {eastWidth,eastDrive} from './arts-plan.js'
+import {artsCampus} from './arts.js'
+import {axialCourt} from './axial-court.js'
 import {six,seven} from './canteen.js'
 import {westCampus} from './west-campus.js'
 import {westClear} from './west-frame.js'
@@ -23,14 +27,14 @@ const {P,Q}=layout, R=alignRoads(layout.R);
 // A building number as the second value anchors the stop to the accessible door of that footprint.
 // Explicit four-coordinate stops store a spawn and a stamp, in local meters from layout.json.
 export const stops=[
- ['黄文弼图书馆',[0,103,0,21],'拾级而上，穿过正门就能抵达一层阅览室。','阅览室'],
+ ['黄文弼图书馆',[0,103,0,21],'上第一段长阶，到行远楼和行知楼之间的停车平台。再上第二段，穿过馆前广场就是正门。','阅览室'],
  ['南门',[0,551,0,536.4],'绕过校名石，从两侧进校，沿胡杨大道向北走。','校门'],
  ['校训石',[0,370,0,356],'“博学笃行，为人师表”。沿石板路前往图书馆。','花园'],
  ['行政楼',19,'沿楼前的紫色花带散步，走过木栈道。','大厅'],
  ['一号教学楼',39,'走进正学楼，看看讲台上今天写了什么。','教室'],
  ['二号教学楼',38,'沿齐学楼一层走廊穿到后门，出门左侧就是致远亭。','教室'],
  ['三号教学楼',37,'治学楼与齐学楼隔着广场相望，回头拍一张。','教室'],
- ['四号教学楼',8,'到笃学楼找一间安静的教室。','教室'],
+ ['四号教学楼',8,'面朝图书馆左转，沿广场穿过林荫道，到笃学楼找一间安静的教室。','教室'],
  ['昆仑讲堂',6,'走进讲堂，在红色座椅之间穿行。','讲堂'],
  ['生科实验楼',9,'去实验室看一看，再沿路前往运动区。','实验室'],
  ['田径场',[places.track[0],places.track[1]+21,...places.track],'走到草地正中，面朝球门按空格射门。','踢球'],
@@ -44,7 +48,7 @@ export const stops=[
  ['9号宿舍楼',11,'从公寓楼下找到通往教学区的小路。','宿舍'],
  ['行知楼',5,'走进实验室，看看靠窗一排的电脑。','实验室'],
  ['林荫小径',[-87,-28,-87,10],'在树荫下的长椅旁，看阳光穿过树叶。','林荫道'],
- ['山坡弯道',[-27,-145,-25,-174],'沿弯道走过活动中心，回头看球场和远山。','观景'],
+ ['山坡弯道',[39.6,-186,21,-206],'沿弯道走过活动中心，回头看球场和远山。','观景'],
  ['公寓灯廊',10,'按 O 选冬日、夜晚和下雪，在宿舍楼前留下脚印。','灯廊'],
  ['测量实习草坡',[...at(-4.5,100),...at(17,118)],'从图书馆一侧下楼，右边是实测草坡。按 I 看三角网和高程。','实习点'],
  ['桃李山步道',[491,73,...Q[3]],'沿桃李山步道上行，在高处俯瞰家属区、钟楼和文科楼群。','观景'],
@@ -53,14 +57,14 @@ export const stops=[
  ['博雅餐厅',42,'赶在午休前，看看热气腾腾的窗口。','食堂'],
  ['春晖农场',[-317,301,-308,321],'沿山腰木栈道走到农田，看看坡上的果树和种植行。','农场'],
  ['食堂旁草地',[245,-6.4,245,-23.5],'穿过食堂旁边的草地，从树荫下望向田径场。','草地'],
- ['校医院',79,'在桃李山脚下，浅绿色十字标记着门诊大厅。','门诊'],
+ ['校医院',79,'由文科楼前的柏油路转入上坡支路，在坡上找到门诊大厅。','门诊'],
  ['体育馆',107,'从跑道旁的道路走进体育馆，里面有一排乒乓球桌。','体育馆'],
- ['大学生活动中心',108,'从山坡弯道走下来，看看学生社团的展台。','展厅'],
+ ['大学生活动中心',108,'从图书馆向左沿路上坡，经过停车场，去活动中心看看学生社团的展台。','展厅'],
  ['学术交流中心',105,'穿过北苑食堂旁边的路，走到交流中心的大拱窗下。','大厅'],
- ['文科8号楼',104,'文润楼面向运动场地，进去看看讲堂。','讲堂'],
+ ['文科8号楼',104,'文润楼门前是平坦的柏油路。校医院在路对面的护坡上方。','讲堂'],
  ['北苑食堂',106,'从商业街沿路向南走，选个窗口吃午餐。','食堂'],
  ['排球场',[322,257,322,296],'从网边绕到另一侧，抬头看看文科楼群。','球场'],
- ['小足球场',[320,326,330.5,342],'在文科楼钟楼旁，走到球场中圈合影。','球场'],
+ ['小足球场',[319.4,327.81,330.5,328.18],'钟楼旁两片小足球场并排，走到北侧球场的中圈合影。','球场'],
  ['文育楼',20,'从文科楼群南边的门廊进楼，看看大厅。','大厅'],
  ['东门商业楼',109,'东门附近的小铺和餐饮窗口，到了晚上灯会亮。','商店'],
  ['羽毛球场',[318.5,390.1,342,390.1],'从文科楼群出发，找一片靠山的羽毛球场。','球场'],
@@ -88,7 +92,7 @@ function locate(E){
      const {x,z,yaw}=door;
      b.tx=x+Math.sin(yaw)*3.1;b.tz=z+Math.cos(yaw)*3.1;
      if(b.id===22){b.tx=x+Math.sin(yaw)*18;b.tz=z+Math.cos(yaw)*18}
-     let options=b.id===7?[12,11,10]:b.id===19?[14,11]:[8,26,6].includes(b.id)?[15,13,11,10]:[23,19,17,14,11,9,7,5];if(b.id===22)options=[40,37,30];if(b.id===31)options=[8.24,7.89];if(b.id===39)options=[7.5,6.5,5];
+     let options=b.id===7?[12,11,10]:b.id===19?[14,11]:[8,26,6].includes(b.id)?[15,13,11,10]:[23,19,17,14,11,9,7,5];if(b.id===22)options=[40,37,30];if(b.id===30)options=[11.74,10.2,8.54];if(b.id===31)options=[8.24,7.89];if(b.id===39)options=[7.5,6.5,5];
      let len=options.find(v=>{
        for(let t=3;t<v+5.8;t+=.5)if(!valid(x+Math.sin(yaw)*t,z+Math.cos(yaw)*t,.62))return false;return true
      })||8;
@@ -114,7 +118,7 @@ function courts(E,G,Mats){
  westStand(E,Mats,G,cx,cz);
  for(let [type,x,z,w,d] of places.courts){
    G.square(x,z,w,d,undefined,0,.03117);
-   if(type==='football')G.pitch(x,z,41,54,'soccer');
+   if(type==='football')for(let side of [-1,1])G.pitch(x,z+side*13.82,49.1,26.64,'soccer',true);
    if(type==='lixing')lixing(E,Mats,G,x,z,w,d)
  }
  for(let [type,id,x,z,w,d] of places.sportPoints)G.pitch(x,z,w,d,type);
@@ -123,13 +127,6 @@ function approach(E,G,M){
  const {box,line,shape,sign,decal,block,area}=E;
  G.streets();
  for(let s of [-1,1]){
-    for(let [z,h,style] of [[99,7.98,'gold'],[88,9.6,'gold'],[75,7.4,'green'],[58,6.5,'green'],[40,6,'green']]){
-      const u=(z===99?7.16:z===88?8.9:10.8)*s;
-      G.tree(u,z,h+(s<0?.85:0),'broad',s<0&&z===99?'green':style);
-      G.bed(u,z,3.4,6.72,z===99?[0xf05b46,0xff713d,0xffd64f,0xffede9]:[0xfe6f4b,0xffab27,0xf25336])
-    }
-    G.bench(s*6.7,94.1,-s*pi/2);G.lamp(s*5.02,94.56,true);
-    G.lamp(s*8.49,72.8,true);G.lamp(s*8.49,50.2,true);
     for(let j=0;j<10;j++){
        let z=230+15*j;
        G.bed(s*18.5,z,6,12.6,j%2?[0xdd4937,0xf35e2c,0xffb23e]:[0xf4c55a,0xfff2b5,0xfe9a44]);
@@ -146,17 +143,12 @@ function approach(E,G,M){
  G.square(0,444,8.4,158,M.walk);G.square(0,531,101,34,M.stone);
  for(let x of [-9,9])decal(x,.04,286,.59,134,M.trim,.45,26);
  for(let j=0;j<6;j++)G.bed(47+j*5.4,409.4,4.1,9.23,[0x7751b9,0x9969bd,0xc79af7]);
- G.guidepost(-12.5,132,'三号教学楼','二号教学楼');G.guidepost(13,31,'图书馆','昆仑讲堂');
+ G.guidepost(-12.5,132,'三号教学楼','二号教学楼');G.guidepost(28.21,30.8,'四号教学楼','昆仑讲堂');
  G.guidepost(15,218,'春晖山','行政楼');G.guidepost(132.08,98.26,'教学区','文科楼');
  G.guidepost(175,-80,'田径场','北苑');G.guidepost(-38,-78,'公寓区','运动场');
  for(let i=0;i<9;i++)G.bike(33,118+i*.83,pi*.31);
  for(let i=0;i<6;i++)G.bike(80+i*.83,-43,.11);
- for(let [x,z,l,ang] of [[96,81,26,pi/2],[-65,85,25,pi/2],[48,388,46,0]]){
-    if(z>300)continue;
-    let a=area(x,z,ang);a.box(0,5.41,0,l,.68,4.68,0xdebb87);a.box(0,9.11,0,l,.57,4.84,0xaa6944);
-    a.box(0,7.29,0,l,3.14,4.12,0x3e6574);a.block(0,0,l,4.81,4.26,5.02);
-    for(let s of [-1,1])for(let j=0;j<l/2;j++)a.box(j*2-l*.5+.5,7.29,s*2.08,.15,3.14,.17,0xf0cd9b,0,1)
- }
+
 }
 import {forecourts} from './forecourts.js'
 export function makeCampus(scene,exportGroups=false){
@@ -166,6 +158,8 @@ export function makeCampus(scene,exportGroups=false){
  E.groupAs('B007');A.library();E.groupAs('SouthGate');A.gate();
  Object.assign(E.plans.find(p=>p.kind==='library'),{id:7,modelHeight:54.34});E.entries.find(p=>p.type==='library').id=7;
  vectorBlocks(E,M,A,G);
+ artsCampus(E,M,G);
+ axialCourt(E,M,G);
  westCampus(E,M,G);
  E.groupAs('Parks');const terrain=parks(E,M,G);
  E.groupAs('Sports');courts(E,G,M);E.groupAs('Stairs');stepsToTrack(E,M);
@@ -177,19 +171,20 @@ export function makeCampus(scene,exportGroups=false){
    for(let j=1;j<road.length;j++){
      if(+id===54&&j===road.length-1||+id===31&&j===2||+id===45&&j===3)continue;
      const a=road[j-1],b=road[j];if(Math.hypot(b[0]-a[0],b[1]-a[1])<.001)continue;
-     G.road(...a,...b,[1,25,26,33,34,48,49,51].includes(+id)?8.37:5.83);
-     const diam=[1,25,26,33,34,48,49,51].includes(+id)?8.38:5.86;
+     const main=+id===26||+id===1&&j>=10&&j<eastDrive.length+8
+     const diam=main?eastWidth:[1,25,26,33,34,48,49,51].includes(+id)?8.37:5.83;
+     G.road(...a,...b,diam);
      decal(a[0],.012,a[1],diam,diam,M.junction)
    }
  }
- G.road(-77,58,-77,84,8.6,'path');G.road(-107,-99,-58,-99,8);
- G.road(-85,0,-128,0,5,'path');G.road(-25,34,47,34,7,'path');
+
  G.road(251,211,251,229,6,'path');
  for(let [id,w,...arr] of places.links)for(let i=1;i<arr.length;i++){
     const [x,z]=arr[i-1],[u,v]=arr[i];if(Math.hypot(u-x,v-z)<.35)continue;
     G.road(x,z,u,v,w,w<5?'path':'lane');
     if(w>=5)decal(x,.012,z,w,w,M.junction)
  }
+ eastGardens(E,M,G);
  // Rows of booths at the east market; their footprints are interpretive additions.
  E.groupAs('Market');let m=area(708.39,-158.85,.08313);
  for(let j=0;j<4;j++){
@@ -208,6 +203,7 @@ export function makeCampus(scene,exportGroups=false){
     if(len<18)continue;
     for(let j=14;j<len-9;j+=32){
       let u=ax+(bx-ax)*j/len+(w*.5+1.29)*(bz-az)/len,v=az+(bz-az)*j/len-(w*.5+1.29)*(bx-ax)/len;
+      if(u>355&&u<379&&v>12&&v<422)continue;
       if(!inBounds(u,v)||westClear(u,v)||E.contact(u,v,1.28,3,E.level(u,v))||E.level(u,v)-groundBase(u,v)>.15||u>119&&u<202&&v>27&&v<163||Math.abs(u)<39||E.plans.some(p=>Math.abs(u-p.x)<p.w*.52+2&&Math.abs(v-p.z)<p.d*.52+2)||E.squares.some(([x,z,w,d])=>Math.abs(u-x)<w/2+1&&Math.abs(v-z)<d/2+1))continue;
       G.lamp(u,v)
     }
@@ -219,6 +215,7 @@ export function makeCampus(scene,exportGroups=false){
  for(let i=0;i<4160;i++){
     const x=random()*1728-839,z=random()*1032-453;
     if(!inBounds(x,z)||westClear(x,z)||measured(x,z)||Math.abs(x)<48||E.contact(x,z,1,2,E.level(x,z))||E.level(x,z)-groundBase(x,z)>.12||x>119&&x<202&&z>27&&z<163)continue;
+    if(x>315&&x<398&&z> -3&&z<218)continue;
     if(insidePoly(x,z,places.lawn)||insidePoly(x,z,places.farm))continue;
     if(x< -475&&random()>.27)continue;
     if(E.plans.some(p=>Math.abs(x-p.x)<p.w*.51+3.3&&Math.abs(z-p.z)<p.d*.51+3.3)||E.squares.some(q=>Math.abs(x-q[0])<q[2]*.51+2&&Math.abs(z-q[1])<q[3]*.51+2))continue;

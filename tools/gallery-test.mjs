@@ -10,9 +10,9 @@ try{
  await page.waitForFunction(()=>window.audit&&document.querySelector('#loader').hidden,null,{timeout:49000})
  const photo=async key=>{await page.waitForTimeout(231);await page.screenshot({type:'jpeg',quality:92,path:'.work/frame-'+key+'.jpg'})}
  await page.keyboard.press('z')
- await page.waitForFunction(()=>document.querySelectorAll('#frameGrid img').length===64&&Array.from(document.querySelectorAll('#frameGrid img')).every(x=>x.complete&&x.naturalWidth===294))
+ await page.waitForFunction(()=>document.querySelectorAll('#frameGrid img').length===80&&Array.from(document.querySelectorAll('#frameGrid img')).every(x=>x.complete&&x.naturalWidth===294))
  const items=page.locator('#frameGrid button:visible'),search=page.locator('#frameLookup')
- assert.equal(await items.count(),64)
+ assert.equal(await items.count(),80)
  await photo('desktop')
  assert.ok(await page.locator('#frameGrid button').first().evaluate(n=>n.getBoundingClientRect().height>133))
  await page.click('#frameFilters button:nth-child(2)')
@@ -60,5 +60,5 @@ try{
  await search.fill('abcdef');assert.ok(await page.isVisible('#frameEmpty'))
  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('frames').open)
  assert.deepEqual(requests,[]);assert.deepEqual(issues,[])
- console.log('PASS',highs,'elevated views, exact climate on walk-in, ranked place and numeric searches, 64 offline thumbnails')
+ console.log('PASS',highs,'elevated views, exact climate on walk-in, ranked place and numeric searches, 80 offline thumbnails')
 }finally{await browser.close()}

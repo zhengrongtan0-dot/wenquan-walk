@@ -1,3 +1,4 @@
+import {fanLibrary,libraryLantern} from './library.js'
 import {southGate} from './entrance.js'
 import {headerArch,windowTrim,roofAir} from './facade-trim.js'
 import * as T from 'three'
@@ -66,7 +67,7 @@ export function architecture(E,M,G){
      portal(front,ew,H);
      decorate(front,type,rw,rd,H,name);
      let [ex,ez]=front.at(0,0);
-     entries.push({name,x:ex,z:ez,y,yaw,width:rw,depth:rd,type});
+     entries.push({name,x:ex,z:ez,y:E.level(ex,ez)-.055,yaw,width:rw,depth:rd,type});
      a.block(0,0,w,d,h-H,H)
    }else{
      a.box(0,H*.5,0,w,H,d,cream);bands(a,w,d,1,H-1,style);
@@ -138,13 +139,11 @@ export function architecture(E,M,G){
    }
  }
  function library(){
-   const H=4.14;
-   let a=area(0,-17,0,H);plans.push({name:'黄文弼图书馆',x:0,z:-17,w:44,d:34,yaw:0,kind:'library',color:mapColor.library});
-   shell(a,'黄文弼图书馆',44,34,47.2,'tower','library',0,-17,0,H);
+   const H=0;
+   let a=E.anchored(0,-17);plans.push({name:'黄文弼图书馆',x:0,z:-17,w:44,d:34,yaw:0,kind:'library',color:mapColor.library});
+   shell(a,'黄文弼图书馆',44,34,47.2,'tower','library',0,-17,0,0);
+   fanLibrary(E,M,G)
    for(let s of [-1,1]){
-     flat(a,33.15*s,-7,24,37,13.42,'wing');
-     flat(a,44.55*s,-11.49,17.6,31,10.9,'wing');
-     plans.push({name:'',x:37.5*s,z:-24,w:31,d:37,yaw:0,kind:'library',color:mapColor.library});
      a.box(s*20.36,25.42,17.42,3.83,44.27,1.77,0xead2af);
      a.box(s*18.34,25,17.5,.41,43.29,1.72,0x846448);
      a.box(s*17.92,25,17.19,.65,42.08,1.16,0x323d44);
@@ -187,7 +186,7 @@ export function architecture(E,M,G){
    windowTrim(a.sub(0,17.057),35.68,6.09,35.34,9,9,'tower',true,(x,y)=>Math.abs(x)<3.597&&y>39);
    for(let k of [-1,1]){
      roofAir(a,k*12,9.65,48.32,3);
-     roofAir(a,k*31.12,-17.3,13.55,2);
+
      for(let row=0;row<4;row++){
         const b=a.sub(k*(6.17+5.39*row),19.54);
         for(let side of [-1,1])b.box(side*.44,2.72,.718,.091,3.547,.031,0xd3b895,0,2);
@@ -216,31 +215,13 @@ export function architecture(E,M,G){
         for(let k=0;k<5;k++)a.box(u,50.17,v,2.74,.053,.087,0xb4b1aa,pi*k/5,1)
       }
    }
-   // Glazed lantern with a ridgeline, metal mullions and perimeter curb.
-   a.box(0,48.53,1.8,11.06,.66,26.14,0x80766b);
-   for(let s of [-1,1]){
-     a.shape('box',s*2.61,49.27,1.8,5.43,.176,25.62,0x3e697b,0,0,-s*.17);
-     a.box(s*5.402,48.815,1.8,.295,.379,26.17,0xd7d1bf);
-     for(let i=-7;i<=7;i++)a.shape('box',s*2.61,49.396,1.8+i*1.832,5.49,.171,.111,0x93b7bb,0,0,-s*.17);
-     for(let i=1;i<4;i++)a.box(s*i*1.32,49.858-i*.225,1.8,.101,.105,25.68,0x86a6b4)
-   }
-   a.box(0,49.895,1.8,.225,.185,25.83,0xcad6cf);
+   libraryLantern(E,M,a)
    a.panel(0,42.62,17.553,36,2.94,0,M.facade('atrium'),2.5,.25);
    a.box(0,42.63,18.38,7.19,7.17,1.52,trim);
    a.panel(0,42.63,19.213,5.68,5.89,0,M.facade('atrium'),.51,.51);
    a.box(0,39.09,18.36,7.56,.34,2.21,0xefdbc3);
-   // Raised podium with two stairways, long parapets and planted flanks.
-   box(0,H/2,-25.5,111,H,65,base);decal(0,H+.008,-25.5,111,65,M.stone,18,11);
-   block(0,-25.5,111,65,H-.209);E.floor(0,-25.5,111,65,H);
-   staircase(0,22.4,42,15.44,H,24);staircase(0,-70.8,30,12.85,H,22,-1);
-   for(let s of [-1,1]){
-     G.lamp(s*20.17,5,true,H);G.lamp(s*23.6,22.89,true);
-     G.bed(s*32.7,15.88,16,5.1,[0xf5513c,0xffa728,0xffdb55]);G.tree(s*28,11.4,10.9,'broad','gold');
-     G.tree(s*39,12.19,9.7,'broad','green');
-     for(let j=0;j<5;j++)G.tree(s*(57.48+j*4.01),-24,12.6+rand()*3.6,'spire',j%2===0?'gold':'green');
-     for(let j=0;j<3;j++){let x=s*(22.96+j*2.77);G.tree(x,4.57,5.81+j*.46,'spire',j===1?'gold':'green',H)}
-     G.bench(s*12.5,5.53,pi,H)
-   }
+   // This doorway is on the upper court. The two long stairs occur beyond the open paving.
+   for(let s of [-1,1])G.lamp(s*20.17,5.62,true)
  }
  function gate(){
     southGate(E,M,G);

@@ -37,6 +37,8 @@ const target=new Float32Array(length*2)
 const segments=[],smooth=v=>v<=0?0:v>=1?1:v*v*(3-2*v)
 let time=0
 const levels={
+ double:[.342,0,0,.173],four:[.58,0,0,.16],ridge:[.514,0,0,.165],longroad:[.591,0,0,.14],
+ bank:[.658,0,0,.14],asphalt:[.534,0,0,.163],corridor:[.614,0,0,.151],clinic:[.527,0,0,.13],
  open:[.24,0,0,.21],gate:[.6,0,0,.123],walk:[.841,0,0,.119],steps:[.67,0,0,.14],
  library:[.085,0,0,.055],arches:[.564,0,0,.15],class:[.077,0,0,.051],
  pavilion:[.946,0,.325,.068],late:[0,0,.172,.244],stairs:[.418,0,1.26,.123],
@@ -108,7 +110,7 @@ const raw='.work/film-mix.f32'
 fs.writeFileSync(raw,Buffer.from(target.buffer))
 fs.writeFileSync('.work/film-cues.json',JSON.stringify(cueList,null,1))
 run(['-f','f32le','-ar','48000','-ac','2','-i',raw,'-codec:a','pcm_s16le','.work/film-mix.wav'])
-run(['-i','.work/wenquan-new.mp4','-i','.work/film-mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','174k','-metadata','title=奶蛙游新师 · 温泉校区','-movflags','+faststart','.work/film-audio.mp4'])
+run(['-i','.work/wenquan-new.mp4','-i','.work/film-mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','174k','-metadata','title=新疆师范大学云游览|奶蛙漫游','-movflags','+faststart','.work/film-audio.mp4'])
 run(['-xerror','-i','.work/film-audio.mp4','-f','null','-'])
 const out=run(['-i','.work/film-audio.mp4','-map','0:a:0','-ac','1','-ar','48000','-f','s16le','-'])
 assert.ok(Math.abs(out.length/2/sr-frames/fps)<.045)

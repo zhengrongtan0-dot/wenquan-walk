@@ -2,6 +2,8 @@ import photos from './gallery-data.json' with {type:'json'}
 import {searchKey} from './finder.js'
 const $=id=>document.getElementById(id)
 const aliases={
+  64:'图书馆 台阶 双阶 俯瞰',65:'图书馆 停车 休息平台 行远楼 行知楼',66:'四号教学楼 图书馆 广场',67:'生科楼 停车',68:'大学生活动中心 高地',69:'田径场 长下坡',70:'文科八号楼 校医院 护坡',71:'文科 车道',
+  72:'文八 文润楼',73:'文七 文渊楼',74:'文六 文津楼',75:'文五 文澜楼',76:'文四 文泽楼',77:'文三 文源楼',78:'文二 文汇楼',79:'文一 文宗楼 钟楼',
   1:'观景路 大门',4:'志远亭 二教后门 亭子 凉亭',6:'东门 市集',7:'立行广场 二教后门',10:'若水溪 双桥 台阶',
   15:'运动场 操场 足球场',16:'图书馆下坡 草坡 TIN 田径场',17:'草坡 TIN 田径场',18:'食堂旁草地 旧湖址',
   20:'齐学楼 二教后门 志远亭 致远亭',21:'立行广场 二教后门',22:'若水溪 二教 木桥',
@@ -15,7 +17,7 @@ export function viewGallery(panoramas,go,prepare){
    const pin=$('skyPin'),link=$('framePin')
    pin.onchange=()=>{link.checked=pin.checked}
    link.onchange=()=>{pin.checked=link.checked}
-   const groups=[['全部',()=>true],['高处俯瞰',v=>v.high],['二教周边',(_,i)=>nearRear.has(i)],['西区',(_,i)=>west.has(i)],['室内',(_,i)=>inside.has(i)]]
+   const groups=[['全部',()=>true],['高处俯瞰',v=>v.high],['二教周边',(_,i)=>nearRear.has(i)],['西区',(_,i)=>west.has(i)],['室内',(_,i)=>inside.has(i)],['文科楼',(_,i)=>i>=70||[13,14,32,43,55,58,61].includes(i)]]
    let current=-1,active=0,items=null
    const tabs=groups.map(([label],i)=>{
       const btn=document.createElement('button')

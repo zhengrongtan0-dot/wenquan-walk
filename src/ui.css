@@ -416,3 +416,31 @@ small{font-size:13px;font-weight:600;color:var(--muted)}
 #dateTools #resetDay{flex:none;padding:5px 0 5px 8px;border:none;background:none;font-size:11px}
 @media(max-width:365px){#dateTools{padding-inline:5px}#dateTools button{font-size:10.5px}#dateTools .dateNote{font-size:10px}}
 
+.manual header .projectName{font-size:clamp(14px,3.9vw,21px);line-height:1.32}.projectName{line-break:strict;text-wrap:balance}
+#trailToggle{font-weight:750;background:#f5d477!important}
+#trailPanel{position:absolute;inset:0;display:grid;place-items:center;z-index:8;background:#12352870;border-radius:inherit;padding:10px;backdrop-filter:blur(3px)}
+.walkChoices{background:#fbfbf1;padding:17px 20px 15px;border-radius:22px;box-shadow:var(--shade);color:#264c42;width:min(508px,100%);max-height:min(570px,84dvh);overflow:auto}
+.walkChoices>div,.walkChoice{display:flex;align-items:center;gap:12px}
+.walkChoices h2{font-size:18px;margin:0 auto 0 0}
+.walkChoices .round{width:33px;height:33px;padding:6px}
+.walkChoices p{margin:14px 4px 3px;font-size:12px;line-height:1.6;color:#526b5d}
+button.walkChoice{display:flex;width:100%;margin-top:12px;background:#e9f0df;border-radius:14px;text-align:left;padding:14px 12px;color:#1f493b}
+.walkChoice:focus-visible,.walkChoice:hover{box-shadow:inset 0 0 0 2px #337664;outline:none}
+.walkChoice kbd{background:#fffef5;padding:5px 9px;border-radius:10px;color:#224d41;font-weight:800;border:1px solid #cbd9bf;font-size:16px}
+.walkChoice span{flex:1;min-width:0;white-space:normal;line-height:1.53}
+.walkChoice strong{font-size:16px}
+.walkChoice small,.walkChoice em{display:block;font-size:12px;font-weight:500}
+.walkChoice em{font-style:normal;margin-top:3px;color:#48735b;font-variant-numeric:tabular-nums}
+.walkChoice canvas{width:90px;height:32px}
+.walkChoice i{width:18px;height:18px;color:#286654}
+@media(max-width:530px),(max-height:535px){
+ .walkChoices{padding:13px;border-radius:15px;max-height:86dvh}
+ .walkChoice canvas{width:52px;height:24px}
+ button.walkChoice{gap:7px;padding:8px 7px;margin-top:8px}
+ .walkChoice strong{font-size:14px}
+ .walkChoice small,.walkChoice em{font-size:11px}
+ .walkChoice i{display:none}
+ .walkChoices p{margin-top:8px}
+}
+#trailPanel[hidden]{display:none}
+#atlas .window{position:relative}

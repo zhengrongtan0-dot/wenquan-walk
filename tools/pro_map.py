@@ -151,7 +151,7 @@ categories(bld,'land_use',build_colors)
 label(bld,'When(Left($feature.title, 3)=="家属区", "", IsEmpty($feature.alias), $feature.title, $feature.alias)',7.25,'3B3B34')
 add(m,4,'首层游戏入口','23554D','FFFFFF',.83,4.89,False,labels=('$feature.model',7.2,'225340'))
 add(m,5,'53 处打卡点 · 序号','286E59','FFFFFF',.95,6.01,False,labels=('Text($feature.site_no,"00")',8.1,'285548'))
-add(m,20,'64 处模型全景 · 与 K 键对应','DE653A','FFFFFF',.95,7.06,False,labels=('Text($feature.station_no,"00")+" "+$feature.title',8.11,'883519'))
+add(m,20,'80 处模型全景 · 与 K 键对应','DE653A','FFFFFF',.95,7.06,False,labels=('Text($feature.station_no,"00")+" "+$feature.title',8.11,'883519'))
 add(m,21,'路名牌 · 位置估放','186760','FFFDF0',.92,4.1,False,labels=('$feature.title',8.48,'305644'))
 grid=m.addDataFromPath(str(project_dir/'校内地面_模型相对高.tif'))
 grid.name='校内地面 · 相对图书馆广场 · 模型米'
@@ -314,7 +314,7 @@ def paper(n,map_,extent,scale):
         banner(lay,x+6.42,17.44,.6,.49,'ABD191','运动和绿地')
         word(lay,x+7.38,18.0,'运动场与绿地',12.41)
         word(lay,x,15.93,'在电脑上继续游览',14.1,bold=True)
-        for i,(k,name) in enumerate([('M','查找 75 处建筑入口，查看楼宇用途'),('J','依次前往 53 个打卡点'),('K','切换 64 处模型全景，拖动环视'),('I','查看草坡三角网与脚下高程')]):
+        for i,(k,name) in enumerate([('M','查找 75 处建筑入口，查看楼宇用途'),('J','依次前往 53 个打卡点'),('K','切换 80 处模型全景，拖动环视'),('I','查看草坡三角网与脚下高程')]):
             y=14.43-i*1.259
             banner(lay,x,y-.52,.77,.77,'23665A',k+' 键')
             word(lay,x+.207,y+.195,k,12.3,'FFFCED',True)

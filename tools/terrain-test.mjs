@@ -34,6 +34,6 @@ try{
  await page.setViewportSize({width:844,height:390});report.small=await station(44,46,'wide')
  assert.match(report.top,/高 13\.0 m/);assert.match(report.dining,/高 5\.8 m/)
  assert.match(report.via,/低 6\.4 m/);assert.match(report.down,/低 12\.8 m/)
- assert.match(report.phone,/高 13\.3 m/)
+ assert.match(report.phone,/高 18\.5 m/)
  assert.deepEqual(issues,[]);fs.writeFileSync('.work/routesProfile.json',JSON.stringify(report,null,2))
 }finally{await browser.close()}

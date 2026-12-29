@@ -53,7 +53,7 @@ export function fourSeasons({camera,stamp,renderer,weather,renderSeason,resetSce
     weather.set(snapshot)
     resetScene()
   }
-  text(c,'新疆师范大学   /   奶蛙游新师',pad,H-(B+pad)*.5,33*k,'#486c60')
+  text(c,'新疆师范大学云游览|奶蛙漫游',pad,H-(B+pad)*.5,33*k,'#486c60')
   text(c,'同一机位 · 三维漫游纪念照',W-pad,H-(B+pad)*.5,31*k,'#486c60','right',500)
   return out
 }

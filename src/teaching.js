@@ -1,3 +1,4 @@
+import {clockFoot} from './arts-plan.js'
 import * as T from 'three'
 import {roofAir,windowTrim} from './facade-trim.js'
 import {pi,TAU,texture} from './engine.js'
@@ -131,8 +132,8 @@ export function academyClock(E,M){
        mesh.setMatrixAt(j,rotated.multiplyMatrices(base,turn));mesh.instanceMatrix.needsUpdate=true
     }
  };
- const a=E.area(286.32,353.62);
- // Freestanding clock tower beside the liberal arts group and the small football pitch.
+ const a=E.anchored(...clockFoot);
+ // Square masonry clock base bonded to the northeast corner of the east wing.
  a.box(0,10.89,0,8.27,21.78,8.27,0xe0c099);
  a.box(0,2.07,0,8.75,4.14,8.75,0xb78b68);
  a.block(0,0,8.82,8.82,21.84);
@@ -148,7 +149,7 @@ export function academyClock(E,M){
     }
     b.box(0,4.29,4.24,8.87,.46,.487,0xf4dcb3);
  }
- E.plans.push({x:286.32,z:353.62,w:8.8,d:8.8,yaw:0,color:'#cf995c',name:'文科楼钟楼'});
+ E.plans.push({x:clockFoot[0],z:clockFoot[1],w:8.8,d:8.8,yaw:0,color:'#cf995c',name:'文科楼钟楼'});
  a.box(0,22.82,0,7.52,4.44,7.52,0xc6a382);
  a.box(0,25.154,0,7.671,.187,7.671,0xf3dcb9);
  a.box(0,24.596,0,7.827,.142,7.827,0xa57258);

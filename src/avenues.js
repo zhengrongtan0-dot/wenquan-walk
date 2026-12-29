@@ -19,7 +19,7 @@ export function avenuePlanting(E,M,G,stops){
    for(let s of [-1,1])a.sign(text,0,3.21,s*.094,3.18,.896,s<0?pi:0,'#fff8df','#18585b')
  }
  // Add pedestrian verges on long, gently sloping streets without covering the measured patch.
- const restriction=(x,z)=>westClear(x,z)||Math.abs(x)<35||measured(x,z)||insidePoly(x,z,places.lawn)||insidePoly(x,z,places.farm);
+ const restriction=(x,z)=>x>353&&x<395&&z>6&&z<424||westClear(x,z)||Math.abs(x)<35||measured(x,z)||insidePoly(x,z,places.lawn)||insidePoly(x,z,places.farm);
  const free=(x,z,pad=2.1)=>inBounds(x,z)&&!restriction(x,z)&&E.level(x,z)-groundBase(x,z)<.14&&
    !E.contact(x,z,pad,3.23,E.level(x,z))&&
    !E.plans.some(p=>Math.abs(x-p.x)<p.w*.5+pad&&Math.abs(z-p.z)<p.d*.5+pad)&&

@@ -1,5 +1,7 @@
 import {at,local,stair,flight,interval,bounds,nodes,data} from '../src/survey-frame.js'
+import {accessX,boulevard,hospitalDrive,northBend,toBoulevard} from '../src/arts-plan.js'
 import cdt2d from 'cdt2d'
+import {flights} from '../src/campus-grade.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const [x1,z1,x2,z2]=bounds
@@ -50,6 +52,35 @@ for(let z=-310;z<=54;z+=2)for(let x=42;x<359;x+=2){
 }
 for(let z=18;z<=178;z+=2)for(let x=110;x<=210;x+=2)grid(x,z)
 for(let z=-96;z<=114;z+=3)for(let x=345;x<=481;x+=3)grid(x,z)
+for(let z=-55;z<45;z+=1)for(let x=90;x<131;x+=1)grid(x,z)
+for(let z=-103;z<-52;z+=2)for(let x=-64;x<96;x+=2)grid(x,z)
+// Keep the edges of axial treads and the crown of the high road distinct.
+for(let z=-316;z<=108;z+=4)for(let x=-244;x<143;x+=4)grid(x,z)
+for(let z=-262;z<=-176;z+=2)for(let x=-150;x<=149;x+=3)grid(x,z)
+for(let z=-113;z<=-78;z+=2)for(let x=-115;x<66;x+=3)grid(x,z)
+for(let z=29;z<=90;z+=2)for(let x=-122;x<134;x+=3)grid(x,z)
+for(const f of flights){
+ for(let x of [f.x-f.w/2-1.5,f.x-f.w/2-.47,f.x-f.w/2,f.x,f.x+f.w/2,f.x+f.w/2+.47,f.x+f.w/2+1.5]){
+    for(let t=-1;t<=f.n+1;t++){
+       const z=f.z-t*f.run-(t>f.n/2?f.landing:0)
+       grid(x,z);if(t===f.n/2&&f.landing)grid(x,z-f.landing)
+    }
+ }
+}
+// Sample the level kerbs and both benches of the bank independently so
+// the constrained triangulation cannot cut across an edge of the roadway.
+for(let z=86;z<=478;z+=3)for(let x=160;x<211;x+=3)grid(x,z)
+for(let z=-47;z<460;z+=2.25){
+ let x=boulevard(z)
+ for(let dx of [-12.1,-7,-5.73,0,5.73,7,7.64,11.17,12.57,16.29,21.62,26.4,34,48])grid(x+dx,z)
+ if(z<103)for(let dx of [0,.6,5.41,6.15,7.62,11.23,11.85,12.85,15.36,15.99])grid(371+dx,z)
+ if(z<249)for(let dx of [-4.02,-2.96,0,2.96,4.02])grid(accessX(z)+dx,z)
+}
+for(let lane of [hospitalDrive,northBend,toBoulevard])for(let j=1;j<lane.length;j++){
+ const [x,z]=lane[j-1],[u,v]=lane[j],l=Math.hypot(u-x,v-z)
+ for(let i=0;i<l;i+=1.47)for(let o of [-5.8,-3.49,-1.4,0,1.4,3.49,5.8])
+     grid(x+(i*(u-x)+o*(v-z))/l,z+(i*(v-z)-o*(u-x))/l)
+}
 for(const p of pads){
   for(let i=0;i<p.p.length;i++){
     let [x,z]=p.p[i],[u,v]=p.p[(i+1)%p.p.length];

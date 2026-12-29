@@ -406,12 +406,7 @@ function plaza(E,M,G){
    for(let u of [w*.25,w*.75]){c.fillStyle='#99928a';c.fillRect(u-184,83,368,346);c.strokeRect(u-184,83,368,346)}
    c.strokeRect(5,5,w-10,h-10)
  }));
- E.decal(0,.048,30.16,38.4,9.61,hatching);
- for(let s of [-1,1]){
-   E.decal(0,.046,30.16+s*5.248,46,.66,M.trim,15,1,0,0x8c7e73);
-   for(let i=0;i<7;i++)E.decal(0,.048,46.75+21.63*i+.62*s,47,.44,M.trim,13.5,.54,0,0xb5987e);
-   E.decal(s*15.06,.047,126.7,.41,174,M.trim,.24,24,0,0xbd9076)
- }
+ E.decal(0,.048,19.74,52,12.48,hatching);
 }
 
 export function panoramaDetails(E,M,G){

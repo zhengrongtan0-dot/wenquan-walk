@@ -4,7 +4,7 @@ export const westAngle=-.5018;
 const C=Math.cos(westAngle),S=Math.sin(westAngle),ox=-402.941,oz=-366.472;
 export const W=(u,v)=>[ox+C*u+S*v,oz-S*u+C*v]
 export const westLocal=(x,z)=>[C*(x-ox)-S*(z-oz),S*(x-ox)+C*(z-oz)]
-export const westBase={2:13.71,3:13.71,10:12.36,11:12.36,12:12.36,110:8.07,116:8.07,117:15.27}
+export const westBase={2:13.71,3:13.71,10:8.67,11:5.5,12:5.5,110:8.07,116:8.07,117:15.27}
 export const westParapet={2:24.3,3:24.45,110:24.4,116:24.4,117:12.6}
 export const westRoof={2:27,3:27.15,110:28.1,116:28.1,117:15.6}
 export const westNums={2:12,3:13,110:14,116:15}

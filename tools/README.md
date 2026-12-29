@@ -4,6 +4,8 @@
 
 以下命令从仓库根目录运行。开发环境使用 Node.js 24、npm 11 和 PowerShell 7。只想游玩时，直接[下载随身版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/奶蛙游新师_随身版.zip)即可。
 
+运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 80 个机位的总览图和重点场景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
+
 ## 获取项目
 
 安装 Git 和 Git LFS 后运行下面的命令。校园 GLB、Blender 公开版和两段短片共约 1.15 GB。若从 GitHub 下载源码 ZIP，这四个文件可能只包含几行 LFS 指针。
@@ -18,6 +20,13 @@ git lfs fsck
 
 只改网页时，可在克隆前设置 `$env:GIT_LFS_SKIP_SMUDGE = '1'`，克隆后移除该环境变量并跳过最后两条 LFS 命令。需要模型或视频时再执行 `git lfs pull`。
 
+## 外景与路线检查
+
+- `node tools/profile-east.mjs` 采样文科楼前柏油路高程，并从文八门口向校医院各段屋顶做地形遮挡检查。仅读取已生成的模型地面。
+- `node tools/trace-trails.mjs` 检查三条精选路线的转点、碰撞和台阶，输出模型剖面。
+- `npm run build:qa` 之后运行 `node tools/trail-test.mjs`，通过游戏实际移动逻辑测试按键、暂停、接管与触屏选择。
+- 修改地形后运行 `node tools/geometry-check.mjs --all` 核对入口、楼面和 53 × 53 条路线，再运行 `node tools/viewpoints.mjs` 更新机位。随后重新构建诊断页面，依次执行 `node tools/vista-test.mjs`、`node tools/frames.mjs` 和 `npm run build`。
+
 ## 构建离线版
 
 ```powershell
@@ -31,7 +40,7 @@ npm.cmd test
 | 要检查什么 | 命令 |
 | --- | --- |
 | 生成带测试接口的 `.work/qa.html` | `npm.cmd run build:qa` |
-| 运行 24 组场景测试，查看 `.work/checks.json` 和各组日志 | `npm.cmd run test:all` |
+| 运行 27 组场景测试，查看 `.work/checks.json` 和各组日志 | `npm.cmd run test:all` |
 | 重新构建正式版，检查断网交互、窗口适配和四季同框 | `npm.cmd run test:release` |
 | 单独测试解压后的 HTML，可在命令末尾附上文件路径 | `node tools/portable-test.mjs` |
 

@@ -15,6 +15,7 @@ import {skyPanel} from './sky-panel.js'
 import {skyWeather} from './weather.js'
 import {roomDirectory,rooms,groups} from './directory.js'
 import {mapSystem} from './map.js'
+import {trailCards,walkingScript,streetZone} from './trails.js'
 import {navigation} from './path.js'
 import {fillIcons,icon} from './icons.js'
 import {worldLife,shadow} from './ambient.js'
@@ -321,6 +322,7 @@ async function main(){
    else if(p.x>160&&p.x<191&&Math.abs(p.z-112.9)<7.32)zone='若水溪 · 立行广场台阶';
    else if(nearSpawn?.id)zone=nearSpawn.name;
    else if(nearest<14)zone=stops[nearId].name;
+   else if(streetZone(p.x,p.z))zone=streetZone(p.x,p.z);
    else if(Math.abs(p.x)<35&&p.z>23&&p.z<144)zone='图书馆广场';
    else if(Math.abs(p.x)<38&&p.z>=144&&p.z<300)zone='校园中轴';
    else if(Math.abs(p.z-fieldCenter[1])<84&&Math.abs(p.x-fieldCenter[0])<53)zone='田径场';
@@ -338,7 +340,9 @@ async function main(){
    visited.add(id);save('stamps',[...visited]);updateCount();sound.play('stamp');stampTime=t;
    toast(visited.size<stops.length?'已盖章 · '+stops[id].name+'  '+visited.size+' / '+stops.length:'集齐 '+stops.length+' 枚印章，温泉校区游览完成！','stamp')
  }
+ const toggleTrails=trailCards(E,startTrail)
  function showModal(id){
+    toggleTrails(false)
     if(climateUI.open)climateUI.toggle(false);
     if(photo)shoot(false);
     $('toast').hidden=true;
@@ -347,7 +351,7 @@ async function main(){
     if(!id){canvas.focus({preventScroll:true});lastFrame=performance.now()}
     if(id==='atlas'){
        $('lookup').value='';
-       $('tour').textContent=route?.auto?'暂停漫游':route?.queue?.length?'继续漫游':'自动漫游';
+       $('tour').textContent=route?.auto?'暂停漫游':route?.queue?.length||route?.scenic||route?.rear?'继续漫游':'自动漫游';
        selectStop(route?.id??(indoor?directory.find(b=>b.building===indoor.id&&(!b.dining||b.level===(upstairs(p.x,p.z,p.y)?2:1))).id:null)??(zone==='图书馆广场'?0:stops.find(b=>zone===b.name)?.id??nearId),true)
     }
  }
@@ -433,10 +437,34 @@ async function main(){
    setRoute({id:45,path:rearRoute.slice(1),auto:true,rear:true,fixed:true,stuck:0,retries:0,time:t,queue:null});
    updateRoute();toast('从二教后门出发，左手边是致远亭','arrow')
  }
+ function startTrail(n){
+   if(paused)showModal();
+   if(photo)shoot(false);if(climateUI.open)climateUI.toggle(false)
+   survey.show(false)
+   const {id,start:[x,z],path,stages,name}=walkingScript(n)
+   p.set(x,E.level(x,z),z);mode=0;vy=0;onGround=true
+   yaw=Math.atan2(path[0][0]-x,z-path[0][1]);heading=pi-yaw;pitch=n===7?-.072:.036
+   moving=0;gesture=0;isPosing=false;manualViewUntil=0;stateKeys.clear()
+   zoom=viewDistance=n===7?4.45:4.18
+   positionParty(false);refreshView();updateZone()
+   setRoute({id,path,stages,scenic:n,auto:true,fixed:true,stuck:0,retries:0,time:t,queue:null})
+   updateRoute();toast(name+'，按 J 暂停或继续','arrow')
+ }
+ function rejoinTrail(){
+   const [u,v]=route.path[0]
+   const path=nav.rejoin(p.x,p.z,u,v)
+   if(!path?.length){route.auto=false;toast('暂时接不上步道，回到地图可重新出发');return}
+   for(const pt of path.slice(1,-1).reverse()){
+      route.path.unshift(pt)
+      route.stages.unshift({label:'回到步道',pace:4.53,hold:0})
+   }
+   route.time=t;route.stuck=0;route.auto=true;route.until=0;manualViewUntil=0
+ }
  function tour(){
    if(photo)shoot(false);
    if(route?.auto){stopAuto();return}
    if(route){
+      if(route.scenic){rejoinTrail();return}
       if(route.rear&&dist(p.x,p.z,...route.path[0])<42){route.auto=true;route.stuck=0;return}
       if(route.waiting||dist(p.x,p.z,destinations[route.id].tx,destinations[route.id].tz)<2.22){
         if(route.queue?.length){let queue=route.queue;guide(queue.shift(),false,true,queue);return}
@@ -453,7 +481,36 @@ async function main(){
  function steerAuto(dt){
    if(!route?.auto||route.waiting)return [0,0,0];
    let a=route.path;
-   while(a.length>1&&dist(p.x,p.z,...a[0])<.09)a.shift();
+   while(a.length>1&&dist(p.x,p.z,...a[0])<.09){
+      if(route.scenic){
+        const step=route.stages[0]
+        if(step.hold&&!route.until)route.until=t+step.hold
+        if(t<route.until)break
+        route.stages.shift();route.until=0
+      }
+      a.shift()
+   }
+   if(route.scenic){
+     const step=route.stages[0],dx=a[0][0]-p.x,dz=a[0][1]-p.z,len=Math.hypot(dx,dz)
+     if(!drag&&t>manualViewUntil){
+        let tx=a[0][0],tz=a[0][1],h=.075
+        if(step.focus){
+           ;[tx,tz]=step.focus
+           h=clamp(Math.atan2(p.y+1.56-E.level(tx,tz)-step.focus[2],dist(tx,tz,p.x,p.z)+3.84),-.54,.33)
+        }else{
+           if(a.length>1&&len<7.26){
+              let [nx,nz]=a[1],f=Math.min(.87,(7.26-len)/(dist(nx,nz,tx,tz)||1))
+              tx+=f*(nx-tx);tz+=f*(nz-tz)
+           }
+           h=clamp(.072+Math.atan2(p.y-E.level(tx,tz),dist(tx,tz,p.x,p.z)+2),-.23,.337)
+        }
+        yaw=turn(yaw,Math.atan2(tx-p.x,p.z-tz),dt*2.92)
+        pitch=lerp(pitch,h,1-Math.exp(-dt*2.67))
+     }
+     if(route.until>t||len<.001)return [0,0,0]
+     const speed=step.pace*((down('ShiftLeft')||down('ShiftRight'))?1.64:1)
+     return [dx/len,dz/len,Math.min(speed,len/dt)]
+   }
    let [x,z]=a[0],len=dist(x,z,p.x,p.z);
    if(len<.001)return [0,0,0];
    const dx=(x-p.x)/len,dz=(z-p.z)/len;
@@ -475,7 +532,7 @@ async function main(){
       }
       return
    }
-   if(dist(p.x,p.z,b.tx,b.tz)<(route.auto?b.building?.376:2.25:4.92)&&(!b.dining||Math.abs(p.y-b.yHint)<2.31)&&(!b.building||indoor?.id===b.building)){
+   if((!route.scenic||a.length===1&&route.auto)&&dist(p.x,p.z,b.tx,b.tz)<(route.scenic?.24:route.auto?b.building?.376:2.25:4.92)&&(!b.dining||Math.abs(p.y-b.yHint)<2.31)&&(!b.building||indoor?.id===b.building)){
      if(b.id<stops.length)collect(b.id);
      if(route.auto&&route.queue?.length){
         route.waiting=t+3.35;route.stuck=0;
@@ -489,16 +546,20 @@ async function main(){
      if(finished||t-stampTime>.8)toast(finished?'漫游结束，温泉校区再见！':'已到达 · '+b.name,'check');
      return
    }
-   while(a.length>1&&(dist(p.x,p.z,...a[0])<(route.auto?.055:.91)||!route.fixed&&nav.lineClear(p.x,p.z,...a[1],p.y)))a.shift();
+   while(!route.scenic&&a.length>1&&(dist(p.x,p.z,...a[0])<(route.auto?.055:.91)||!route.fixed&&nav.lineClear(p.x,p.z,...a[1],p.y)))a.shift();
+   if(route.scenic&&!route.auto){
+     $('route').querySelector('span').textContent='已暂停 · '+route.stages[0].label+'　J 继续';return
+   }
    if(route.stuck>1.3||t-route.time>1.2&&!nav.lineClear(p.x,p.z,...a[0],p.y)){
      if(route.stuck>1.3&&++route.retries>2){
         setRoute(null);toast('前面有障碍，试着换条路吧','map');return
      }
+     if(route.scenic){rejoinTrail();return}
      if(route.stuck>1.3||!E.contact(p.x,p.z,.46,1.61,E.level(p.x,p.z,p.y)))guide(b.id,true,route.auto,route.queue);
      else route.time=t;return
    }
    let len=0,x=p.x,z=p.z;for(let [u,v] of a){len+=dist(x,z,u,v);x=u;z=v}
-   $('route').querySelector('span').textContent=(route.auto?'漫游 · ':'')+b.name+'　'+Math.ceil(len)+' m';
+   $('route').querySelector('span').textContent=(route.scenic?route.stages[0].label:(route.auto?'漫游 · ':'')+b.name)+'　'+Math.ceil(len)+' m';
    $('route').querySelector('i').style.transform='rotate('+(Math.atan2(a[0][0]-p.x,p.z-a[0][1])-yaw)+'rad)'
  }
  const touchDevice=matchMedia('(pointer:coarse)').matches;
@@ -516,7 +577,7 @@ async function main(){
  $('countVr').textContent=panoramas.length;
  for(const [index,v] of panoramas.entries())$('vrList').add(new Option(String(index+1).padStart(2,'0')+'　'+v.name,String(index)));
  $('vrList').onchange=e=>showScene(+e.target.value);
- const actions={KeyZ:()=>gallery.show(panoramaIndex),KeyK:()=>showScene(panoramaIndex+1),KeyL:overlook,KeyI:inspect,KeyJ:tour,KeyU:rearWalk,KeyM:()=>showModal('atlas'),KeyV:cycleView,KeyH:()=>showModal('manual'),KeyT:setTime,KeyY:()=>climateUI.next('season'),KeyN:()=>climateUI.next('weather'),KeyO:()=>climateUI.toggle(),KeyR:()=>warp(0),KeyC:changeParty,KeyG:emote,KeyB:toggleSound,KeyF:fullscreen,KeyP:()=>shoot(!photo),Space:jump,Digit1:()=>switchActor(0),Digit2:()=>switchActor(1),Digit3:()=>switchActor(2)};
+ const actions={KeyZ:()=>gallery.show(panoramaIndex),KeyK:()=>showScene(panoramaIndex+1),KeyL:overlook,KeyI:inspect,KeyJ:tour,KeyU:rearWalk,KeyM:()=>showModal('atlas'),KeyV:cycleView,KeyH:()=>showModal('manual'),KeyT:setTime,KeyY:()=>climateUI.next('season'),KeyN:()=>climateUI.next('weather'),KeyO:()=>climateUI.toggle(),KeyR:()=>warp(0),KeyC:changeParty,KeyG:emote,KeyB:toggleSound,KeyF:fullscreen,KeyP:()=>shoot(!photo),Space:jump,Digit1:()=>switchActor(0),Digit2:()=>switchActor(1),Digit3:()=>switchActor(2),Digit7:()=>startTrail(7),Digit8:()=>startTrail(8),Digit9:()=>startTrail(9)};
  for(let [id,f] of Object.entries({postcard,rearWalk,quickFrames:actions.KeyZ,quickSky:actions.KeyO,vrOpen:actions.KeyK,vrNext:actions.KeyK,vrPrev:()=>showScene(panoramaIndex-1),vrReset:()=>showScene(panoramaIndex),vrIn:()=>vrZoom(.814),vrOut:()=>vrZoom(1/.814),vrWalk:stepIntoView,vrSave:capture,vrExit:()=>shoot(false),panorama:overlook,surveyToggle:inspect,surveyClose:inspect,surveyAerial:overview,surveyStair:stairView,place:actions.KeyM,album:actions.KeyM,mini:actions.KeyM,help:actions.KeyH,time:actions.KeyO,shootTime:actions.KeyO,view:cycleView,together:changeParty,photo:actions.KeyP,full:fullscreen,sound:toggleSound,emote,face:pose,pose:emote,capture,finish:()=>shoot(false),backhome:()=>{showModal();warp(0)},warp:()=>{showModal();warp(selected)},lead:()=>{showModal();guide(selected)},auto:()=>{showModal();guide(selected,false,true)},tour:()=>{showModal();tour()},route:()=>{setRoute(null);toast('导航已结束')},clear:()=>{
     if($('clear').dataset.armed==='1'){visited.clear();save('stamps',[]);updateCount();$('clear').textContent='清空印章';$('clear').dataset.armed='0';toast('印章已清空')}
     else{$('clear').dataset.armed='1';$('clear').textContent='再次点击确认';setTimeout(()=>{$('clear').dataset.armed='0';$('clear').textContent='清空印章'},3200)}
@@ -539,9 +600,9 @@ async function main(){
    }
    const k=e.code;
    if(k==='Escape'){
-     if(paused)showModal();else if(photo)shoot(false);else if(mode){mode=0;pitch=.08;refreshView()}else if(survey.active)survey.show(false);else if(route)setRoute(null);else showModal('manual');return
+     if(!$('trailPanel').hidden)toggleTrails(false);else if(paused)showModal();else if(photo)shoot(false);else if(mode){mode=0;pitch=.08;refreshView()}else if(survey.active)survey.show(false);else if(route)setRoute(null);else showModal('manual');return
    }
-   if(paused){if(!e.repeat&&((k==='KeyM'&&!$('atlas').hidden)||(k==='KeyH'&&!$('manual').hidden)))showModal();return}
+   if(paused){if(!e.repeat&&!$('atlas').hidden&&['Digit7','Digit8','Digit9'].includes(k)){actions[k]();return}if(!e.repeat&&((k==='KeyM'&&!$('atlas').hidden)||(k==='KeyH'&&!$('manual').hidden)))showModal();return}
    if(photo&&k==='KeyX'){e.preventDefault();if(!e.repeat)postcard();return}
    if(k==='Enter'&&photo){e.preventDefault();if(!e.repeat)(e.target===$('postcard')?postcard:capture)();return}
    if(k==='Space'||k.startsWith('Arrow'))e.preventDefault();

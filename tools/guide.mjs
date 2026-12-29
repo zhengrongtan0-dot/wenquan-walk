@@ -1,10 +1,10 @@
-// Print the guide and its 64-view index from the game's own captures.
+// Print the guide and its 80-view index from the game's own captures.
 import {start} from './browser.mjs'
 import fs from 'node:fs'
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
 const vr=JSON.parse(fs.readFileSync('src/vistas.json','utf8'))
-assert.equal(vr.length,64)
+assert.equal(vr.length,80)
 const pad=i=>String(i).padStart(2,'0')
 const shots=new Map()
 for(let key of fs.readdirSync('.work').filter(s=>/^(?:vr\d+|still_\w+|sky-controls)\.jpg$/.test(s))){
@@ -29,7 +29,7 @@ header,footer{font-size:14px;font-weight:600;letter-spacing:.85px}
 header{color:#306b59;border-bottom:1px solid #b9cdbf;height:32px;padding-bottom:12px}
 footer{color:#4c6b61;position:absolute;bottom:21px;left:45px;right:45px;letter-spacing:.2px;border-top:1px solid #c3d3c6;padding-top:12px;font-size:13.5px;font-weight:400}
 a{color:#0c604a;text-decoration:underline;text-underline-offset:3px}
-.links{display:flex;align-items:center;gap:29px;margin-top:16px;font-size:14px;font-weight:700}
+.links{display:flex;align-items:center;gap:19px;margin-top:15px;font-size:14px;font-weight:700}
 .links a{font-weight:600;font-size:14px;color:#216855}
 .links strong{font-weight:700;letter-spacing:.3px}
 .dots{margin-right:9px;display:inline-grid;grid-template-columns:9px 9px;gap:2px;vertical-align:-4px}
@@ -51,7 +51,8 @@ figcaption b,.point{display:inline-block;color:#faf7ed;background:#286655;font:7
 .cover{display:grid;grid-template-columns:403px 1fr;min-height:361px;align-items:stretch;background:#0c473d;margin:24px 0 29px;border-radius:8px;overflow:hidden}
 .cover .lead{padding:28px 28px 21px 31px}
 .lead div{letter-spacing:3px;color:#ffdb76;font-weight:700;font-size:15px}
-.lead h1{font-size:51px;line-height:1.42;color:#fff0c6;margin:14px 0 18px;letter-spacing:3px}
+.lead h1 span{display:block;font-size:27px;letter-spacing:.6px;margin-bottom:3px}
+.lead h1{font-size:47px;line-height:1.25;color:#fff0c6;margin:11px 0 10px;letter-spacing:3px}
 .lead p{color:#e0efe4;font-size:16px;line-height:1.85}
 .lead p+p{margin-top:12px;color:#ffedae}
 .cover img{width:100%;height:100%;object-fit:cover}
@@ -95,15 +96,15 @@ figcaption b,.point{display:inline-block;color:#faf7ed;background:#286655;font:7
 `
 
 const viewLink='<a href="https://vr.om.cn/view/543119" target="_blank" rel="noopener">联网查看早期全景实拍 ↗</a>'
-const section=(i,name,content,note,bottom='奶蛙游新师　·　游览手册',cl='')=>`<section id="p${i}" class="${cl}">
-<header><span><b class="dots"><i></i><i></i><i></i><i></i></b>新疆师范大学　/　温泉校区</span><span class="page">${i>1?'<a href="#p1">回到目录</a>':''}${name}<em>${pad(i)} / 08</em></span></header>
+const section=(i,name,content,note,bottom='新疆师范大学云游览|奶蛙漫游',cl='')=>`<section id="p${i}" class="${cl}">
+<header><span><b class="dots"><i></i><i></i><i></i><i></i></b>新疆师范大学　/　温泉校区</span><span class="page">${i>1?'<a href="#p1">回到目录</a>':''}${name}<em>${pad(i)} / 10</em></span></header>
 <main>${content}</main><footer><span>${note}</span><span>${bottom}</span></footer></section>`
 const title=(big,small)=>`<div class="title"><h1>${big}</h1><span>${small}</span></div>`
 let pages=[section(1,'开始游览',`
 <div class="cover"><div class="lead"><div>温泉校区　·　四季漫游</div>
-<h1>奶蛙游新师</h1>
+<h1><span>新疆师范大学云游览</span>奶蛙漫游</h1>
 <p>从图书馆广场出发，带上奶鼠和奶蛋，去二教后门看下课的人群，再到西区吃晚饭。</p>
-<p>用 Edge 或 Chrome 打开<br>《奶蛙游新师.html》。<br>首次进入请等模型加载完毕。</p></div>${pic('still_end','图书馆前的奶鼠、奶蛙和奶蛋')}</div>
+<p>用 Edge 或 Chrome 打开《奶蛙游新师.html》。<br>请等模型加载完毕。</p></div>${pic('still_end','图书馆前的奶鼠、奶蛙和奶蛋')}</div>
 <div class="columns">
 <article><h2>自己走</h2>
 <p>用 ${k('WASD')} 走动，按住 ${k('Shift')} 跑，空格跳跃。拖动鼠标转向，滚轮调距离。</p>
@@ -117,7 +118,7 @@ let pages=[section(1,'开始游览',`
 <p>按 ${k('Z')} 直接看图选景，${k('K')} 切换机位。${k('L')} 可试三个山上的角度。</p>
 <p>按 ${k('V')} 切换跟随、第一人称或航拍。航拍时按 ${k('Q')} 下降，按 ${k('E')} 上升。</p>
 <p>触屏用左侧摇杆移动，拖动画面转向。</p></article>
-</div><nav class="links"><strong>快速翻页</strong><a href="#p2">O　环境与拍照</a><a href="#p3">两条下坡路</a><a href="#p4">西区餐厅</a><a href="#p5">机位 01—16</a><a href="#p6">17—32</a><a href="#p7">33—48</a><a href="#p8">49—64</a></nav>`,'按 H 查看全部按键或调整画质，按 B 开启环境声，按 F 全屏，按 Esc 返回。','非官方三维场景　·　离线版'),
+</div><nav class="links"><strong>快速翻页</strong><a href="#p2">O　环境与拍照</a><a href="#p3">两条下坡路</a><a href="#p4">西区餐厅</a><a href="#p5">精选路线</a><a href="#p6">机位 01—16</a><a href="#p7">17—32</a><a href="#p8">33—48</a><a href="#p9">49—64</a><a href="#p10">65—80</a></nav>`,'按 H 查看全部按键或调整画质，按 B 开启环境声，按 F 全屏，按 Esc 返回。','非官方三维场景　·　离线版'),
 section(2,'校园环境',title('在同一个地方等四季','按 '+k('O')+' 或点右上角时刻打开环境设置')+`
 <div class="sky">${pic('sky-controls','校园环境面板')}<div class="skyText">
 <h3>换季节，也能只换天气</h3>
@@ -137,7 +138,7 @@ pages.push(section(3,'步行路线',title('两条下坡路','在 '+k('M')+' 地�
 <div class="row">${caption('late','19:13，走出二教后门','21')}${caption('pavilion','致远亭在路旁','05')}${caption('stairs','直走下台阶','22')}</div>
 <p>按 ${k('U')} 让奶蛙带路。出门看左边的双层亭顶，再看另一侧的秋千。沿步道直行，下楼梯后到立行广场。想从空中看双阶、木桥和若水溪，按 ${k('Z')} 搜索“23”。搜“志远亭”也可以找到亭子。</p>
 </article>
-<article><h2>从图书馆广场到田径场 <span>模型步行剖面　约 447 m　/　下降约 12.8 m</span></h2>
+<article><h2>从图书馆广场到田径场 <span>模型步行剖面　约 426 m　/　下降约 12.8 m</span></h2>
 <div class="row">${caption('down','从图书馆一侧下行','17')}${caption('survey','右手边的实测草坡','I')}${caption('track','走到跑道旁','16')}</div>
 <p>按 ${k('R')} 回图书馆广场，在地图选田径场，点“自动走”。按 ${k('I')} 查看草坡上的 106 个测点和 195 个三角面。脚下数值由所在三角面插值得到，走出实测范围后会停止读数。</p>
 </article></div>`,'图中数字为选景编号。实测坡面按下行方向估放，其他地形、台阶和路线长度均为模型估计。'))
@@ -150,13 +151,23 @@ ${caption('dining','六餐在一楼','29','13 号楼南边是六餐和七餐共�
 ${caption('up','从一楼走楼梯','M','在地图选七号餐厅，点“自动走”。楼梯接到二楼，沿途可以随时用移动键接管。')}
 ${caption('seven','从七餐回望','30','上到二楼后回头，可以看到挑空的楼梯口。也能直接用 30 号机位进入二楼。')}
 </div>`,'西区新楼综合规划公示、个人矢量图和校园实拍复原。室内陈设及楼梯位置为示意。'))
-for(let part=0;part<4;part++){
+const frame=(n,label,note)=>'<figure>'+pic('vr'+(n-1),label)+'<figcaption><b>'+pad(n)+'</b>'+label+'</figcaption><p>'+note+'</p></figure>'
+pages.push(section(5,'精选路线',title('爬长阶，走平路','按 '+k('M')+' 点“精选路线”，或按 '+k('7')+' '+k('8')+' '+k('9')+' 直接出发')+`
+<div class="row west">
+${frame(65,'先上第一段长阶','按 '+k('7')+' 从中轴出发，走到行远楼与行知楼之间能停车的大平台。再上第二段长阶，才到馆前广场。')}
+${frame(67,'面朝图书馆向左走','向左是四教。往高处走，经过停车场，去生科楼和大学生活动中心。沿途可按 '+k('J')+' 停下来看风景。')}
+${frame(70,'五餐前的长下坡','从高地往下走，经过五餐和宿舍区，再顺长坡走到田径场。整段绕行约 1.4 公里，自动走约 4 分钟。')}
+${frame(71,'站在文八门前','按 '+k('8')+' 从文润楼门前出发。对面是分层的护坡，校医院在坡顶后面，从门口看不见。')}
+${frame(72,'文八走到文一','沿平坦的柏油路，经过连廊和球场，走到文一钟楼。全程约 431 米。按 '+k('Z')+' 搜 73 至 80 可逐栋看楼。')}
+${frame(15,'上坡到校医院','按 '+k('9')+' 从文八重新出发，沿坡脚走到路口，再折上支路去校医院。支路走向和高差为估计。')}
+</div>`,'角标为机位编号。精选路线途中按 J 暂停或继续，用 WASD 或摇杆接管。距离与用时按模型估算。'))
+for(let part=0;part<5;part++){
  const first=1+part*16,last=first+15
  const cells=vr.slice(first-1,last).map(({name,high},i)=>`<figure>${pic('vr'+(first+i-1),name)}${high?'<small>高处</small>':''}<figcaption><b>${pad(first+i)}</b>${name}</figcaption></figure>`).join('')
- pages.push(section(5+part,'机位索引',title('看图选景　'+pad(first)+' — '+pad(last),'按 '+k('Z')+' 搜索两位编号或地点名，选中图片后拖动环视')+'<div class="atlas">'+cells+'</div>',
- '黄标为高处机位，点“到附近”落地。其他机位点“到这里”即可行走。按 Esc 退出全景。',part===3?viewLink:'画面来自游戏内三维场景','index'))
+ pages.push(section(6+part,'机位索引',title('看图选景　'+pad(first)+' — '+pad(last),'按 '+k('Z')+' 搜索两位编号或地点名，选中图片后拖动环视')+'<div class="atlas">'+cells+'</div>',
+ '黄标为高处机位，点“到附近”落地。其他机位点“到这里”即可行走。按 Esc 退出全景。',part===4?viewLink:'画面来自游戏内三维场景','index'))
 }
-const html=`<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><title>奶蛙游新师 · 温泉校区游览手册</title><style>${css}</style><body>${pages.join('')}</body></html>`
+const html=`<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><title>新疆师范大学云游览|奶蛙漫游 · 游览手册</title><style>${css}</style><body>${pages.join('')}</body></html>`
 const {browser,page,issues}=await start(1123,794)
 try{
   await page.emulateMedia({media:'print'})
@@ -170,7 +181,7 @@ try{
   fs.mkdirSync('.work',{recursive:true})
   fs.writeFileSync('.work/guide.html',html)
   const pdf=await page.pdf({printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
-  assert.deepEqual(issues,[]);assert.equal(result.length,8)
+  assert.deepEqual(issues,[]);assert.equal(result.length,10)
   assert.ok(result.every(p=>p.clearance>=5&&p.oversize.length===0))
   fs.mkdirSync('文档',{recursive:true})
   fs.writeFileSync('文档/游览手册.pdf',pdf)

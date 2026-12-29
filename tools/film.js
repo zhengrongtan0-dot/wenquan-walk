@@ -30,7 +30,7 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
       if(shot==='tracks')weather.setOptions({season:3,minutes:894,cover:true,condition:0})
       if(shot==='rain')weather.setOptions({season:1,condition:3,minutes:952,strength:.91})
     }
-    const indoors=['class','library','dining','up','seven'].includes(shot),actorsOn=!['open','class','arches','late','stream','lookout','survey','bird','stand','square','west','snowbank','rain','lapse','seven','climb','five','clock'].includes(shot);
+    const indoors=['class','library','dining','up','seven'].includes(shot),actorsOn=!['open','class','arches','late','stream','lookout','survey','bird','stand','square','west','snowbank','rain','lapse','seven','climb','five','clock','double','ridge','bank','asphalt','corridor','four','longroad','clinic'].includes(shot);
     const high=shot==='seven'||shot==='up'?21.03:undefined;
     function vista(id,turn=.14,dist=0,dy=0,drop=0){
        const v=points[id],{xyz:[x,y,z],yaw,pitch}=v,step=(u-(id===20?0:.5))*dist;
@@ -51,16 +51,25 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
     }
     case 'walk':{
        let z=a(104.9,87.2);hero(0,z,PI,3.58);
-       aim(a(-.46,.74),sw(1.48,1.95),z+6.16,0,sw(2.46,2.07),z-4.88,55.1);break
+       aim(a(-.46,.74),p.y+sw(1.48,1.95),z+6.16,0,p.y+sw(2.46,2.07),z-4.88,55.1);break
     }
+    case 'double':vista(64,.102,18,-5.5,.011);break;
+    case 'four':vista(66,-.134,17.06,-4.12,.038);break;
+    case 'ridge':vista(67,.156,11,-4.11,.033);break;
+    case 'longroad':vista(69,.054,13.33,-.566,.015);break;
+    case 'bank':vista(70,.31,4.81,.511,-.021);break;
+    case 'asphalt':vista(71,-.204,16.1,1.452,.05);break;
+    case 'corridor':vista(75,.156,3.01,1.55,.01);break;
+    case 'clinic':vista(14,.162,3.023,-1.22,-.067);break;
     case 'steps':{
-       let z=a(23.5,5.97);hero(0,z,PI,3.77);
-       let y=4.14*cut((22.39-z)/15.45);
-       aim(a(2.48,-.71),y+2.6,z+7.06,0,y+1.78,z-3.38,53.7);break
+       const z=a(47.8,30.4);hero(0,z,PI,3.77);
+       // Continuous camera over the tread edges. Both actors use true stair contact.
+       let y=2.88+2.88*cut((45.65-z)/11.76);
+       aim(a(2.48,-.71),y+3.2,z+7.06,0,y+3.01,z-3.38,57.1);break
     }
     case 'library':{
        const z=a(-4.61,-11.19);hero(0,z,PI,1.98);
-       aim(a(.89,-.62),6.21,z+4.97,0,5.39,z-3,62.3);break
+       aim(a(.89,-.62),p.y+2.07,z+4.97,0,p.y+1.25,z-3,62.3);break
     }
     case 'arches':{
        const z=a(155,133);hero(0,z);
@@ -114,7 +123,7 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
     case 'lapse':{
        weather.setOptions({season:1,condition:0,minutes:a(1238,1387)})
        hero(0,67.5);
-       aim(a(-3.7,1.88),a(3.18,2.1),a(86.89,77.18),0,17.7,-18.7,53.86);break
+       aim(a(-3.7,1.88),a(5.36,5.58),a(79.2,67.18),0,21.56,-18.7,53.86);break
     }
     case 'stand':{
        hero(320,-227.5);aim(a(322,319),p.y+a(1.55,2.03),a(-230,-221),211,2.95,a(-158,-162),26.15);break
@@ -143,8 +152,8 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
     case 'clock':{
        const minute=sw(1155,1374)
        weather.setOptions({season:1,minutes:minute,condition:0})
-       hero(286.32,353.62)
-       aim(a(298.2,304.86),a(21.75,23.64),a(357.14,347.82),286.32,21.21,353.61,a(46.2,48));break
+       hero(282.64,369.73)
+       aim(a(295.55,301.21),a(22.13,24.65),a(359.71,364.23),282.64,21.77,369.73,a(44.3,39));break
     }
     case 'seasons':{
        let stage=min(3,Math.floor(u*4))
@@ -154,11 +163,11 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
        }
        weather.advance(Math.max(dt,(u-prev)*seconds))
        let z=a(-27.8,-5.93)
-       hero(-87,z,0,2.694)
-       aim(a(-86.94,-87.13),sw(1.585,1.888),z-4.91,-87,sw(1.738,1.938),z+3.26,61.5);break
+       hero(-85.84,z,0,2.694)
+       aim(a(-85.78,-85.97),p.y+sw(1.585,1.888),z-4.91,-85.84,p.y+sw(1.738,1.938),z+3.26,61.5);break
     }
     case 'tracks':{
-       let z=a(94.82,82.41);
+       let z=a(103.82,91.41);
        hero(0,z,PI,3.262)
        aim(sw(-.93,.44),sw(2.9,5.19),z+4.71,0,.071,z+sw(.92,1.566),61.2);break
     }
@@ -211,8 +220,8 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
    c.lineJoin='round';c.shadowBlur=11*rate;c.shadowColor='#10231f5c';c.shadowOffsetY=2.15*rate;
    if(first){
      const y=336+(1-smooth(moment/.84))*16;
-     c.textAlign='center';c.fillStyle='#fffdf1';font(106,850);c.fillText('奶蛙游新师',960,y);
-     font(33,550);c.fillText('新疆师范大学   ·   温泉校区',960,y+76);
+     c.textAlign='center';c.fillStyle='#fffdf1';font(89,850);c.fillText('新疆师范大学云游览|奶蛙漫游',960,y);
+     font(33,550);c.fillText('温 泉 校 区     ·     四 季 掠 影',960,y+76);
      c.fillStyle='#ffda69';c.fillRect(913,y-144,94,8)
    }else{
      let shade=c.createLinearGradient(0,786,0,1080);shade.addColorStop(0,'#0e282300');shade.addColorStop(1,'#0d242594');

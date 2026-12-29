@@ -80,7 +80,7 @@ export function createEngine(scene,exportGroups=false){
    const drape=flat===true&&intersects(x,z,reachX,reachZ);
    const base=groundBase(x,z);
    if(material.userData?.lantern&&h>1.2){
-      const power=clamp(w*.218,.43,1),ground=y>8&&y<10&&Math.abs(x)<23&&Math.abs(z-5)<3?base+4.14:base;
+      const power=clamp(w*.218,.43,1),ground=base;
       if(!lights.some(([u,v])=>Math.abs(x-u)<.32&&Math.abs(z-v)<.32))lights.push([x,z,ground,power])
    }
    if(drape){
@@ -200,17 +200,20 @@ export function createEngine(scene,exportGroups=false){
    if(!inBounds(u,v)||Math.hypot(u-x,v-z)>Math.hypot(dx,dz)+.7||level(u,v,y)>y+.38||contact(u,v,r,h,Math.max(y,level(u,v,y))))return [x,z];
    return [u,v]
  }
- function area(x,z,yaw=0,base=0){
+ function area(x,z,yaw=0,base=0,datum){
    let c=Math.cos(yaw),s=Math.sin(yaw);
    const at=(a,b)=>[x+c*a+s*b,z+c*b-s*a];
-   function call(fn){return (a,y,b,w,h,d,color,rot=0,...args)=>{let [u,v]=at(a,b);fn(u,base+y,v,w,h,d,color,yaw+rot,...args)}}
+   // Anchored assemblies stay plumb over changes of grade. Ordinary props still follow the ground.
+   const offset=(u,v)=>datum==null?base:base+datum-groundBase(u,v)
+   function call(fn){return (a,y,b,w,h,d,color,rot=0,...args)=>{let [u,v]=at(a,b);fn(u,offset(u,v)+y,v,w,h,d,color,yaw+rot,...args)}}
    return {at,box:call(box),shape:(k,...ar)=>call((...params)=>shape(k,...params))(...ar),
-      panel:(a,y,b,w,h,ang,mat,...args)=>{let [u,v]=at(a,b);panel(u,y+base,v,w,h,yaw+ang,mat,...args)},
-      block:(a,b,w,d,h=50,y=0,rot=0,type)=>block(...at(a,b),w,d,h,y+base,yaw+rot,type),
-      sign:(label,a,y,b,w,h,rot=0,...args)=>{let [u,v]=at(a,b);sign(label,u,y+base,v,w,h,rot+yaw,...args)},
-      line:(a,y,b,aa,yy,bb,...args)=>{let [u,v]=at(a,b),[l,m]=at(aa,bb);line(u,y+base,v,l,yy+base,m,...args)},
+      panel:(a,y,b,w,h,ang,mat,...args)=>{let [u,v]=at(a,b);if(datum!=null&&args[2]===true)args[2]='fixed';panel(u,y+offset(u,v),v,w,h,yaw+ang,mat,...args)},
+      block:(a,b,w,d,h=50,y=0,rot=0,type)=>block(...at(a,b),w,d,h,y+offset(...at(a,b)),yaw+rot,type),
+      sign:(label,a,y,b,w,h,rot=0,...args)=>{let [u,v]=at(a,b);sign(label,u,y+offset(u,v),v,w,h,rot+yaw,...args)},
+      line:(a,y,b,aa,yy,bb,...args)=>{let [u,v]=at(a,b),[l,m]=at(aa,bb);let h=offset((u+l)*.5,(v+m)*.5);line(u,y+h,v,l,yy+h,m,...args)},
       shade:(a,y,b,w,d,rot=0)=>shade(at(a,b)[0],base+y,at(a,b)[1],w,d,yaw+rot),
-      sub:(a,b,rot=0,y=0)=>area(...at(a,b),yaw+rot,y+base)}
+      sub:(a,b,rot=0,y=0)=>area(...at(a,b),yaw+rot,y+base,datum)}
  }
- return {groupAs,season,terrain,world,coverRects,area,box,line,shape,addGeo,block,floor,level,contact,resolve,panel,decal,shade,sign,canvasMat,finish,cull,mats,obstacles,roads,plans,entries,squares,markers,trees,furniture,twilight,lights,views}
+ const anchored=(x,z,yaw=0,datum=groundBase(x,z))=>area(x,z,yaw,0,datum)
+ return {groupAs,season,anchored,terrain,world,coverRects,area,box,line,shape,addGeo,block,floor,level,contact,resolve,panel,decal,shade,sign,canvasMat,finish,cull,mats,obstacles,roads,plans,entries,squares,markers,trees,furniture,twilight,lights,views}
 }

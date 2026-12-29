@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {terracesAt,stairLevel} from './campus-grade.js'
 import {at,local,data,stair,flight,interval,nodes,bounds} from './survey-frame.js'
 import terrace from './terrace.json' with {type:'json'}
 import {westLocal,westFlights,onWest,westHeight} from './west-frame.js'
@@ -37,6 +38,7 @@ function terrain(x,z,real=false){
 export function measured(x,z){return (x>=107&&x<=201&&z>=-61&&z<=35)?terrain(x,z,true):null}
 export function groundBase(x,z){
    if(!fieldTest(x,z))return 0;
+   const axial=terracesAt(x,z);if(axial)return stairLevel(axial,z);
    if(x< -427&&z< -181&&z> -400){
        const [a,b]=westLocal(x,z);
        if(a>-56.41&&a< -39.69&&b>111.98&&b<126)return 15.27;

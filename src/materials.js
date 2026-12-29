@@ -31,8 +31,16 @@ export function buildMaterials(E){
     for(let i=0;i<13000;i++){let x=random()*w,y=random()*h;c.fillStyle=random()<.5?'#456d2310':'#f0d95714';let r=random()*10+1;c.fillRect(x,y,r,r*.83)}
     noise(c,w,h,15)
  },true));
- const junction=E.canvasMat('junction',()=>texture(128,128,c=>{c.fillStyle='#767b80';c.beginPath();c.arc(64,64,64,0,TAU);c.fill()}),{alphaTest:.45});
- const asphalt=E.canvasMat('asphalt',()=>texture(512,512,(c,w,h)=>{c.fillStyle='#767b80';c.fillRect(0,0,w,h);noise(c,w,h,23)},true));
+ const junction=E.canvasMat('junction',()=>texture(128,128,c=>{c.fillStyle='#606569';c.beginPath();c.arc(64,64,64,0,TAU);c.fill()}),{alphaTest:.45});
+ const asphalt=E.canvasMat('asphalt',()=>texture(512,512,(c,w,h)=>{c.fillStyle='#606569';c.fillRect(0,0,w,h);noise(c,w,h,34);
+    const r=randomizer(6243)
+    for(let j=0;j<6200;j++){
+       c.fillStyle=j%3?'#e9e3d914':'#161a1e2a'
+       c.fillRect(r()*w,r()*h,1.2+r()*1.7,.75+r()*1.3)
+    }
+ },true));
+ const paint=E.canvasMat('roadPaint',()=>texture(8,8,c=>{c.fillStyle='#fff';c.fillRect(0,0,8,8)}))
+ const paving=tiles('courtSlabs',10,14,1.38,[196,185,174],'#dfd4cf','#857c76',15,13)
  const panes={};
  function facade(style='normal'){
   if(panes[style])return panes[style];
@@ -141,5 +149,5 @@ export function buildMaterials(E){
    c.fillStyle='#445151';for(let i=0;i<128;i+=8){c.fillRect(i,0,1.19,h);c.fillRect(0,i,w,1.19)}
  },true),{alphaTest:.31,side:T.DoubleSide});
  lamp.userData.lantern=true;
- return {net,stone,walk,field,indoor,wood,trim,step,asphalt,junction,facade,arch,lamp,sports}
+ return {net,paint,paving,stone,walk,field,indoor,wood,trim,step,asphalt,junction,facade,arch,lamp,sports}
 }
