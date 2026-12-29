@@ -1,6 +1,8 @@
-# 奶蛙游新师
+# 新疆师范大学云游览|奶蛙漫游
 
-带着奶鼠和奶蛋，从黄文弼图书馆出发，步行、航拍或自动逛一圈新疆师范大学温泉校区。场景采用风格化三维建模，可实时调整季节、时刻和天气。
+和奶蛙、奶鼠、奶蛋一起逛新疆师范大学温泉校区。沿着中轴步行，飞到山坡上看校园全景，或选一条路线自动漫游。四季、时间和天气都可以自由切换。
+
+**感谢各位同学对数据的支持与补充！** 从校园矢量图和实测草坡数据，到不同季节的照片、楼宇位置和上下课常走的路线，大家的分享让这座校园越来越接近我们熟悉的样子。
 
 [下载随身版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/奶蛙游新师_随身版.zip) · [游览手册](游览手册.pdf) · [校园图册](地图资料/温泉校区图册.pdf) · [下载 GIS 公开版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/地图资料/温泉校区_GIS公开版.zip)
 
@@ -137,4 +139,4 @@ blender --background 三维模型/奶蛙游新师.blend --python-exit-code 1 --p
 
 ## 署名
 
-角色参考委托方提供的三视图制作。游戏保留 Three.js 的 MIT 许可原文。外围道路和轮廓使用 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的数据，依据 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。影像与地形的完整署名、公开资料链接见[建模对照说明](地图资料/建模对照说明.md)。资料保留各自的权利和许可，本工程未附照片原件或第三方全景图像。
+奶蛙、奶鼠和奶蛋的模型参照所提供的三视图制作。游戏保留 Three.js 的 MIT 许可原文。外围道路和轮廓使用 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的数据，依据 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。影像与地形的完整署名、公开资料链接见[建模对照说明](地图资料/建模对照说明.md)。资料保留各自的权利和许可，本工程未附照片原件或第三方全景图像。
