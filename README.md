@@ -59,6 +59,24 @@
 
 ## 继续开发
 
+### 从 GitHub 获取完整项目
+
+先安装 Git 和 Git LFS。校园 GLB、Blender 公开版及两段漫游短片使用 Git LFS，共约 1.15 GB。只游玩时下载上面的随身版即可。取回所有可编辑文件时运行下面的命令。
+
+```powershell
+git lfs install
+git clone https://github.com/zhengrongtan0-dot/wenquan-walk.git
+cd wenquan-walk
+git lfs pull
+git lfs fsck
+```
+
+如果已下载 GitHub 的源码 ZIP，模型或视频可能只是几行指针文本。用上面的克隆命令取回原文件。建模请打开 `三维模型/奶蛙游新师_公开版.blend`，其中的本机用户目录已清除。下方 Blender 脚本生成的 `奶蛙游新师.blend` 留作本机工作副本。
+
+可用 [公开版校验.sha256](公开版校验.sha256) 逐项核对源码、模型、地图和离线版。文件名相对于仓库根目录，哈希按完整文件计算。根目录的 `交付校验.json` 记录本地交付版本的测试范围。
+
+### 构建与测试
+
 在工程根目录执行。开发时使用 Node.js 24 和 npm 11。首次安装依赖需要网络或预先填充的 npm 缓存。所有网页资源由 esbuild 打包到单文件，不要直接打开 src/page.html。
 
 ```powershell
