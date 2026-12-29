@@ -33,8 +33,8 @@ if '--arcpy' in sys.argv:
             v=[g.firstPoint.Z for g in shapes];assert abs(min(v)-877.421)<.001 and abs(max(v)-890.211)<.001
         if key.startswith('08_'):assert all(g.pointCount==4 for g in shapes)
     assert len(names)==len(layers)==27
-    assert report['05_游览点_估放']['features']==53
-    assert report['20_模型全景机位_估放']['features']==80
+    assert report['05_游览点_估放']['features']==54
+    assert report['20_模型全景机位_估放']['features']==84
     assert report['21_路名牌_估放']['features']==5
     assert report['10_补充建筑_估放']['features']==17
     assert report['13_楼宇用途_推定']['features']==75

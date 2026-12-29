@@ -1,3 +1,4 @@
+import views from '../src/vistas.json' with {type:'json'}
 import {start} from './browser.mjs'
 import assert from 'node:assert/strict'
 const {page,load,browser,issues}=await start(1480,900,{hasTouch:true})
@@ -10,16 +11,16 @@ try{
  await page.waitForFunction(()=>window.audit&&document.querySelector('#loader').hidden,null,{timeout:49000})
  const photo=async key=>{await page.waitForTimeout(231);await page.screenshot({type:'jpeg',quality:92,path:'.work/frame-'+key+'.jpg'})}
  await page.keyboard.press('z')
- await page.waitForFunction(()=>document.querySelectorAll('#frameGrid img').length===80&&Array.from(document.querySelectorAll('#frameGrid img')).every(x=>x.complete&&x.naturalWidth===294))
+ await page.waitForFunction(n=>document.querySelectorAll('#frameGrid img').length===n&&Array.from(document.querySelectorAll('#frameGrid img')).every(x=>x.complete&&x.naturalWidth===294),views.length)
  const items=page.locator('#frameGrid button:visible'),search=page.locator('#frameLookup')
- assert.equal(await items.count(),80)
+ assert.equal(await items.count(),views.length)
  await photo('desktop')
  assert.ok(await page.locator('#frameGrid button').first().evaluate(n=>n.getBoundingClientRect().height>133))
  await page.click('#frameFilters button:nth-child(2)')
  let highs=await items.count();assert.ok(highs>=8);await photo('aerial')
  await page.click('#frameFilters button:nth-child(3)')
- assert.equal(await items.count(),7);await photo('class')
- for(let [q,v] of [['志远亭',4],['六餐',28],['二教后门',20],['十三号楼',30],['致远亭',4],['六七餐厅',28],['13',12],['01',0],['二教测绘课堂',23],['14号楼',24],['七餐',29],['旧湖',18],['五餐',27]]){
+ assert.equal(await items.count(),8);await photo('class')
+ for(let [q,v] of [['玻璃顶',82],['表盘',83],['志远亭',80],['善思亭',4],['六餐',28],['二教后门',20],['十三号楼',30],['致远亭',80],['六七餐厅',28],['13',12],['01',0],['二教测绘课堂',23],['14号楼',24],['七餐',29],['旧湖',18],['五餐',27]]){
     await search.fill(q)
     assert.equal(await page.locator('#frameGrid button[value="'+v+'"]').isVisible(),true,q)
     assert.equal(await items.first().getAttribute('value'),String(v),q)
@@ -60,5 +61,5 @@ try{
  await search.fill('abcdef');assert.ok(await page.isVisible('#frameEmpty'))
  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('frames').open)
  assert.deepEqual(requests,[]);assert.deepEqual(issues,[])
- console.log('PASS',highs,'elevated views, exact climate on walk-in, ranked place and numeric searches, 80 offline thumbnails')
+ console.log('PASS',highs,'elevated views, exact climate on walk-in, ranked place and numeric searches, all offline thumbnails')
 }finally{await browser.close()}

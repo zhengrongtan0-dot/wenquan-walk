@@ -1,4 +1,5 @@
 import {westClear} from './west-frame.js'
+import {branches} from './canopies.js'
 import {bareCrown} from './crowns.js'
 import {inBounds,pi,randomizer} from './engine.js'
 import {gap} from './parks.js'
@@ -44,11 +45,13 @@ export function avenuePlanting(E,M,G,stops){
          E.shape('post',x,.6,z,trunk+.013,1.181,trunk+.013,0xf1ebe0,0,0,0,1);
          E.block(x,z,trunk*1.94,trunk*1.94,.42*height,0,0,'tree');
          bareCrown(E,x,z,height,radius);
-         E.shape('crown',x,.646*height,z,radius,height*(planetree?.373:.301),radius*.98,clr,r()*3);
+         let twist=r(),stem=E.anchored(x,z)
+         E.shape('crown',x,.646*height,z,radius*.81,height*(planetree?.331:.268),radius*.82,clr,twist*3)
+         branches(E,x,height*.646,z,radius*1.301,height*(planetree?.369:.336),clr,twist)
          E.shade(x,.072,z,5.4,4.6);
          for(let k=0;k<6;k++){
             let theta=k*2.31;
-            E.shape('twig',x+Math.sin(theta)*radius*.677,height*(.564+r()*.213),z+Math.cos(theta)*radius*.66,radius*.666,radius*.819,radius*.664,k%3?clr:0x84a246,theta,0,0,1)
+            stem.shape('twig',Math.sin(theta)*radius*.637,height*(.564+r()*.213),Math.cos(theta)*radius*.616,radius*.511,radius*.639,radius*.538,k%3?clr:0x84a246,theta,0,0,1)
          }
          for(let k=0;k<3;k++){
             let l=dist-1.14+k*1.14;

@@ -1,7 +1,6 @@
-import {clockFoot} from './arts-plan.js'
-import * as T from 'three'
+export {academyClock} from './clocktower.js'
 import {roofAir,windowTrim} from './facade-trim.js'
-import {pi,TAU,texture} from './engine.js'
+import {pi} from './engine.js'
 // 由高处远景中可见的三个拱窗端部，重建齐学楼和治学楼的上部排楼。底层沿原图轮廓。
 export function academicWings(E,M,A,id,door,h){
  const east=id===38,side=east?1:-1;
@@ -94,100 +93,6 @@ export function academicWings(E,M,A,id,door,h){
  a.box(0,4.997,2.49,10.29,1.44,.034,0x633129);
  a.box(0,4.12,1.92,11,.053,.062,0xff5634,0,0,'glow')
 }
-export function academyClock(E,M){
- const clock=E.canvasMat('clockFace',()=>texture(512,512,(c,w,h)=>{
-   c.fillStyle='#e7d6ba';c.fillRect(0,0,w,h);c.translate(w/2,h/2);
-   for(let [r,fc] of [[228,'#826045'],[214,'#e6ceb1'],[201,'#493227'],[197,'#57392a']]){
-     c.fillStyle=fc;c.beginPath();c.arc(0,0,r,0,TAU);c.fill()
-   }
-   for(let i=0;i<60;i++){
-     if(i)c.rotate(pi/30);c.fillStyle='#fff6d5';c.fillRect(i%5?-2:-5,-192,i%5?4:10,i%5?11:26)
-   }
-   c.rotate(pi/30)
-   c.fillStyle='#fff6d5';c.textAlign='center';c.textBaseline='middle';c.font='bold 33px Georgia,serif'
-   for(let i=1;i<=12;i++)c.fillText(String(i),Math.sin(i*pi/6)*142,-Math.cos(i*pi/6)*142)
-   c.fillStyle='#674b33';c.beginPath();c.arc(0,0,16,0,TAU);c.fill()
- }));
- clock.emissiveMap=clock.map;E.twilight.push(clock);
- E.addGeo('dialRim',new T.TorusGeometry(1,.029,8,72))
- E.addGeo('campusMinute',new T.BoxGeometry(.109,2.097,.048).translate(0,.808,0))
- E.addGeo('campusHour',new T.BoxGeometry(.174,1.462,.062).translate(0,.507,0))
- const hands=[],turn=new T.Matrix4(),rotated=new T.Matrix4();
- let timeTick=-1
- // Both hands on every face use the displayed Beijing time. The pivot is local +Z.
- E.timeDial=minutes=>{
-    let tick=Math.floor(minutes*6)
-    if(tick===timeTick)return
-    timeTick=tick
-    if(!hands.length)for(let mesh of E.world.children){
-       let hour=mesh.name.startsWith('campusHour_')
-       if(!hour&&!mesh.name.startsWith('campusMinute_'))continue
-       for(let j=0;j<mesh.count;j++){
-          const base=new T.Matrix4();mesh.getMatrixAt(j,base)
-          hands.push({mesh,hour,j,base})
-       }
-    }
-    for(let {mesh,hour,j,base} of hands){
-       turn.makeRotationZ(-TAU*(tick/6)/(hour?720:60))
-       mesh.setMatrixAt(j,rotated.multiplyMatrices(base,turn));mesh.instanceMatrix.needsUpdate=true
-    }
- };
- const a=E.anchored(...clockFoot);
- // Square masonry clock base bonded to the northeast corner of the east wing.
- a.box(0,10.89,0,8.27,21.78,8.27,0xe0c099);
- a.box(0,2.07,0,8.75,4.14,8.75,0xb78b68);
- a.block(0,0,8.82,8.82,21.84);
- a.box(0,20.72,0,9.39,.82,9.39,0x8d5346);
- a.box(0,21.28,0,9.57,.34,9.57,0xf6dcb8);
- a.box(0,24.11,0,8.22,.41,8.22,0xe5c195);
- for(let ang of [0,pi/2,pi,pi*1.5]){
-    let b=a.sub(0,0,ang);
-    b.box(0,12.28,4.099,4.952,15.963,.126,0xdec395)
-    for(let j=-3;j<=3;j++){
-       const x=j*.65
-       b.box(x,12.541,4.219,.344,14.78,.222,0x974b3a)
-       b.box(x-.13,12.55,4.342,.102,14.742,.064,0x793a31,0,1)
-    }
-    for(let s of [-1,1]){
-       b.box(s*2.52,12.46,4.26,.26,15.96,.32,0xfbe2bc);
-       b.box(s*3.79,12.46,4.15,.61,16.02,.49,0xeacb9e);
-    }
-    b.box(0,4.29,4.24,8.87,.46,.487,0xf4dcb3);
- }
- E.plans.push({x:clockFoot[0],z:clockFoot[1],w:8.8,d:8.8,yaw:0,color:'#cf995c',name:'文科楼钟楼'});
- a.box(0,22.82,0,7.52,4.44,7.52,0xc6a382);
- a.box(0,25.154,0,7.671,.187,7.671,0xf3dcb9);
- a.box(0,24.596,0,7.827,.142,7.827,0xa57258);
- a.box(0,27.89,0,7.02,6.74,7.02,0xe9d6b5);
- a.box(0,24.93,0,7.93,.34,7.93,0x8e5b46);
- for(let ang of [0,pi/2,pi,pi*1.5]){
-   const b=a.sub(0,0,ang);
-   b.panel(0,28.17,3.546,5.81,5.81,0,clock);
-   b.shape('dialRim',0,28.17,3.56,2.53,2.53,2.94,0x89623f)
-   b.shape('dialRim',0,28.17,3.59,2.65,2.65,1.98,0xf1d5a5)
-   b.shape('campusMinute',0,28.17,3.748,1,1,1,0xfff8df)
-   b.shape('campusHour',0,28.17,3.654,1,1,1,0xf2dfae)
-   b.shape('disk',0,28.17,3.771,.158,.152,.158,0xaf7437,0,pi/2)
-   b.shape('disk',0,28.17,3.862,.081,.066,.081,0x4b3127,0,pi/2)
-   for(let j=0;j<12;j++){
-      let r=j*pi/6;
-      b.shape('box',Math.sin(r)*2.051,28.17-Math.cos(r)*2.051,3.592,.122,.294,.084,0xffedad,0,0,r,1)
-   }
-   for(let j of [-1,1]){
-     b.box(j*3.3,28.05,3.52,.4,6.32,.469,0xf9e8c9)
-     b.box(j*3.3,25.318,3.584,.53,.35,.55,0xe4c49e)
-     b.box(j*3.3,30.936,3.584,.536,.291,.554,0xe4c49e)
-   }
-   for(let j=-3;j<=3;j++){
-      b.box(j*.954,22.939,3.762,.482,1.794,.124,0x835944,0,1)
-      b.box(j*.954,22.932,3.841,.339,1.653,.069,0x634b3b,0,1)
-      b.box(j*.954,22.064,3.849,.538,.128,.271,0xeed5b2,0,1)
-   }
- }
- a.box(0,31.32,0,7.712,.391,7.712,0x865848);a.box(0,31.67,0,8.04,.342,8.04,0xf6e7c9);
- a.block(0,0,7.71,7.71,11.2,20.61)
-}
-
 // The three tall recessed arches seen across the green. A clear doorway is required on the north end of B038.
 export function eastPortals(E,M,A,id){
  const fronts=id===5?[[119.05,58.04,.074,false]]:[[125.2758,108.9,.0628,true],[127.131,165.788,.1339,false]];

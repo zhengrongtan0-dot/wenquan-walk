@@ -10,7 +10,7 @@ export function roofAtlas(E){
  g.fillStyle='black';g.fillRect(0,0,n,n);g.translate(n*.5,n*.5);
  for(let p of E.plans){
    const pts=p.points,x=p.x,z=p.z,ang=p.yaw||0;
-   const upper=groundBase(x,z)+(p.modelHeight??(p.name==='致远亭'?4.3:3.5));
+   const upper=groundBase(x,z)+(p.modelHeight??(p.name==='善思亭'?4.3:3.5));
    const value=Math.max(1,Math.min(255,Math.floor(2*(upper+28-2.2))));
    g.fillStyle='rgb('+value+',0,0)';
    if(pts){
@@ -52,10 +52,10 @@ export function surfaceWeather(E,M){
  E.world.traverse(o=>{
    if(o.userData.deciduous&&o.castShadow)o.customDepthMaterial=leafDepth;
    const m=o.material;if(!m?.isMeshLambertMaterial||m.transparent||m.userData.climate)return;
-   const grass=!!m.userData.meadow||m.map===M.field.map||m.map?.uuid===M.field.map.uuid,leaf=m.userData.vine||m===E.mats.foliage||m===E.mats.spray||m===E.mats.grassTips;
+   const grass=!!m.userData.meadow||m.map===M.field.map||m.map?.uuid===M.field.map.uuid,leaf=m.userData.falls||m.userData.vine||m===E.mats.foliage||m===E.mats.spray||m===E.mats.grassTips;
    const glass=E.twilight.includes(m);
    const asphalt=m===M.asphalt,grate=!!m.userData.grate,membrane=!!m.userData.membrane;
-   const moving=m===E.mats.spray||m===E.mats.grassTips||m===E.mats.flowers;
+   const moving=m.userData.sprouts||m===E.mats.spray||m===E.mats.grassTips||m===E.mats.flowers;
    m.userData.climate=1;
    m.customProgramCacheKey=()=>[leaf?'treePaint':grass?'fieldPaint':glass?'facadeGlass':asphalt?'asphalt':grate?'grate':membrane?'roofMembrane':'permeability',moving?m.uuid:''].join('_');
    m.onBeforeCompile=shader=>{

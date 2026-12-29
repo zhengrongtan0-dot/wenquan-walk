@@ -96,8 +96,9 @@ export function plantedCut(E,M,G){
              for(let i=0;i<mass*8;i++){
                 const x=b-.11-i*.122*span+(r()-.5)*.29,V=Z+r()*.52-.32
                 if(gap(x,V,.387))continue
-                E.shape(i%5?'twig':'crown',x,.114,V,.194+r()*.27,.215+r()*.253,.248+r()*.283,
-                  [0x4e762f,0x6b8e3c,0x778d34,0x3a6f3d,0x90a044][Math.floor(r()*5)],0,0,.81,1)
+                const w=.194+r()*.27,h=.215+r()*.253,d=.248+r()*.283
+                const tone=[0x4e762f,0x6b8e3c,0x778d34,0x3a6f3d,0x90a044][Math.floor(r()*5)]
+                E.shape('tendril',x,.127,V,w*1.48,h*.92,d*1.37,tone,Z*4.9,0,.82,1,'shoots')
              }
           }
        }

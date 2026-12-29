@@ -75,7 +75,7 @@ numbered=set()
 for root in (n for n in top['nodes'] if n.get('children') and '_' in n['name'] and n['name']!='Wenquan_Campus'):
  key,title=root['name'].split('_',1)
  isBuilding=bool(re.fullmatch('[BS]\\d{3}',key))
- if not isBuilding and key not in {'Terrain','Survey','Avenue','Stairs','Zhiyuan','Lixing','Ruoshui','NewCourts','WestAnnex','Sports','Roads','SouthGate','Market'}:continue
+ if not isBuilding and key not in {'Terrain','Survey','Avenue','Stairs','Shansi','Zhiyuan','Lixing','Ruoshui','NewCourts','WestAnnex','Sports','Roads','SouthGate','Market'}:continue
  pooled={}
  for ci in root['children']:
   child=top['nodes'][ci];name=child['name']
@@ -110,10 +110,10 @@ for root in (n for n in top['nodes'] if n.get('children') and '_' in n['name'] a
    else:
     if key=='Terrain' and 'Park_road' not in name:continue
     if '_Surfaces_' in name and not(name.endswith('_1')):use=(a>.0045)&(up>.44)
-    else:use=(a>(.065 if key in ('Stairs','Ruoshui','Zhiyuan') else .53))&(up>-.08)
+    else:use=(a>(.065 if key in ('Stairs','Ruoshui','Shansi','Zhiyuan') else .53))&(up>-.08)
     if key=='Roads':label='道路'
     elif key in ('Stairs','Ruoshui'):label='台阶'
-    elif key in ('SouthGate','Zhiyuan','Market','WestAnnex'):label='构筑物'
+    elif key in ('SouthGate','Shansi','Zhiyuan','Market','WestAnnex'):label='构筑物'
     elif key in ('Sports','NewCourts'):label='球场' if '_Surfaces_' in name else '看台'
     elif key=='Terrain':label='山道'
     else:label='铺装'

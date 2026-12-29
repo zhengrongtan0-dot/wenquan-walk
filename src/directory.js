@@ -1,4 +1,5 @@
 import {libraryFootprint} from './library.js'
+import {hallPoint,upperSky} from './hall-plan.js'
 import {isArts} from './arts-plan.js'
 import places from './places.json' with {type:'json'}
 import {six,seven} from './canteen.js'
@@ -24,6 +25,11 @@ export function roomDirectory(E){
    return {id:offset+i,building:e.id,name,alias,label,plan:b,x,z,tx:x,tz:z,door:[e.x,e.z],yaw:Math.atan2(-s,c),type,tag:mark(e.id),category:useOf(e.id,e.type),
       desc:e.through?'齐学楼一层。沿走廊出后门，经过路旁木亭，再直走下楼梯到立行广场。':label+source+'。选择进楼可到一层'+type+'，或沿路线走进门。'}
  });
+ const hall=data.find(v=>v.building===108)
+ if(hall){
+   const [x,z]=hallPoint(0,-8.481)
+   Object.assign(hall,{type:'玻璃顶大厅',label:'玻璃顶大厅',alias:'玻璃顶大厅 · 奋斗吧青春 · 中庭',x,z,tx:x,tz:z,yaw:-upperSky.angle,desc:'从东门的展廊走进玻璃顶大厅，面向“奋斗吧！青春！”往前走。顺着任一侧的楼梯上二层，再从另一侧下来。'})
+ }
  const i=data.findIndex(v=>v.building===117);
  if(i!==-1){
     const a=data[i];

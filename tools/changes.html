@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>温泉校区 · 模型对照｜新疆师范大学云游览|奶蛙漫游</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173e39;background:#f5f5ed;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;--green:#135c51;--muted:#547169;--lime:#fae377}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0}button:focus-visible,input:focus-visible{outline:3px solid #c68f18;outline-offset:3px}
+svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.shell{width:min(96%,1580px,calc(160vh + 45px));padding:2px clamp(5px,1.6vw,24px) 20px;margin:0 auto}
+header,footer,#actions,.tabs,#modes,.hint,.deck,.deck button,#caption,.head,.mark{display:flex;align-items:center}
+header{justify-content:space-between;padding:19px 0 18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(18px,1.72vw,28px);font-weight:750;letter-spacing:.026em}h1 b{font-weight:500;margin:0 .55em;color:#829b90}
+.mark svg{height:39px;width:39px;background:#165b50;border-radius:12px;color:var(--lime);margin-right:12px;padding:4px}
+.hint,footer{color:var(--muted);font-size:13px;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(226px,19.5vw,302px);gap:clamp(16px,1.9vw,33px)}
+article{min-width:0}#split{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1f3a32;isolation:isolate;border-radius:15px;box-shadow:0 5px 18px #0c2c1a15;--p:50%;color:#fff}
+#split>img,#slider,#split .layer{position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+#split>img{object-fit:contain}
+#slider{opacity:0;margin:0;pointer-events:auto;cursor:ew-resize;appearance:none;touch-action:pan-y}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
+#slider::-moz-range-thumb{width:1px;height:100%;border:0}
+#slider:focus-visible+.line .grip{outline:4px solid var(--green);outline-offset:2px}
+#old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.line{position:absolute;top:0;bottom:0;left:var(--p);border-left:3px solid #fff;transform:translateX(-50%);box-shadow:0 0px 5px #0126;pointer-events:none}
+.grip{position:absolute;top:50%;display:grid;place-content:center;transform:translate(-53%,-50%);width:45px;height:45px;border-radius:50%;box-shadow:0 0 0 1px #3331,0 2px 11px #1236;background:#fff;color:#154d45}
+.label{position:absolute;top:16px;left:16px;background:#15312da3;backdrop-filter:blur(12px);padding:5px 13px;font-size:14px;font-weight:600;border-radius:7px;pointer-events:none;letter-spacing:.04em}
+.label.alt{left:auto;right:16px;background:var(--lime);color:#1c4137}
+#full{position:absolute;right:15px;bottom:15px;background:#15312da3;backdrop-filter:blur(8px);border-radius:8px;width:42px;height:42px}
+#full:hover{background:var(--green)}
+#split:fullscreen{border-radius:0;background:#102622}
+#split:fullscreen #slider{touch-action:none}
+#split:fullscreen .label{top:max(18px,calc((100vh - 56.25vw)/2 + 15px))}
+#actions{justify-content:space-between;padding:16px 0;border-bottom:1px solid #dbe1d6}
+#modes{background:#e4e9e0;border-radius:12px;padding:4px;gap:2px}
+#modes button{font-weight:580;font-size:14px;border-radius:9px;padding:5px clamp(10px,1.4vw,22px)}
+#modes button[aria-pressed=true]{box-shadow:0px 2px 4px #14362e25;background:#fff;color:#0b5544}
+.deck{gap:14px;font-size:14px;letter-spacing:.075em;font-weight:500;font-variant-numeric:tabular-nums;color:#647b71}
+.deck button{color:var(--green);border:1px solid #bfcec4;background:transparent;width:39px;height:39px;border-radius:50%;justify-content:center}
+.deck button:hover{background:#e1ece4;border-color:var(--green)}
+#caption{padding:17px 0;align-items:flex-start;gap:14px;min-height:98px}
+#caption>span{background:var(--lime);font-size:13px;font-weight:650;flex-shrink:0;line-height:1.2;padding:6px 10px;border-radius:7px;margin-top:5px}
+h2{font-size:clamp(20px,1.48vw,24px);font-weight:700;letter-spacing:.024em}
+p{padding-top:4px;color:#425f53;line-height:1.8}
+aside{position:relative}
+aside>section{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.head{justify-content:space-between;padding:0 9px}
+h3{font-size:17px;font-weight:700}.head small{color:#637c71}
+#locations{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bbcbbf transparent;padding-inline-end:5px}
+#locations button{display:flex;width:100%;gap:11px;align-items:center;padding:8px 10px;border-radius:11px;text-align:left;font-size:14px;line-height:1.55;margin-bottom:4px;font-weight:520}
+#locations button:hover{background:#e4eae1}
+#locations button[aria-current=true]{background:var(--green);color:#fff}
+#locations span{position:relative;width:clamp(62px,5.46vw,89px);aspect-ratio:1.64;flex-shrink:0}
+#locations img{height:100%;width:100%;display:block;object-fit:cover;border-radius:6px}
+#locations i{position:absolute;bottom:0;left:0;border-radius:0 6px;padding:1px 6px;font:550 12px/1.5 Arial;color:white;background:#122e26c9}
+#locations [aria-current=true] i{color:#21382f;background:var(--lime)}
+footer{border-top:1px solid #dbe1d6;padding:15px 0;justify-content:space-between;margin-top:7px;align-items:flex-start}
+footer span:last-child{white-space:nowrap}
+@media (max-width:910px){
+ .shell{width:100%;padding:0 16px 14px}
+ header{padding:14px 0}.hint{display:none}h1 b{margin:0 .38em}
+ main{display:block}
+ aside>section{position:static}
+ .head{padding:0;justify-content:flex-start;gap:10px}
+ #locations{display:flex;gap:5px;scrollbar-width:none;padding:0;scroll-snap-type:x proximity}
+ #locations button{flex-direction:column;align-items:flex-start;padding:6px 6px 9px;flex:0 0 126px;gap:7px;scroll-snap-align:start;white-space:normal;font-size:13px}
+ #locations span{width:114px;aspect-ratio:1.777}
+ footer{font-size:12px;display:block}footer span{display:block;margin-top:6px}
+ #caption{padding:13px 0 18px;gap:9px}
+ #actions{padding:12px 0}
+ #modes button{padding:5px 10px;font-size:13px}
+ #split{border-radius:10px}
+ .label{top:8px;left:8px;font-size:12px;padding:3px 8px}
+ .label.alt{right:8px}
+ .grip{width:36px;height:36px}
+ #full{width:32px;height:32px;right:8px;bottom:8px}
+ #caption>span{margin-top:3px}
+ .deck{gap:7px;font-size:12px}
+ .deck button{width:32px;height:32px}
+ p{font-size:14px;line-height:1.65}
+}
+@media (max-width:470px){
+ .shell{padding:0 11px 11px}.mark svg{height:31px;width:31px;border-radius:9px;margin-right:9px}
+ h1{font-size:17px}#modes button{padding:5px 8px}.deck{letter-spacing:0}
+ #caption{min-height:115px}
+}
+@media (max-width:355px){.deck>span{display:none}#modes button{padding:4px 6px}}
+</style>
+</head><body>
+<div class="shell">
+<header>
+ <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M5 26V15l6-2v13m10 0V13l6 2v11M11 15V5h10v10M14.7 9.5h2.6m-2.6 4.4h2.6M14 26v-6a2 2 0 0 1 4 0v6"/></svg>
+ <h1>温泉校区<b>/</b>新旧模型对照</h1></div>
+ <div class="hint"><svg viewBox="0 0 24 24" width="20"><path d="m6 8-4 4 4 4m12-8 4 4-4 4M2 12h20M12 4v16"/></svg>拖动白线对照画面，按 ↑ ↓ 切换地点</div>
+</header>
+<main>
+<article>
+ <div id="split">
+  <img id="now" alt="本次模型" draggable="false">
+  <img id="old" alt="旧版模型" draggable="false">
+  <span class="label" id="then">旧版</span><span class="label alt" id="today">新版</span>
+  <input type="range" id="slider" min="0" max="100" value="50" step=".1" aria-label="画面左侧旧版所占比例">
+  <div class="line"><div class="grip"><svg width="24" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg></div></div>
+  <button type="button" id="full" title="全屏切换" aria-label="全屏切换"><svg width="19" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg></button>
+ </div>
+ <div id="actions">
+  <div id="modes" role="group" aria-label="对照方式"><button data-p="100">只看旧版</button><button data-p="50">对照</button><button data-p="0">只看新版</button></div>
+  <div class="deck">
+   <button type="button" id="prev" aria-label="上一处"><svg width="19" viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button>
+   <span id="index"></span>
+   <button type="button" id="next" aria-label="下一处"><svg width="19" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button>
+  </div>
+ </div>
+ <div id="caption" aria-live="polite"><span id="view"></span><div><h2 id="title"></h2><p id="desc"></p></div></div>
+</article>
+<aside><section><div class="head"><h3>对照地点</h3><small id="count"></small></div>
+<nav id="locations" aria-label="选择地点"></nav></section></aside>
+</main>
+<footer><span>两侧均为游戏画面，机位平面坐标、朝向和视角相同。地面视点随各版地形抬升 1.68 米。高差和立面含估算。</span><span>新疆师范大学云游览 | 奶蛙漫游</span></footer>
+</div>
+<script>
+const scenes=/*SCENES*/
+const el=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0')
+const box=el('split'),loc=el('locations'),slider=el('slider'),modes=[...el('modes').children]
+let i=0
+el('count').textContent='共 '+scenes.length+' 处'
+function setP(p){
+ const v=+p
+ slider.value=v
+ box.style.setProperty('--p',v+'%')
+ el('then').hidden=v<20
+ el('today').hidden=v>80
+ document.querySelector('.line').hidden=v===100||v===0
+ slider.setAttribute('aria-valuetext','旧版 '+v+'%，新版 '+Math.round(1000-10*v)/10+'%')
+ for(const m of modes)m.setAttribute('aria-pressed',+m.dataset.p===50?v>0&&v<100:+m.dataset.p===v)
+}
+const entries=scenes.map(({urls,title},n)=>{
+ const b=document.createElement('button'),wrap=document.createElement('span'),img=new Image(),num=document.createElement('i')
+ img.alt='';img.src=urls[1];num.textContent=pad(n+1)
+ wrap.append(img,num);b.append(wrap,document.createTextNode(title))
+ loc.append(b)
+ b.onclick=()=>pick(n)
+ return b
+})
+function pick(n){
+ i=(n+scenes.length)%scenes.length
+ const s=scenes[i]
+ el('old').src=s.urls[0];el('now').src=s.urls[1]
+ el('title').textContent=s.title;el('desc').textContent=s.note
+ el('index').textContent=pad(i+1)+' / '+pad(scenes.length)
+ el('view').textContent=s.ground?'地面':'俯瞰'
+ entries.forEach((b,j)=>b.setAttribute('aria-current',i===j))
+ const active=entries[i],r=active.getBoundingClientRect(),b=loc.getBoundingClientRect()
+ if(r.left<b.left)loc.scrollLeft-=b.left-r.left
+ if(r.right>b.right)loc.scrollLeft+=r.right-b.right
+ if(r.top<b.top)loc.scrollTop-=b.top-r.top
+ if(r.bottom>b.bottom)loc.scrollTop+=r.bottom-b.bottom
+}
+slider.oninput=()=>setP(slider.value)
+modes.forEach(m=>m.onclick=()=>setP(m.dataset.p))
+el('prev').onclick=()=>pick(i-1)
+el('next').onclick=()=>pick(i+1)
+el('full').hidden=!document.fullscreenEnabled
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():box.requestFullscreen()
+document.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.target!==slider&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault()
+   pick(i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))
+   if(loc.contains(e.target))entries[i].focus({preventScroll:true})
+ }
+ if(e.code==='Digit1')setP(100)
+ if(e.code==='Digit2')setP(50)
+ if(e.code==='Digit3')setP(0)
+}
+pick(0);setP(50)
+</script></body></html>

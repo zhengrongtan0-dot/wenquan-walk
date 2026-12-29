@@ -76,7 +76,7 @@ export function secondFloorHall(E,M,G,A,opening,decorate){
  for(let x of [60.77,82.3,113.86]){
    for(let s of [-1,1])E.box(x,3.953,109.68+1.41*s,.053,.627,.066,0x684e37,0,1)
    E.box(x,3.54,109.68,.166,.665,3.851,jade);
-   E.sign('致远亭  ·  立行广场  ↑',x-.096,3.542,109.68,3.78,.615,-pi/2,'#fff1cb','#21594f');
+   E.sign('善思亭  ·  立行广场  ↑',x-.096,3.542,109.68,3.78,.615,-pi/2,'#fff1cb','#21594f');
    E.sign('教学区  ·  图书馆  ↑',x+.096,3.542,109.68,3.78,.615,pi/2,'#fff1cb','#21594f');
  }
  const diagram=E.canvasMat('全校示意',()=>texture(1224,830,(c,w,h)=>{

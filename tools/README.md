@@ -4,7 +4,9 @@
 
 以下命令从仓库根目录运行。开发环境使用 Node.js 24、npm 11 和 PowerShell 7。只想游玩时，直接[下载随身版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/奶蛙游新师_随身版.zip)即可。
 
-运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 80 个机位的总览图和重点场景。运行 `npm run build:qa` 和 `node tools/detail-shots.mjs after featured 1680` 可重拍图书馆北侧、博雅和北苑三张外景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
+运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 84 个机位的总览图和重点场景。运行 `npm run build:qa` 和 `node tools/detail-shots.mjs after featured 1680` 可重拍图书馆北侧、博雅和北苑三张外景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
+
+构建测试版后可运行 `node tools/atrium-test.mjs`，检验从活动中心入口到双梯夹层的往返步行。保留仓库历史时，`node tools/changes.mjs --capture` 可生成离线的[改造前后对照页](../预览/校园改造前后对照.html)。
 
 ## 获取项目
 
@@ -27,7 +29,7 @@ git lfs fsck
 - `node tools/profile-east.mjs` 采样文科楼前柏油路高程，并从文八门口向校医院各段屋顶做地形遮挡检查。仅读取已生成的模型地面。
 - `node tools/trace-trails.mjs` 检查三条精选路线的转点、碰撞和台阶，输出模型剖面。
 - `npm run build:qa` 之后运行 `node tools/trail-test.mjs`，通过游戏实际移动逻辑测试按键、暂停、接管与触屏选择。
-- 修改地形后运行 `node tools/geometry-check.mjs --all` 核对入口、楼面和 53 × 53 条路线，再运行 `node tools/viewpoints.mjs` 更新机位。随后重新构建诊断页面，依次执行 `node tools/vista-test.mjs`、`node tools/frames.mjs` 和 `npm run build`。
+- 修改地形后运行 `node tools/geometry-check.mjs --all` 核对入口、楼面和 54 × 54 条路线，再运行 `node tools/viewpoints.mjs` 更新机位。随后重新构建诊断页面，依次执行 `node tools/vista-test.mjs`、`node tools/frames.mjs` 和 `npm run build`。
 
 ## 构建离线版
 

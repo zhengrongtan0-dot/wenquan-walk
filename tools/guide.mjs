@@ -1,10 +1,11 @@
-// Print the guide and its 80-view index from the game's own captures.
+// Print the guide and its view index from the game's own captures.
 import {start} from './browser.mjs'
 import fs from 'node:fs'
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
 const vr=JSON.parse(fs.readFileSync('src/vistas.json','utf8'))
-assert.equal(vr.length,80)
+const indices=Math.ceil(vr.length/16)
+assert.ok(vr.length>=84&&vr.length<=99)
 const pad=i=>String(i).padStart(2,'0')
 const shots=new Map()
 for(let key of fs.readdirSync('.work').filter(s=>/^(?:vr\d+|still_\w+|sky-controls)\.jpg$/.test(s))){
@@ -97,7 +98,7 @@ figcaption b,.point{display:inline-block;color:#faf7ed;background:#286655;font:7
 
 const viewLink='<a href="https://vr.om.cn/view/543119" target="_blank" rel="noopener">联网查看早期全景实拍 ↗</a>'
 const section=(i,name,content,note,bottom='新疆师范大学云游览|奶蛙漫游',cl='')=>`<section id="p${i}" class="${cl}">
-<header><span><b class="dots"><i></i><i></i><i></i><i></i></b>新疆师范大学　/　温泉校区</span><span class="page">${i>1?'<a href="#p1">回到目录</a>':''}${name}<em>${pad(i)} / 10</em></span></header>
+<header><span><b class="dots"><i></i><i></i><i></i><i></i></b>新疆师范大学　/　温泉校区</span><span class="page">${i>1?'<a href="#p1">回到目录</a>':''}${name}<em>${pad(i)} / ${5+indices}</em></span></header>
 <main>${content}</main><footer><span>${note}</span><span>${bottom}</span></footer></section>`
 const title=(big,small)=>`<div class="title"><h1>${big}</h1><span>${small}</span></div>`
 let pages=[section(1,'开始游览',`
@@ -112,13 +113,13 @@ let pages=[section(1,'开始游览',`
 <p>在田径场靠近足球，面向球门按空格射门。</p></article>
 <article><h2>让奶蛙带路</h2>
 <p>按 ${k('M')} 选地点，点“自动走”或“传送”。切到“楼宇用途”还能按楼名查入口。</p>
-<p>按 ${k('J')} 依次游览 53 个盖章点。用移动键接管，按 ${k('R')} 回到图书馆广场。</p>
+<p>按 ${k('J')} 依次游览 54 个盖章点。用移动键接管，按 ${k('R')} 回到图书馆广场。</p>
 <p>想走一段短线，按 ${k('U')} 从二教后门出发。</p></article>
 <article><h2>挑一个角度</h2>
 <p>按 ${k('Z')} 直接看图选景，${k('K')} 切换机位。${k('L')} 可试三个山上的角度。</p>
 <p>按 ${k('V')} 切换跟随、第一人称或航拍。航拍时按 ${k('Q')} 下降，按 ${k('E')} 上升。</p>
 <p>触屏用左侧摇杆移动，拖动画面转向。</p></article>
-</div><nav class="links"><strong>快速翻页</strong><a href="#p2">O　环境与拍照</a><a href="#p3">两条下坡路</a><a href="#p4">西区餐厅</a><a href="#p5">精选路线</a><a href="#p6">机位 01—16</a><a href="#p7">17—32</a><a href="#p8">33—48</a><a href="#p9">49—64</a><a href="#p10">65—80</a></nav>`,'按 H 查看全部按键或调整画质，按 B 开启环境声，按 F 全屏，按 Esc 返回。','非官方三维场景　·　离线版'),
+</div><nav class="links"><strong>快速翻页</strong><a href="#p2">O　环境与拍照</a><a href="#p3">两条下坡路</a><a href="#p4">西区餐厅</a><a href="#p5">精选路线</a><a href="#p6">01—16</a><a href="#p7">17—32</a><a href="#p8">33—48</a><a href="#p9">49—64</a><a href="#p10">65—80</a><a href="#p11">81—${vr.length}</a></nav>`,'按 H 查看全部按键或调整画质，按 B 开启环境声，按 F 全屏，按 Esc 返回。','非官方三维场景　·　离线版'),
 section(2,'校园环境',title('在同一个地方等四季','按 '+k('O')+' 或点右上角时刻打开环境设置')+`
 <div class="sky">${pic('sky-controls','校园环境面板')}<div class="skyText">
 <h3>换季节，也能只换天气</h3>
@@ -135,8 +136,8 @@ section(2,'校园环境',title('在同一个地方等四季','按 '+k('O')+' 或
 pages.push(section(3,'步行路线',title('两条下坡路','在 '+k('M')+' 地图上选目的地，点“地势”看步行剖面')+`
 <div class="routes">
 <article><h2>从二教后门到立行广场 <span>模型步行剖面　约 214 m　/　下降约 6.4 m</span></h2>
-<div class="row">${caption('late','19:13，走出二教后门','21')}${caption('pavilion','致远亭在路旁','05')}${caption('stairs','直走下台阶','22')}</div>
-<p>按 ${k('U')} 让奶蛙带路。出门看左边的双层亭顶，再看另一侧的秋千。沿步道直行，下楼梯后到立行广场。想从空中看双阶、木桥和若水溪，按 ${k('Z')} 搜索“23”。搜“志远亭”也可以找到亭子。</p>
+<div class="row">${caption('late','19:13，走出二教后门','21')}${caption('pavilion','善思亭在路旁','05')}${caption('stairs','直走下台阶','22')}</div>
+<p>按 ${k('U')} 让奶蛙带路。出门看左边的双层亭顶，再看另一侧的秋千。沿步道直行，下楼梯后到立行广场。想从空中看双阶、木桥和若水溪，按 ${k('Z')} 搜索“23”。图书馆长梯下方另有一座木亭，搜“坡脚”即可前往。</p>
 </article>
 <article><h2>从图书馆广场到田径场 <span>模型步行剖面　约 426 m　/　下降约 12.8 m</span></h2>
 <div class="row">${caption('down','从图书馆一侧下行','17')}${caption('survey','右手边的实测草坡','I')}${caption('track','走到跑道旁','16')}</div>
@@ -161,11 +162,11 @@ ${frame(71,'站在文八门前','按 '+k('8')+' 从文润楼门前出发。对�
 ${frame(72,'文八走到文一','沿平坦的柏油路，经过连廊和球场，走到文一钟楼。全程约 429 米。按 '+k('Z')+' 搜 73 至 80 可逐栋看楼。')}
 ${frame(15,'上坡到校医院','按 '+k('9')+' 从文八重新出发，在弯道过街，沿护坡步梯走到院门。全程约 143 米，高差为估计。')}
 </div>`,'角标为机位编号。精选路线途中按 J 暂停或继续，用 WASD 或摇杆接管。距离与用时按模型估算。'))
-for(let part=0;part<5;part++){
- const first=1+part*16,last=first+15
+for(let part=0;part<indices;part++){
+ const first=1+part*16,last=Math.min(vr.length,first+15)
  const cells=vr.slice(first-1,last).map(({name,high},i)=>`<figure>${pic('vr'+(first+i-1),name)}${high?'<small>高处</small>':''}<figcaption><b>${pad(first+i)}</b>${name}</figcaption></figure>`).join('')
- pages.push(section(6+part,'机位索引',title('看图选景　'+pad(first)+' — '+pad(last),'按 '+k('Z')+' 搜索两位编号或地点名，选中图片后拖动环视')+'<div class="atlas">'+cells+'</div>',
- '黄标为高处机位，点“到附近”落地。其他机位点“到这里”即可行走。按 Esc 退出全景。',part===4?viewLink:'画面来自游戏内三维场景','index'))
+ pages.push(section(6+part,'机位索引',title('看图选景　'+pad(first)+' — '+pad(last),'按 '+k('Z')+' 搜索两位编号或地点名，选中图片后拖动环视')+'<div class="atlas">'+cells+'</div>'+(part===5&&vr.length<=88?`<div class="row west" style="margin-top:22px">${frame(83,'走进玻璃顶大厅','按 M 切换到楼宇用途，搜“活动中心”。沿东侧展廊走进中庭，两侧弧形楼梯通往同一座平台。')}${frame(81,'图书馆长梯下的致远亭','沿着长梯往下走，在坡脚左转。木亭旁有两棵树和成排的蓝色单车。二教后门的双层木亭是善思亭。')}</div>`:''),
+ '黄标为高处机位，点“到附近”落地。其他机位点“到这里”即可行走。按 Esc 退出全景。',part===indices-1?viewLink:'画面来自游戏内三维场景','index'))
 }
 const html=`<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><title>新疆师范大学云游览|奶蛙漫游 · 游览手册</title><style>${css}</style><body>${pages.join('')}</body></html>`
 const {browser,page,issues}=await start(1123,794)
@@ -181,7 +182,7 @@ try{
   fs.mkdirSync('.work',{recursive:true})
   fs.writeFileSync('.work/guide.html',html)
   const pdf=await page.pdf({printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
-  assert.deepEqual(issues,[]);assert.equal(result.length,10)
+  assert.deepEqual(issues,[]);assert.equal(result.length,5+indices)
   assert.ok(result.every(p=>p.clearance>=5&&p.oversize.length===0))
   fs.mkdirSync('文档',{recursive:true})
   fs.writeFileSync('文档/游览手册.pdf',pdf)

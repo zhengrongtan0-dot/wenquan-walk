@@ -1,3 +1,4 @@
+import {nameBoard,zhiyuan,paintWall,rafters} from './timber.js'
 import {afterClass} from './afterclass.js'
 import * as T from 'three'
 import {texture,pi,TAU,randomizer} from './engine.js'
@@ -95,7 +96,7 @@ function rail(a,width,y=.15,pitch=1.49){
  a.block(0,0,width+.12,.166,1.19,y-.07,0,'post')
 }
 function pavilion(E,M,G){
- const [x,z]=qixue.pavilion,a=E.area(x,z);
+ const [x,z]=qixue.pavilion,a=E.anchored(x,z,0,0);
  // The open part of this long platform faces downhill, beside the path, clear of the door and stairs.
  const length=23.68,wide=8.04;
  G.square(142.07,110.74,35.28,13.94,M.stone,0,.033);
@@ -141,7 +142,8 @@ function pavilion(E,M,G){
    g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();E.addGeo(key,g);
    for(let n=0;n<4;n++){
      const b=a.sub(0,0,n*pi/2);
-     b.shape(key,0,0,0,1,1,1,0xa85929);
+     b.shape(key,0,0,0,1,1,1,0x995c30);
+     rafters(b,r,R,high-low,low,.65)
      b.box(0,low-.059,r,r*2+.14,.222,.216,wood);
      b.box(0,low-.141,r+.06,r*2+.17,.068,.167,amber);
      for(let i=-12;i<=12;i++){
@@ -152,23 +154,27 @@ function pavilion(E,M,G){
  }
  for(let n=0;n<4;n++){
     let b=a.sub(0,0,n*pi/2);
-    b.shape('post',3.28,2.05,3.28,.208,3.84,.208,cedar);
+    b.box(3.28,2.05,3.28,.386,3.84,.386,0xab7440);
     b.shape('disk',3.28,.39,3.28,.32,.48,.32,shadowWood,0,0,0,1);
     b.block(3.28,3.28,.48,.48,4,0,0,'post');
-    b.box(0,3.883,3.28,7.54,.44,.309,wood);
-    b.box(0,3.74,3.448,7.34,.065,.12,amber);
+    b.box(0,3.941,3.28,7.54,.204,.307,wood);
+    b.box(0,3.24,3.28,6.65,.15,.224,0xaf7c46);
+    b.box(0,3.81,3.28,6.65,.105,.232,0xbb8750,0,1);
+    for(let i=-9;i<=9;i++)b.box(i*.315,3.541,3.28,.054,.654,.073,0x915d31,0,1);
+    b.box(0,5.421,1.908,4.525,.189,.198,0x704122,0,1);
+    b.line(1.895,4.85,1.897,1.367,5.427,1.897,.102,wood,1,'box')
     for(let s of [-1,1])b.line(s*3.27,2.631,3.28,s*2.23,3.748,3.28,.143,cedar);
     for(let j of [-1,1])b.box(j*.828,5.225,1.968,.101,.714,.103,cedar)
-    if(n!==1)b.sign('致 远 亭',0,3.68,3.584,2.46,.886,0,'#ffe7a6','#563117',{script:true})
+    if(n===1)nameBoard(E,b)
  }
- a.box(0,4.078,0,8.945,.178,8.945,0x985029);
+ for(let s of [-1,1])a.box(s*1.91,4.041,0,.179,.244,8.684,wood);
  for(let v of [-1.89,1.89])for(let u of [-1.89,1.89])a.box(u,5.17,v,.165,.927,.165,wood);
- a.box(0,5.521,0,5.12,.147,5.12,0x87461e);
- hip('eaveOne',4.205,5.036,4.59,2.03);hip('eaveTwo',5.625,6.38,2.66,.57);
- a.box(0,6.4,0,1.29,.125,1.29,wood);a.shape('post',0,6.57,0,.18,.312,.18,amber);
+ a.box(0,5.53,0,.191,.219,5.19,0x834b27);
+ hip('eaveOne',4.205,5.036,4.59,2.03);hip('eaveTwo',5.625,6.198,2.665,.25);
+ a.box(0,6.198,0,.60,.11,.60,wood);
  a.block(0,0,8.22,8.22,2.99,3.68);
- E.plans.push({name:'致远亭',x,z,w:8.04,d:23.68,yaw:0,color:'#ae6e36'});
- G.guidepost(144.98,103.86,'致远亭','立行广场');
+ E.plans.push({name:'善思亭',x,z,w:8.04,d:23.68,yaw:0,color:'#ae6e36'});
+ G.guidepost(144.98,103.86,'善思亭','立行广场');
  for(let zz of [89.11,98.11]){
     G.bed(143.6,zz,5.11,4.31,[0xfeae32,0xffd45d,0xff7a4e]);
     G.tree(143.63,zz,7.79,'broad','green');
@@ -344,23 +350,10 @@ function grandSteps(E,M,G){
 }
 
 function easternBank(E,M,G){
- const mural=E.canvasMat('葵花木廊',()=>texture(1536,188,(c,w,h)=>{
-    const r=randomizer(4584),g=c.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,'#72c4d7');g.addColorStop(1,'#2984a5');c.fillStyle=g;c.fillRect(0,0,w,h);
-    for(let i=0;i<35;i++){
-       let x=51*i+r()*16,y=60+r()*82,R=12+r()*17;
-       c.save();c.translate(x,y);c.fillStyle='#46894b';c.fillRect(-2,0,5,h-y);
-       c.beginPath();c.ellipse(14,42,19,9,-.51,0,TAU);c.fill();
-       for(let j=0;j<12;j++){
-         c.rotate(TAU/12);c.fillStyle=j%2?'#ffe171':'#ffbd28';
-         c.beginPath();c.ellipse(0,R*.69,R*.19,R*.51,0,0,TAU);c.fill()
-       }
-       c.fillStyle='#985122';c.beginPath();c.arc(0,0,R*.449,0,TAU);c.fill();c.restore()
-    }
- }));
+ const mural=paintWall(E);
  // The easterly edge of the timber deck, seen across the two flights from the square.
  const {pavilion:[x,z]}=qixue;
- const base=E.area(x+4.4,z,pi/2);
+ const base=E.anchored(x+4.4,z,pi/2,0);
  base.box(0,-1.024,0,23.986,2.297,.995,0x877560);
  base.box(0,.129,.011,24.31,.133,1.11,0xd5b584);
  base.panel(0,-.788,.507,23.689,1.54,0,mural);
@@ -410,7 +403,8 @@ function plaza(E,M,G){
 }
 
 export function panoramaDetails(E,M,G){
- E.groupAs('Zhiyuan');pavilion(E,M,G);
+ E.groupAs('Shansi');pavilion(E,M,G);
  E.groupAs('Ruoshui');waterMaterials(E,M);grandSteps(E,M,G);easternBank(E,M,G)
  E.groupAs('Avenue');plaza(E,M,G)
+ E.groupAs('Zhiyuan');zhiyuan(E,M,G)
 }

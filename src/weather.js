@@ -137,6 +137,7 @@ export function skyWeather(scene,renderer,E,M){
    if(!previous)placeSun(sunVec);
    E.mats.glow.color.set(glow>.54?0xffdd8c:0xfffbee);
    atmosphere.sky.value.copy(current[1]);atmosphere.glow.value=glow;
+   if(E.mats.arcGlass)E.mats.arcGlass.color.setRGB(1-.919*glow,1-.848*glow,1-.766*glow);
    atmosphere.winter.value=cover?1:snow?(.42+.583*snow):0;
    atmosphere.rain.value=rain;
    atmosphere.season.value.set(0,0,0,0).setComponent(season,1);
@@ -169,6 +170,7 @@ export function skyWeather(scene,renderer,E,M){
     u.dusk.value=blend(a.twilight,u.dusk.value,f);u.wisp.value=blend(a.wisp,u.wisp.value,f);
     u.sunDir.value.lerp(a.vec,1-f).normalize();placeSun(u.sunDir.value);
     atmosphere.sky.value.copy(current[1]);atmosphere.glow.value=glow;
+   if(E.mats.arcGlass)E.mats.arcGlass.color.setRGB(1-.919*glow,1-.848*glow,1-.766*glow);
     atmosphere.season.value.lerp(a.leaves,1-f);foliage();
     effects.rain=atmosphere.rain.value;effects.snow=blend(a.flake,effects.snow,f);
     if(blendTime===1)previous=null

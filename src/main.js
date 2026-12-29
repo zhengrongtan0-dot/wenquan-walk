@@ -3,6 +3,8 @@ import {restaurant,upstairs,westStairs} from './canteen.js'
 import {westLocal,westFlights,onWest} from './west-frame.js'
 import {rearRoute} from './levels.js'
 import {searchKey,matchesQuery} from './finder.js'
+import {inGlassHall} from './hall-plan.js'
+import {installHallReflection} from './hall-reflection.js'
 import {inQixue} from './qixue.js'
 import overlooks from './lookouts.json' with {type:'json'}
 import panoramas from './vistas.json' with {type:'json'}
@@ -54,6 +56,7 @@ async function main(){
    scene.add(a.root,a.blob);return a
  });
  const highlight=new T.PointLight(0xffeed2,0,10,1.7);scene.add(highlight);
+ installHallReflection(scene,party,renderer)
  const p=new T.Vector3(),flying=new T.Vector3(),cameraTarget=new T.Vector3(),look=new T.Vector3(),aim=new T.Vector3(),stateKeys=new Set();
  let selected=0,leader=0,mode=0,photo=false,companions=true,paused=false,ready=false,gesture=0,gestureTime=0,emoteSwitch=1;
  let yaw=0,pitch=-.054,zoom=4.48,heading=0,isPosing=true,step=0,t=0,vy=0,onGround=true,canKick=false;
@@ -82,6 +85,10 @@ async function main(){
  portraits();
  function resize(){
    const w=innerWidth,h=innerHeight;
+   const frame=panoramas[panoramaIndex]
+   if(frame?.portrait&&(camera.aspect<.88)!==(w/h<.88)){
+      pitch=clamp(pitch+(w/h<.88?1:-1)*(frame.portrait[0]-frame.pitch),-1.48,1.48)
+   }
    let ratio=quality==='fine'?Math.min(devicePixelRatio,1.8):quality==='fast'?.81:Math.min(devicePixelRatio,1.46)*dynScale;
    ratio=Math.min(ratio,Math.sqrt((quality==='fine'?5800000:3300000)/Math.max(1,w*h)));
    renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
@@ -131,7 +138,7 @@ async function main(){
     if(photo)shoot(false);
     survey.show(false);
     const b=destinations[id];yaw=b.yaw;
-    p.set(b.x,E.level(b.x,b.z,b.yHint),b.z);mode=0;vy=0;onGround=true;pitch=id===0?-.054:({21:.194,23:.149,28:.157,29:.244,37:.119,39:.069}[id]??(b.building?.078:-.022));zoom=id===0?4.48:4.97;heading=-yaw;viewDistance=zoom;
+    p.set(b.x,E.level(b.x,b.z,b.yHint),b.z);mode=0;vy=0;onGround=true;pitch=b.building===108?-.153:id===0?-.054:({21:.194,23:.149,28:.157,29:.244,37:.119,39:.069}[id]??(b.building?.078:-.022));zoom=id===0?4.48:4.97;heading=-yaw;viewDistance=zoom;
     moving=0;gesture=0;isPosing=true;stateKeys.clear();setRoute(null);positionParty();refreshView();updateZone();
     if(!first)toast(id===0?'已回到图书馆广场':'已到达 · '+b.name,'map')
  }
@@ -192,7 +199,7 @@ async function main(){
    if(!resumeView)resumeView={mode,yaw,pitch,zoom,light:weather.snapshot(),where:flying.clone()};
    vista=-1;vrScale=1;panoramaIndex=(index+panoramas.length)%panoramas.length;
    const view=panoramas[panoramaIndex];
-   mode=2;flying.set(...view.xyz);pitch=view.pitch;yaw=view.yaw;
+   mode=2;flying.set(...view.xyz);pitch=camera.aspect<.88&&view.portrait?view.portrait[0]:view.pitch;yaw=view.yaw;
    stateKeys.clear();if(!gallery.keep)light(view.light);
    if(!photo)shoot(true);
    panoramaUI(true);$('viewLabel').hidden=true;$('toast').hidden=true;
@@ -218,7 +225,7 @@ async function main(){
    if(!resumeView)resumeView={mode,yaw,pitch,zoom,light:weather.snapshot(),where:flying.clone()};
    vista=(vista+1)%overlooks.length;
    const view=overlooks[vista];
-   mode=2;flying.set(...view.xyz);pitch=view.pitch;yaw=view.yaw;
+   mode=2;flying.set(...view.xyz);pitch=camera.aspect<.88&&view.portrait?view.portrait[0]:view.pitch;yaw=view.yaw;
    if(!gallery.keep)light(view.light);stateKeys.clear();
    if(!photo)shoot(true);
    $('panorama').textContent='下一景';
@@ -309,6 +316,7 @@ async function main(){
    }
    indoor=E.entries.find(b=>{
       if(b.dining)return !!restaurant(p.x,p.z)&&p.y>=b.y-.22&&p.y<b.y+11.71;
+      if(b.id===108&&inGlassHall(p.x,p.z))return p.y>=b.y-.22&&p.y<b.y+11.81;
       if(b.through)return inQixue(p.x,p.z)&&p.y>=b.y-.22&&p.y<b.y+4.46;
       let dx=p.x-b.x,dz=p.z-b.z,c=Math.cos(b.yaw),s=Math.sin(b.yaw);
       let z=dx*s+dz*c;
@@ -317,6 +325,7 @@ async function main(){
    const nearSpawn=stops.find(b=>dist(p.x,p.z,b.x,b.z)<3.5);
    if(indoor?.dining)zone=westStairs(p.x,p.z)?'六餐至七餐 · 楼梯':upstairs(p.x,p.z,p.y)?'7号餐厅 · 二楼':'6号餐厅 · 一楼';
    else if(p.x< -400&&westFlights.some(f=>onWest(...westLocal(p.x,p.z),f)))zone='西区大台阶';
+   else if(indoor?.id===108)zone='大学生活动中心 · '+(p.y>indoor.y+4.469?'二层平台':inGlassHall(p.x,p.z)?'玻璃顶大厅':'东门门厅');
    else if(indoor)zone=indoor.name+' · '+(indoor.through?p.z<114.49?'一层走廊':p.x>92?'地理信息实验室':'教室':rooms[indoor.type]);
    else if(p.x>125.17&&p.x<141&&Math.abs(p.z-108.9)<6)zone='二教后门';
    else if(p.x>160&&p.x<191&&Math.abs(p.z-112.9)<7.32)zone='若水溪 · 立行广场台阶';
@@ -435,7 +444,7 @@ async function main(){
    stateKeys.clear();positionParty(false);zoom=viewDistance=4.63;
    refreshView();updateZone();
    setRoute({id:45,path:rearRoute.slice(1),auto:true,rear:true,fixed:true,stuck:0,retries:0,time:t,queue:null});
-   updateRoute();toast('从二教后门出发，左手边是致远亭','arrow')
+   updateRoute();toast('从二教后门出发，左手边是善思亭','arrow')
  }
  function startTrail(n){
    if(paused)showModal();
@@ -471,7 +480,7 @@ async function main(){
       }
       guide(route.id,false,true,route.queue);return
    }
-   const order=[1,2,41,3,4,26,6,5,44,46,45,42,34,36,47,37,40,14,38,0,8,19,20,7,17,28,50,43,51,52,49,48,22,18,13,9,32,21,23,15,31,10,11,12,35,33,39,16,25,24,30,27,29];
+   const order=[1,2,41,3,4,26,6,5,44,46,45,42,34,36,47,37,40,14,38,0,8,19,20,7,17,28,50,43,51,52,49,48,22,18,13,9,32,21,23,53,15,31,10,11,12,35,33,39,16,25,24,30,27,29];
    let pending=order.filter(k=>!visited.has(k));if(!pending.length)pending=order;
    const cost=k=>dist(p.x,p.z,stops[k].tx,stops[k].tz);
    const first=pending.reduce((a,b)=>cost(a)<cost(b)?a:b),i=pending.indexOf(first);
@@ -742,7 +751,7 @@ async function main(){
     aim.set(s*v,-Math.sin(pitch),-c*v);
     const wide=camera.aspect<1.05;
     const featured=panoramaIndex>=0?panoramas[panoramaIndex]:overlooks[vista];
-    const fov=featured ? 360/pi*Math.atan(Math.tan(featured.fov*pi/360)*vrScale*clamp(featured.aspect/camera.aspect,.672,1.49))
+    const fov=featured?.portrait&&camera.aspect<.88?360/pi*Math.atan(Math.tan(featured.portrait[1]*pi/360)*vrScale):featured ? 360/pi*Math.atan(Math.tan(featured.fov*pi/360)*vrScale*clamp(featured.aspect/camera.aspect,.672,1.49))
        :mode===0?(wide?64:58):mode===1?74:60;
     if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
     if(mode===2){camera.position.copy(flying);look.copy(camera.position).add(aim);camera.lookAt(look)}

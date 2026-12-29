@@ -10,8 +10,10 @@ const both=[-1,1],frame=0xe2e7df,trim=0xf2e1ca,ivory=0xe1d5c4,glass=0x325368,inn
 function glassBarrel(a,{x,z,angle,span,length:L,rise,y},bays){
  const b=a.sub(x,z,angle),half=span/2,R=(half*half+rise*rise)/(2*rise),sweep=Math.asin(half/R)
  const N=16,at=i=>(2*i/N-1)*sweep,point=i=>[R*Math.sin(at(i)),R*(Math.cos(at(i))-1)+rise+y]
- b.box(0,y-.136,0,span+.49,.42,L+.44,weathering)
- b.box(0,y+.045,0,span+.31,.127,L+.34,inner)
+ if(y!==upperSky.y){
+   b.box(0,y-.136,0,span+.49,.42,L+.44,weathering)
+   b.box(0,y+.045,0,span+.31,.127,L+.34,inner)
+ }
  for(let i=0;i<N;i++){
     const [x0,y0]=point(i),[x1,y1]=point(i+1),X=(x0+x1)*.5,Y=(y0+y1)*.5
     let r=Math.atan2(y1-y0,x1-x0),w=Math.hypot(y1-y0,x1-x0)

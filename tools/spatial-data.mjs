@@ -4,7 +4,7 @@ import {lightAt,additions} from './derived-layers.mjs'
 import {data,nodes,stair,at,alignRoads} from '../src/survey-frame.js'
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'))
 const {plans,entries,site,metrics}=read('.work/geometry.json'),trans=read('地图资料/坐标转换.json')
-if(metrics.doorCount!==75||metrics.shapeCount!==75||metrics.pathCount!==2809)throw Error('Rebuild geometry-check.mjs --all first')
+if(metrics.doorCount!==75||metrics.shapeCount!==75||metrics.pathCount!==2916)throw Error('Rebuild geometry-check.mjs --all first')
 const {P,Q,R}=read('src/layout.json')
 const places=read('src/places.json'),looks=read('src/lookouts.json')
 const source=Object.fromEntries(['xjnu','road','point'].map(k=>[k,read('地图资料/建模输入/'+k+'.json').features]))

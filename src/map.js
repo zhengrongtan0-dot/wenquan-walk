@@ -201,7 +201,7 @@ export function mapSystem(E,directory,nav){
    }
    if(zoom>2.03){
      for(const [name,x,z] of places.streetSigns)note(x,z-9,name,17.2,'#285462');
-     if(!uses)for(const [name,x,z] of [['致远亭',154,93],['若水溪',187,129],['生科实验楼',-74,-131],['西区大台阶',-522,-301],['六、七餐厅',-493,-225]])note(x,z,name,19.5,'#336341');
+     if(!uses)for(const [name,x,z] of [['善思亭',154,93],['致远亭',174,-59],['若水溪',187,129],['生科实验楼',-74,-131],['西区大台阶',-522,-301],['六、七餐厅',-493,-225]])note(x,z,name,19.5,'#336341');
    }
    if(relief&&samples.length){
      fc.lineJoin='round';fc.lineCap='round';fc.beginPath();

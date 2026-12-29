@@ -75,7 +75,7 @@ try{
  let before=await page.evaluate(()=>audit.visited.size)
  await page.reload();await loadWait()
  results.restored=await page.evaluate(()=>audit.visited.size)
- assert.equal(before,53);assert.equal(results.restored,before)
+ assert.equal(before,54);assert.equal(results.restored,before)
  assert.deepEqual(issues,[])
 }finally{await browser.close()}
 }

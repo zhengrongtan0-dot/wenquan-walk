@@ -40,7 +40,7 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
   layers['22_楼梯轴线_模型相对高']=stairs
   csv('楼梯分段剖面',profiles)
   const points=[
-    ['二教后门',qixue.door],['致远亭',qixue.pavilion],['下行起点',[plazaSteps.start,plazaSteps.axes[0]]],
+    ['二教后门',qixue.door],['善思亭',qixue.pavilion],['下行起点',[plazaSteps.start,plazaSteps.axes[0]]],
     ['右阶上口',[plazaSteps.start,plazaSteps.axes[1]]],['瀑布下方',[plazaSteps.end,plazaSteps.z]],
     ['通向立行广场',rearRoute.at(-1)],['西区大台阶平台',W(-47,116.43)],['六餐',canteen.down],['七餐',canteen.up,canteen.bottom+canteen.rise],
     ['餐厅附房',W(annex.u+annex.w/2,annex.v+annex.d/2)]
@@ -52,7 +52,7 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
   ]
   layers['25_新增步道与连接线_估放']= [
     ...westLinks().map(([w,...p],i)=>feature('LineString',p.map(x=>EN(...x)),{seq:i+1,title:'西区接路 '+(i+1),width_m:w,basis:'校内通行衔接，按建筑和平台估设'})),
-    feature('LineString',[qixue.door,...rearRoute].map(p=>EN(...p)),{seq:7,title:'二教后门至立行广场',width_m:null,basis:'从二教后门出发，经致远亭旁，直行下阶。路线示意。'})
+    feature('LineString',[qixue.door,...rearRoute].map(p=>EN(...p)),{seq:7,title:'二教后门至立行广场',width_m:null,basis:'从二教后门出发，经善思亭旁，直行下阶。路线示意。'})
   ]
   const rooms=roomDirectory({entries,plans})
   layers['26_楼内落点_场景设计']=rooms.map((p,i)=>{
@@ -63,7 +63,7 @@ export function additions({layers,entries,plans,outline,EN,feature,csv,tag,num})
   const q=plazaSteps;
   layers['27_二教后门景物_估放']=[
     patch(142.07,110.74,35.28,13.94,'平台','二教后门平地'),patch(144.99,94.42,13.54,20.42,'平台','亭前步道'),patch(141.02,121.14,28.31,7.39,'平台','秋千旁步道'),
-    patch(...qixue.pavilion,8.04,23.68,'花架','亭旁花架'),patch(...qixue.pavilion,8.66,8.66,'亭','致远亭'),
+    patch(...qixue.pavilion,8.04,23.68,'花架','亭旁花架'),patch(...qixue.pavilion,8.66,8.66,'亭','善思亭'),
     ...q.axes.map(z=>patch((q.start+q.end)*.5,z,q.end-q.start,q.lane,'踏步','石阶')),
     patch((q.start+q.end)*.5,q.z,q.end-q.start,q.channel,'水道','台阶间的跌水'),
     ...[[60.7,79.44,185.43,188.92],[79.44,96.91,184.91,189.38],[96.91,131.98,185.01,189.07],[131.98,143.2,185.14,188.84]].map(([z1,z2,x1,x2])=>patch((x1+x2)/2,(z1+z2)/2,x2-x1,z2-z1,'水道','若水溪')),

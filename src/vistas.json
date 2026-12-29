@@ -3,7 +3,7 @@
   {"name":"南门","stop":1,"xyz":[0,-0.105,564.55],"yaw":0,"pitch":-0.088,"fov":61,"aspect":1.777778,"light":0,"high":false},
   {"name":"11号宿舍楼","stop":18,"xyz":[-229.45,7.235,-258.12],"yaw":0.579,"pitch":-0.202,"fov":61,"aspect":1.777778,"light":0,"high":false,"building":12},
   {"name":"图书馆广场","stop":0,"xyz":[0,1.735,102.4],"yaw":0,"pitch":-0.198,"fov":57,"aspect":1.777778,"light":0,"high":false},
-  {"name":"致远亭","stop":44,"xyz":[141.45,1.735,101.1],"yaw":1.04,"pitch":-0.129,"fov":61,"aspect":1.777778,"light":{"season":0,"minutes":766,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"善思亭","stop":44,"xyz":[141.45,1.735,101.1],"yaw":1.04,"pitch":-0.129,"fov":61,"aspect":1.777778,"light":{"season":0,"minutes":766,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
   {"name":"篮球场","stop":15,"xyz":[123.77,-11.054978,-130],"yaw":0.103,"pitch":-0.053,"fov":66,"aspect":1.777778,"light":0,"high":false},
   {"name":"东门商街","stop":16,"xyz":[710,-9.065,-137],"yaw":-0.136,"pitch":-0.071,"fov":71,"aspect":1.777778,"light":{"season":1,"minutes":1330,"condition":1,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
   {"name":"立行广场","stop":45,"xyz":[218,-4.665,92],"yaw":0.041,"pitch":-0.054,"fov":68,"aspect":1.777778,"light":0,"high":false},
@@ -71,12 +71,16 @@
   {"name":"五餐到操场的下坡路","stop":13,"xyz":[-113.62,6.69713,-231.86],"yaw":1.536,"pitch":0.063,"fov":62,"aspect":1.777778,"light":0,"high":false},
   {"name":"文八门前看护坡","stop":34,"xyz":[330.91,-4.665,50.76],"yaw":1.163,"pitch":-0.095,"fov":58,"aspect":1.777778,"light":0,"high":false},
   {"name":"文科楼前柏油路","stop":34,"xyz":[364.2,-4.665,39.13],"yaw":-3.095,"pitch":-0.103,"fov":65,"aspect":1.777778,"light":0,"high":false},
-  {"name":"文科8号楼 · 文润楼","stop":34,"xyz":[355.77,-4.665,34.73],"yaw":-2.053,"pitch":-0.237,"fov":58,"aspect":1.777778,"light":0,"high":false,"building":104},
+  {"name":"文科8号楼 · 文润楼","stop":34,"xyz":[358,-4.665,44],"yaw":-2.28,"pitch":-0.21,"fov":58,"aspect":1.777778,"light":0,"high":false,"building":104},
   {"name":"文科7号楼 · 文溯楼","stop":34,"xyz":[366.4,-4.665,73.11],"yaw":-2.416,"pitch":-0.284,"fov":61,"aspect":1.777778,"light":0,"high":false,"building":103},
   {"name":"文科6号楼 · 文津楼","stop":34,"xyz":[364.5,-4.665,155.2],"yaw":-0.71,"pitch":-0.32,"fov":63,"aspect":1.777778,"light":0,"high":false,"building":102},
   {"name":"文科5号楼 · 文澜楼","stop":34,"xyz":[344.2,-4.665,177.29],"yaw":-1.91,"pitch":-0.29,"fov":56,"aspect":1.777778,"light":0,"high":false,"building":101},
   {"name":"文科4号楼 · 文泽楼","stop":14,"xyz":[335.2,-4.665,250],"yaw":-1.03,"pitch":-0.29,"fov":56,"aspect":1.777778,"light":0,"high":false,"building":41},
   {"name":"文科3号楼 · 文源楼","stop":14,"xyz":[301.58,-4.665,266.56],"yaw":-2.67,"pitch":-0.345,"fov":64,"aspect":1.777778,"light":0,"high":false,"building":40},
   {"name":"文科2号楼 · 文汇楼","stop":47,"xyz":[293.38,-4.665,347.5],"yaw":-0.955,"pitch":-0.298,"fov":58,"aspect":1.777778,"light":0,"high":false,"building":115},
-  {"name":"文科1号楼 · 文宗楼","stop":14,"xyz":[300.69,-4.665,347.41],"yaw":-2.55,"pitch":-0.317,"fov":58,"aspect":1.777778,"light":0,"high":false,"building":21}
+  {"name":"文科1号楼 · 文宗楼","stop":14,"xyz":[299,-4.665,343],"yaw":-2.57,"pitch":-0.434,"fov":61,"aspect":1.777778,"light":0,"high":false,"building":21},
+  {"name":"致远亭","stop":53,"xyz":[180.91,-10.741446,-68.922],"yaw":-2.48,"pitch":-0.12,"fov":55,"aspect":1.777778,"light":{"season":2,"minutes":754,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":false},
+  {"name":"木廊初雪 · 善思亭","stop":44,"xyz":[169.42,-0.895569,93.88],"yaw":-1.483,"pitch":-0.302,"fov":38,"aspect":1.777778,"light":{"season":3,"minutes":755,"condition":5,"strength":0.92,"cover":true,"rate":0,"id":-1},"high":false},
+  {"name":"大学生活动中心 · 玻璃顶大厅","stop":32,"xyz":[7.067,12.055,-154.848],"yaw":0.011,"pitch":-0.247,"fov":54,"aspect":1.777778,"light":0,"high":false,"building":108,"portrait":[-0.521,72]},
+  {"name":"文一钟楼 · 表盘","stop":14,"xyz":[296.43,19.37,349],"yaw":-2.554,"pitch":-0.068,"fov":28,"aspect":1.777778,"light":{"season":3,"minutes":755,"condition":0,"strength":0.83,"cover":false,"rate":0,"id":-1},"high":true,"building":21}
 ]

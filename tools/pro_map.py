@@ -150,8 +150,8 @@ bld=add(m,13,'楼宇用途 · 75 个建模单体','C6A18B','FFFFFF',.56)
 categories(bld,'land_use',build_colors)
 label(bld,'When(Left($feature.title, 3)=="家属区", "", IsEmpty($feature.alias), $feature.title, $feature.alias)',7.25,'3B3B34')
 add(m,4,'首层游戏入口','23554D','FFFFFF',.83,4.89,False,labels=('$feature.model',7.2,'225340'))
-add(m,5,'53 处打卡点 · 序号','286E59','FFFFFF',.95,6.01,False,labels=('Text($feature.site_no,"00")',8.1,'285548'))
-add(m,20,'80 处模型全景 · 与 K 键对应','DE653A','FFFFFF',.95,7.06,False,labels=('Text($feature.station_no,"00")+" "+$feature.title',8.11,'883519'))
+add(m,5,'54 处打卡点 · 序号','286E59','FFFFFF',.95,6.01,False,labels=('Text($feature.site_no,"00")',8.1,'285548'))
+add(m,20,'84 处模型全景 · 与 K 键对应','DE653A','FFFFFF',.95,7.06,False,labels=('Text($feature.station_no,"00")+" "+$feature.title',8.11,'883519'))
 add(m,21,'路名牌 · 位置估放','186760','FFFDF0',.92,4.1,False,labels=('$feature.title',8.48,'305644'))
 grid=m.addDataFromPath(str(project_dir/'校内地面_模型相对高.tif'))
 grid.name='校内地面 · 相对图书馆广场 · 模型米'
@@ -314,7 +314,7 @@ def paper(n,map_,extent,scale):
         banner(lay,x+6.42,17.44,.6,.49,'ABD191','运动和绿地')
         word(lay,x+7.38,18.0,'运动场与绿地',12.41)
         word(lay,x,15.93,'在电脑上继续游览',14.1,bold=True)
-        for i,(k,name) in enumerate([('M','查找 75 处建筑入口，查看楼宇用途'),('J','依次前往 53 个打卡点'),('K','切换 80 处模型全景，拖动环视'),('I','查看草坡三角网与脚下高程')]):
+        for i,(k,name) in enumerate([('M','查找 75 处建筑入口，查看楼宇用途'),('J','依次前往 54 个打卡点'),('K','切换 84 处模型全景，拖动环视'),('I','查看草坡三角网与脚下高程')]):
             y=14.43-i*1.259
             banner(lay,x,y-.52,.77,.77,'23665A',k+' 键')
             word(lay,x+.207,y+.195,k,12.3,'FFFCED',True)
@@ -344,7 +344,7 @@ def paper(n,map_,extent,scale):
         west=n==4
         word(lay,x,25.21,'一栋楼，两层餐厅' if west else '从二教后门走到立行广场',21.1,bold=True)
         intro=['13 号楼南侧，一楼是六餐，二楼是七餐。','按总平面图摆放 12 至 15 号宿舍楼及四片球场。','照片中的平顶附房暂按一层处理，另设独立图层。'] if west else [
-            '出齐学楼后门是平地，致远亭在路左侧。','继续直行，沿若水溪旁的阶梯下到立行广场。','橙色细线标示从后门出发的步行路线。']
+            '出齐学楼后门是平地，善思亭在路左侧。','继续直行，沿若水溪旁的阶梯下到立行广场。','橙色细线标示从后门出发的步行路线。']
         for i,line in enumerate(intro):word(lay,x,23.72-i*.913,line,11.66)
         word(lay,x,20.17,'室内上行     /     约 5.76 米' if west else '室外下行     /     约 6.4 米',15.9,bold=True)
         # A side elevation of the actual stair positions used in the game.
@@ -373,7 +373,7 @@ def paper(n,map_,extent,scale):
             word(lay,x+.188,y+.234,'K '+number,10.95,'FFFCED',True)
             word(lay,x+1.85,y+.206,txt,11.87)
         word(lay,x,5.48,'按 K 进入全景，点上方地点名可选择机位。',11.41)
-        word(lay,x,4.62,'楼层关系按同学说明还原，室内台阶位置为设计。' if west else '亭名据校方文字，“志远亭”也可在游戏里搜索。',11.03,'55776D')
+        word(lay,x,4.62,'楼层关系按同学说明还原，室内台阶位置为设计。' if west else '善思亭在二教后门，图书馆坡脚另有一亭。',11.03,'55776D')
     banner(lay,x,3.53,12.74,.032,'BACCBF','图记分隔')
     word(lay,x,3.25,'ESRI 102025     /     北亚阿尔伯斯等积圆锥投影',10.15,'46675E')
     word(lay,1.05,1.35,'奶蛙游新师     /     非官方校园示意图',11.6,'34665B',True)

@@ -1,10 +1,11 @@
+import {canopyAssets,branches} from './canopies.js'
 import {botanicalMeshes,treeDetail} from './botany.js'
 import {bareCrown,makeTwigs,courtyardTimber} from './crowns.js'
 import * as T from 'three'
 import {addTerrain} from './land.js'
 import {pi,TAU,rand,pick,inBounds,randomizer,texture,clamp} from './engine.js'
 export function grounds(E,M){
- makeTwigs(E);botanicalMeshes(E);courtyardTimber(E);
+ makeTwigs(E);botanicalMeshes(E);canopyAssets(E);courtyardTimber(E);
  const {area,box,shape,line,block,panel,decal,sign,shade}=E;
  const foliage=[0x79a343,0x679243,0x548754,0x83ac4e,0x548643,0x709f55],autumn=[0xefaa31,0xeeb23d,0xf3c047,0xd87a34,0xd6b239],flowers=[0xff906c,0xfff3bc,0xff8259,0xe64155];
  const metal=0x314843;
@@ -41,29 +42,33 @@ export function grounds(E,M){
      const k=Math.floor(r*3)
      shape('grove'+k,x,y,z,h,h,h,0x534337,r*TAU,0,0,0,'nature')
      shape('winterFork'+k,x,y,z,h,h,h,0x44372e,r*TAU,0,0,2,'nature')
-   }else shape('post',x,h*.255+y,z,h*.023,h*.51,h*.023,0x7e5433,0,0,0,decorative?1:0);
+   }else shape('post',x,h*.255+y-.15,z,h*.023,h*.51+.30,h*.023,0x7e5433,0,0,0,0);
    if(!decorative){
      shade(x,y+.066,z,w*2.7,w*2.2);
      if(!mature)shape('post',x,y+.65,z,h*.0235,1.24,h*.0235,0xf6eed9,0,0,0,1)
    }
    if(fir){
-     for(let i=0;i<3;i++)shape('cone',x,h*(.415+.17*i)+y,z,w*(1-.18*i),h*.55,w*(1-.18*i),c.clone().multiplyScalar(.62+.11*i),i);
+     for(let i=0;i<3;i++)shape('cone',x,h*(.415+.17*i)+y,z,w*(.75-.14*i),h*.55,w*(.75-.14*i),c.clone().multiplyScalar(.55+.08*i),i);
+     shape('needles',x,h*.578+y,z,w,h*.44,w,c.clone().multiplyScalar(1.08),r*TAU,0,0,1,'pine')
    }else{
      let core=h*(tall?.59:.66)+y;
      let seasonal=!tall||r>.471;
      if(seasonal)bareCrown(E,x,z,h,w,y);
      if(!tall&&!decorative)treeDetail(E,x,z,h,w,core,col,r);
-     shape(seasonal?'crown':'leaf',x,core,z,w*(tall?1.03:.86),h*(tall?.425:.32),w*(tall?1:.91),col,r*3);
+     const stem=E.anchored(x,z)
+     branches(E,x,core,z,w*(tall?1.09:1.2),h*(tall?.437:.345),col,r,tall,seasonal)
+     shape(seasonal?'crown':'leaf',x,core,z,w*(tall?.814:.827),h*(tall?.371:.283),w*(tall?.816:.851),c.clone().multiplyScalar(.746),r*3);
      let n=tall?4:7;
      for(let i=0;i<n;i++){
        let a=i*2.399+r*5,rx=Math.sin(a)*w*(tall?.48:.65),rz=Math.cos(a)*w*(tall?.47:.65);
-       let yy=core+(rand()-.5)*h*(tall?.43:.27),sc=w*(.46+.23*rand());
-       shape(seasonal?(i%2?'twig':'crown'):(i%2?'bud':'leaf'),x+rx,yy,z+rz,sc,h*(tall?.209:.177),sc*.93,c.clone().multiplyScalar(.82+rand()*.44),a,0,0,1);
+       let yy=core+(rand()-.5)*h*(tall?.43:.27),sc=w*(.36+.167*rand());
+       stem.shape(seasonal?(i%2?'twig':'crown'):(i%2?'bud':'leaf'),rx,yy,rz,sc,h*(tall?.152:.14),sc*.93,c.clone().multiplyScalar(.637+rand()*.39),a,0,0,1);
        
      }
      if(!decorative)for(let i=0;i<28;i++){
        let a=rand()*TAU,v=rand()*2-1,d=Math.sqrt(1-v*v)*w*(.82+rand()*.26),sc=w*(.146+rand()*.154);
-       shape(seasonal?'twig':'bud',x+Math.sin(a)*d,core+v*h*(tall?.34:.256),z+Math.cos(a)*d,sc,sc*.9,sc,c.clone().multiplyScalar(.86+rand()*.61),a,.1,.1,2)
+       const tint=c.clone().multiplyScalar(.696+rand()*.384)
+       if(i%3===0)stem.shape(seasonal?'twig':'bud',Math.sin(a)*d*.81,core+v*h*(tall?.34:.238),Math.cos(a)*d*.81,sc,sc*.87,sc,tint,a,.1,.1,2)
      }
    }
  }
@@ -144,14 +149,36 @@ export function grounds(E,M){
       a.sign((i?'←  ':'')+text+(!i?'  →':''),u,y,-.066,2.35,.42,pi,'#fff4df',null)
    }
  }
- function bike(x,z,ang,col=0x269ac7){
-    let a=area(x,z,ang);
+ function bike(x,z,ang,col=0x0ca8ce,base=.044){
+    // One plumb frame per bike. Both tyres touch the pavement even on a slight incline.
+    const a=E.anchored(x,z,ang).sub(0,0,0,base),tyre=0x233037,light=0xd8e6e3
     for(let s of [-1,1]){
-      a.shape('bikeRing',s*.55,.34,0,.33,.33,.33,0x273539,0,0,0,2);
-      for(let j=0;j<5;j++){let dx=.31*Math.cos(j*pi/5),dy=.31*Math.sin(j*pi/5);a.line(s*.55-dx,.34-dy,0,s*.55+dx,.34+dy,0,.007,0xa6b8b2,2)}
+      const cx=s*.541
+      a.shape('bikeRing',cx,.333,0,.317,.317,.317,tyre,0,0,0,1)
+      a.shape('bikeRing',cx,.333,0,.296,.296,.296,col,0,0,0,2)
+      a.line(cx,.333,-.065,cx,.333,.065,.046,light,2)
+      for(let j=0;j<6;j++){
+        let dx=.287*Math.cos(j*pi/6),dy=.287*Math.sin(j*pi/6)
+        a.line(cx-dx,.333-dy,0,cx+dx,.333+dy,0,.006,0xabbcb8,3)
+      }
+      a.line(-.18,.84,s*.041,-.541,.333,s*.059,.022,col,2)
+      a.line(.451,.704,s*.044,.541,.333,s*.057,.026,light,2)
+      a.line(.333,1.061,s*.169,.268,1.083,s*.272,.024,tyre,2)
     }
-    for(let l of [[-.55,.34,-.18,.86],[-.55,.34,0,.3],[-.18,.86,0,.3],[0,.3,.43,.73],[.55,.34,.38,1.03],[-.18,.86,.43,.73]])a.line(l[0],l[1],0,l[2],l[3],0,.035,col,2);
-    a.box(-.19,.92,0,.26,.084,.19,0x263c43,0,2);a.box(.37,1.045,0,.05,.06,.52,0x283837,0,2);a.shade(0,.065,0,1.95,.49)
+    a.line(-.541,.333,0,.046,.285,0,.052,col)
+    a.line(-.186,.887,0,.046,.285,0,.043,col)
+    a.line(.045,.285,0,.447,.725,0,.056,col)
+    a.line(.534,.333,0,.358,1.071,0,.034,col)
+    a.line(.351,1.063,-.24,.351,1.063,.24,.024,tyre,1)
+    a.box(-.201,.925,0,.289,.085,.177,tyre,0,1)
+    a.box(-.357,.532,0,.249,.21,.105,0xf7f7ed,-.025,1)
+    a.box(.611,.808,0,.307,.178,.332,col,0,1)
+    a.box(.611,.901,0,.336,.031,.352,light,0,2)
+    a.box(.611,.921,0,.307,.017,.305,0x18718e,0,2)
+    a.box(.782,.84,0,.014,.058,.124,0xffe3ab,0,2)
+    a.line(-.35,.317,.036,-.267,-.016,.174,.016,tyre,2)
+    a.line(.037,.301,-.117,.037,.301,.12,.077,tyre,2)
+    a.shade(0,.075,0,2.05,.574)
  }
  E.addGeo('bikeRing',new T.TorusGeometry(1,.068,5,24));M.lamp.side=T.DoubleSide;
  function pitch(x,z,w,d,type,horizontal=false){

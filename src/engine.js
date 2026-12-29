@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {hallSurface} from './hall-plan.js'
 import {groundBase,intersects,drape as pave} from './land.js'
 import layout from './layout.json' with {type:'json'}
 import {restaurantLevel} from './canteen.js'
@@ -24,7 +25,7 @@ export function inBounds(x,z){
 }
 export function createEngine(scene,exportGroups=false){
  let owner='';
- const groupAs=name=>{if(exportGroups)owner=name};
+ const groupAs=name=>{owner=exportGroups||name==='S108'?name:''};
  const terrain=[];
  const coverRects=exportGroups?null:[];
  const world=new T.Group();world.name='Wenquan';scene.add(world);
@@ -40,6 +41,14 @@ export function createEngine(scene,exportGroups=false){
      colors.push(c,c,c*.95);const b=1+n*.58;p.setXYZ(i,x*b,y*b,z*b)
    }
    g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+   if(key!=='stone'){
+     const n=g.attributes.normal,v=new T.Vector3()
+     for(let j=0;j<p.count;j++){
+       v.fromBufferAttribute(p,j).normalize()
+       v.multiplyScalar(.823).addScaledVector(vec.fromBufferAttribute(n,j),.177).normalize()
+       n.setXYZ(j,v.x,v.y,v.z)
+     }
+   }
  }
  geo.grassCone=geo.cone.clone()
  geo.grassCone.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(geo.grassCone.attributes.position.count*3).fill(1),3))
@@ -126,9 +135,9 @@ export function createEngine(scene,exportGroups=false){
      let mesh=new T.InstancedMesh(geo[kind],mats[mat],ms.length/16);
      mesh.instanceMatrix.array.set(ms);
      mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(cs),3);
-     if(['crown','twig','bloom','spray','grassTips','grassCone'].includes(kind)){mesh.userData.deciduous=true;deciduous.push(mesh)}
+     if(mesh.material.userData.falls||['crown','twig','bloom','spray','grassTips','grassCone'].includes(kind)){mesh.userData.deciduous=true;deciduous.push(mesh)}
      if(kind.startsWith('winter')||kind.startsWith('thin')){mesh.userData.dormant=true;mesh.visible=false}
-     mesh.userData.owner=owner;mesh.name=name;bind(mesh,quality,quality<3&&mat!=='glow')
+     mesh.userData.owner=owner;mesh.name=name;bind(mesh,quality,quality<3&&mat!=='glow'&&!mesh.material.userData.sprouts)
    }
    for(let [name,{p,n,i,uv,cl,material,q,owner}] of panels){
      let g=new T.BufferGeometry();for(let [a,v,d] of [['position',p,3],['normal',n,3],['color',cl,3],['uv',uv,2]])g.setAttribute(a,new T.Float32BufferAttribute(v,d));
@@ -160,10 +169,11 @@ export function createEngine(scene,exportGroups=false){
    }
    return a
  }
- function floor(x,z,w,d,min,max=min,dir=0){
-    floors.push({x,z,w:w/2,d:d/2,min,max,dir})
+ function floor(x,z,w,d,min,max=min,dir=0,world=false){
+    floors.push({x,z,w:w/2,d:d/2,min,max,dir,world})
  }
  function level(x,z,hint){
+   if(x>-.81&&x<14.72&&z> -188.5&&z< -106.74){const h=hallSurface(x,z);if(h!==null)return h+groundBase(x,z)}
    if(x< -454&&x> -540&&z< -191&&z> -269){let indoor=restaurantLevel(x,z,hint);if(indoor!=null)return indoor}
    let h=.055;
    for(let f of terrain){if(x>=f.x1&&x<=f.x2&&z>=f.z1&&z<=f.z2)h=Math.max(h,f.sample(x,z)+.06)}
@@ -171,7 +181,7 @@ export function createEngine(scene,exportGroups=false){
      let u=x-f.x,v=z-f.z;
      if(Math.abs(u)<=f.w&&Math.abs(v)<=f.d){
        let a=f.min===f.max?f.min:lerp(f.min,f.max,.5+.5*[v/f.d,-v/f.d,u/f.w,-u/f.w][f.dir]);
-       h=Math.max(h,a)
+       h=Math.max(h,f.world?a-groundBase(x,z):a)
      }
    }
    if(x>266&&x<355&&z>44&&z<390)for(const sill of sills){

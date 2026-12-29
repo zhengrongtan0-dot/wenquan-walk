@@ -45,6 +45,6 @@ try{
  await page.waitForFunction(()=>!document.querySelector('#route').hidden)
  const report={loaded,scene:await page.title(),views:await page.locator('#vrList option').count(),files:unexpected,errors,frame:await page.evaluate(()=>!!document.querySelector('#scene').getContext('webgl2')),season:await page.textContent('#time')}
  console.log(JSON.stringify(report))
- assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);assert.ok(report.frame&&report.views===80)
+ assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);assert.ok(report.frame&&report.views===JSON.parse(fs.readFileSync('src/vistas.json','utf8')).length)
  fs.writeFileSync('.work/portable-check.json',JSON.stringify(report,null,2))
 }finally{await browser.close()}

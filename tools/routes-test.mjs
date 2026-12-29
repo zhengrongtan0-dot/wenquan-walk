@@ -56,7 +56,7 @@ try{
        return {start:base,end:prev,delta,blocked:blocked.slice(0,4),ok:nav.check(path,base,prev)}
     })
  },westFlights.map(f=>Array.from({length:401},(_,i)=>W(f.start+f.dir*((f.step*f.count+1)*i/400-.5),f.v))))
- const wanted=[['十三号楼',49],['十四号宿舍',43],['十五号学生公寓',50],['五餐',13],['二教',5],['志远亭',44],['七餐',52]]
+ const wanted=[['十三号楼',49],['十四号宿舍',43],['十五号学生公寓',50],['五餐',13],['二教',5],['善思亭',44],['致远亭',53],['志远亭',53],['七餐',52]]
  await page.keyboard.press('m');
  await page.click('#stampView');
  report.search={};

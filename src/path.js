@@ -1,3 +1,4 @@
+import {hallDescent,hallLocal} from './hall-plan.js'
 import {hospitalDrive,clinicAccess,clinicLocal} from './arts-plan.js'
 import {artsStreet,leftTurn,toCenter,toTrack,hospitalVisit} from './trails.js'
 import {plazaRoute,ridgeRoute,toDining} from './campus-grade.js'
@@ -121,7 +122,7 @@ export function navigation(E){
       const result=[...head,...path.slice(1,-1),...tail];result.fixed=true;return result
    }
    const library=(a,b)=>a>=-106&&a<=94&&b>=-88&&b<174;
-   const track=(a,b)=>a>107&&a<355&&b>=-305&&b< -112;
+   const track=(a,b)=>a>107&&a<355&&b>=-305&&b< -112||a>164&&a<185&&b> -69&&b< -49;
    const teaching=(a,b)=>a>=18&&a<128&&b>=91&&b<=132;
    const plaza=(a,b)=>a>=195&&a<279&&b>=42&&b<=137;
    // Trails avoid the planted banks even when a grid shortcut is technically passable.
@@ -192,6 +193,15 @@ export function navigation(E){
    return low.plan(x,z,u,v)
  }
  function plan(x,z,u,v,sy,ty){
+    const fromHall=hallDescent(x,z,hallLocal(u,v)[0]),toHall=hallDescent(u,v,hallLocal(x,z)[0])
+    if(fromHall||toHall){
+       if(fromHall&&toHall&&low.lineClear(x,z,u,v,sy,ty))return [[x,z],[u,v]]
+       const inner=plan(...(fromHall?.at(-1)??[x,z]),...(toHall?.at(-1)??[u,v]),fromHall?undefined:sy,toHall?undefined:ty)
+       if(!inner)return null
+       const result=[...(fromHall?.slice(0,-1)??[]),...inner,...(toHall?.slice(0,-1).reverse()??[])]
+       result.fixed=true
+       return result
+    }
     const a=restaurant(x,z),b=restaurant(u,v),from=upstairs(x,z,sy),to=upstairs(u,v,ty);
     if(!a?.stair&&!b?.stair&&from===to)return from?upper.plan(x,z,u,v):lowRoute(x,z,u,v);
     if(a?.stair&&b?.stair)return [[x,z],[u,v]]

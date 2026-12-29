@@ -35,7 +35,7 @@ try{
    assert.match(await page.locator('#surveyPanel').innerText(),/脚下插值/);await page.click('#surveyAerial');await capture('aerial',600)
    await page.click('#surveyStair');await capture('stair',2600)
    await page.keyboard.press('r');await page.keyboard.press('m');await capture('atlas')
-   assert.equal(await page.locator('#list button').count(),53);await page.click('#zin');await capture('detail')
+   assert.equal(await page.locator('#list button').count(),54);await page.click('#zin');await capture('detail')
    await page.click('#list button:nth-child(2)');await page.click('#warp');await capture('gate',2710);
    await page.keyboard.press('p');await page.waitForTimeout(340);
    let fileEvent=page.waitForEvent('download');await page.keyboard.press('Enter')

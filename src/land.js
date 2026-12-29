@@ -132,47 +132,36 @@ export function addTerrain(E,M){
 }
 export function stepsToTrack(E,M){
    const angle=Math.atan2(-data.down[0],-data.down[1]),{x,start,end,width,risers,run,landing,flights}=stair;
-   const iron=0x4a514c,cream=0xffe4bb,stone=0xc9b89e;
-   // X is the local cross-stair coordinate; -Z is the direction of descent.
-   const pos=(u,v)=>at(x+u,v);
-   function fixed(u,v,y,w,h,d,color,q=0,tilt=0){
-      const [xx,zz]=pos(u,v);
-      E.shape('box',xx,y-groundBase(xx,zz),zz,w,h,d,color,angle,tilt,0,q)
+   // Eight flights, consistent with the surveyed relief. The reference shows
+   // open grass shoulders either side of broad pale granite slabs.
+   const pos=(u,v)=>at(x+u,v)
+   function fixed(u,v,y,w,h,d,color,q=0){
+      const [xx,zz]=pos(u,v)
+      E.shape('box',xx,y-groundBase(xx,zz),zz,w,h,d,color,angle,0,0,q)
    }
-   function step(v,depth,y,alt){
-      fixed(0,v,y-.636,width+.39,1.27,depth+.018,alt?0xb39f85:stone);
-      fixed(0,v,y-.038,width+.399,.076,depth+.022,alt?0xd6c5a9:cream);
-      if(!alt)fixed(0,v+depth/2-.064,y+.003,width-.029,.012,.11,0x977857,1);
-      for(let side of [-1,1])fixed(side*(width*.5-.05),v,y+.039,.49,.19,depth+.009,0xaaa294,1)
+   function step(v,depth,y,landing){
+     const top=landing?0xbeb5a8:0xcbc4b9
+     fixed(0,v,y-.616,width+.281,1.224,depth+.013,landing?0xa49b91:0x988373)
+     fixed(0,v,y-.033,width+.315,.066,depth+.022,top)
+     if(!landing){
+       fixed(0,v+depth*.5-.059,y+.002,width-.326,.007,.052,0x928576,1)
+       fixed(0,v+depth*.5-.117,y+.002,width-.326,.007,.018,0x92887f,2)
+     }
+     for(let i=-2;i<=2;i++)fixed(i*width/6,v,y+.002,.011,.006,depth-.003,0x8e837b,1)
+     if(landing)for(let i=-1;i<=1;i++)fixed(0,v+i*depth/4,y+.002,width-.279,.006,.012,0x8e837b,1)
+     for(let side of [-1,1])fixed(side*(width*.5+.043),v,y-.068,.239,.249,depth+.008,0xada290,1)
    }
-   step(start+.5*landing*.5-.5,1+landing/2,0,true);
-   fixed(0,start-.35,.025,width-.56,.024,2.36,0xd8c4aa,1);
+   step(start+.25*landing-.5,1+landing/2,0,true)
    for(let j=0;j<flights;j++){
-     let y=-j*interval/flights,v0=start+9*j+landing/2,dv=run/risers,dy=interval/flights/risers;
-     for(let k=0;k<risers;k++)step(v0+(k+.5)*dv,dv,y-k*dy,false);
-     const last=j===flights-1?1+landing/2:landing;
-     step(v0+run+last/2,last,y-interval/flights,true);
-     for(let side of [-1,1]){
-       const x0=(width*.5-.081)*side;
-       for(let k=0;k<=3;k++){
-         const v=v0+run*k/3,[u,w]=pos(x0,v);
-         const h=y-k*dy*3;
-         E.shape('post',u,h+.473-groundBase(u,w),w,.052,1.172,.052,iron,0,0,0,1)
-       }
-       let L=Math.hypot(run,interval/flights),a=-Math.atan2(interval/flights,run);
-       for(let h of [.56,1.06])fixed(x0,v0+run*.5,y-interval/flights*.5+h,.101,.097,L+.14,iron,1,a);
-       E.block(...pos(x0,v0+run/2),.18,run+.02,2.84,-1.4,angle,'post')
+     const y=-j*interval/flights,v0=start+9*j+landing/2,dv=run/risers,dy=interval/flights/risers
+     for(let k=0;k<risers;k++)step(v0+(k+.5)*dv,dv,y-k*dy,false)
+     const last=j===flights-1?1+landing/2:landing
+     step(v0+run+last/2,last,y-interval/flights,true)
+     if(j===flights-1||j===3){
+       const v=v0+run+.47,H=y-interval/flights+.008
+       fixed(0,v,H,width-.13,.01,.166,0x817a70,1)
+       for(let k=-46;k<=46;k++)fixed(k*.086,v,H+.006,.048,.009,.174,0x443f3a,2)
      }
    }
-   E.roads.push([...at(x,start),...at(x,end),width,'steps']);
-   for(let [idx,v] of [[0,start-2.6],[1,end+2.8]]){
-     for(let s of [-1,1]){
-       let [u,z]=pos(5.38*s,v);const a=E.area(u,z,angle+(idx?Math.PI:0));
-       a.box(0,1.17,0,1.92,2.34,.26,0x315453);a.box(0,2.42,0,2.06,.24,.456,0x805432);
-       a.sign(idx?'黄文弼图书馆':'田 径 场',0,1.933,.154,1.827,.47,0,'#fff7d5','#224d47');
-       a.sign('测量实习草坡',0,1.293,.154,1.826,.427,0,'#e3ffc6','#224d47');
-       a.sign(idx?'↑   上行':'↓   下行',0,.704,.154,1.814,.421,0,'#ffeba9',null);
-       a.block(0,0,1.915,.29,2.53,0,0,'post')
-     }
-   }
+   E.roads.push([...at(x,start),...at(x,end),width,'steps'])
 }

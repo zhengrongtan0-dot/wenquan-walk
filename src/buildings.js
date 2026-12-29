@@ -1,3 +1,5 @@
+import {activityInterior} from './activity-centre.js'
+import {upperSky,hallPoint} from './hall-plan.js'
 import {hallIds,hallTop,northOpening} from './dining-plan.js'
 import {hallWall,finishHalls} from './dining-halls.js'
 import {activityWall,labWall,labRoof} from './north-halls.js'
@@ -87,7 +89,13 @@ export function vectorBlocks(E,M,A,G){
    }
    function cap(height,color){
       const ring=poly.map(([x,z])=>new T.Vector2(x,-z));
-      const geo=new T.ShapeGeometry(new T.Shape(ring));geo.rotateX(-pi/2);geo.translate(0,height+datum,0);
+      const shape=new T.Shape(ring)
+      if(id===108){
+        const w=upperSky.span*.5,d=upperSky.length*.5
+        const opening=[[-w,-d],[w,-d],[w,d],[-w,d],[-w,-d]].map(p=>{const [x,z]=hallPoint(...p);return new T.Vector2(x,-z)})
+        shape.holes.push(new T.Path(opening))
+      }
+      const geo=new T.ShapeGeometry(shape);geo.rotateX(-pi/2);geo.translate(0,height+datum,0);
       const part=new T.Mesh(geo,new T.MeshLambertMaterial({color,side:T.DoubleSide}));part.name='GIS_'+k+'_roof';part.userData.owner=(id>=100?'S':'B')+String(id).padStart(3,'0');part.castShadow=part.receiveShadow=true;E.world.add(part)
    }
    cap(westNums[id]?h-.62:special?4.554:h-.13,house?0x928a83:id===108?0x514c4a:dining?0x928f8c:liberal?(artsNumber(id)>4?0xc6c6be:0x74b4a8):0x8a8380);
@@ -191,7 +199,7 @@ export function vectorBlocks(E,M,A,G){
    if(door){
      let {a,rw,rd,edge:{ang}}=door;
      for(let s of [-1,1]){
-       if(id!==38){
+       if(id!==38&&id!==108){
           a.box(s*rw*.5,2.26,-rd*.5,.25,4.55,rd,0xf5dcb1);
           a.block(s*rw*.5,-rd*.5,.25,rd,4.6)
        }
@@ -205,6 +213,8 @@ export function vectorBlocks(E,M,A,G){
      if(id===38){
         if(!rear)throw Error('齐学楼后门未定位');
         secondFloorHall(E,M,G,A,rear,decorate)
+     }else if(id===108){
+        activityInterior(E,M,door)
      }else{
      a.box(0,2.28,-rd,rw,4.56,.22,0xe9d8af);a.block(0,-rd,rw,.22,4.59);
      a.box(0,4.55,-rd*.5,rw,.174,rd,0xffeac6);a.block(0,-rd*.5,rw,rd,.22,4.41);
@@ -232,7 +242,7 @@ export function vectorBlocks(E,M,A,G){
           A.arch(E.area(x,z,-pi/2),14.77,18.61)
        }
      }
-     if(places.aliases[id]&&id!==38)a.sign(places.aliases[id],0,3.95,-rd+.196,5.29,.71,0,'#fbebc8','#95523c');
+     if(places.aliases[id]&&id!==38&&id!==108)a.sign(places.aliases[id],0,3.95,-rd+.196,5.29,.71,0,'#fbebc8','#95523c');
      let [ex,ez]=a.at(0,0);
      E.entries.push({id,name,x:ex,z:ez,y:datum,yaw:ang,width:rw,depth:rd,type:kind,...(id===38?{through:true,rear:[...qixue.door]}:{})});
      const [fx,fz]=a.at(0,4.76);G.square(fx,fz,12.26,9.59,M.walk,ang,.033+(id%17)*.00009)
@@ -242,7 +252,7 @@ export function vectorBlocks(E,M,A,G){
      e.sign(name,0,4.37,1.37,7.47,1.07,0,'#fff5ce','#82432b')
    }
    if(!door)throw Error('建筑入口未匹配 '+id);
-   if(!westNums[id]&&!special&&!liberal&&id!==79&&d>23&&w>21&&insidePoly(centerX,centerZ,poly)){
+   if(!westNums[id]&&!special&&!liberal&&id!==79&&id!==108&&d>23&&w>21&&insidePoly(centerX,centerZ,poly)){
       E.box(centerX,h+.49,centerZ,9,1.27,5.2,0xcbb494);E.box(centerX,h+1.16,centerZ,9.25,.189,5.48,0x866e60)
    }
  }

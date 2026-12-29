@@ -6,7 +6,7 @@ const scene=new T.Scene();
 const {E,M}=makeCampus(scene,true);
 skyWeather(scene,{shadowMap:{}},E,M);
 const containers=new Map(),idGroups=new Map();
-const labels={Lixing:'立行广场',NewCourts:'西区台阶与运动场',WestAnnex:'六七餐厅附楼与西区细部',Zhiyuan:'致远亭',Ruoshui:'若水溪步道',Horizon:'天际线背景',Farm:'春晖农场',Lawn:'食堂旁草地',Terrain:'地形与远山',Survey:'实测三角网',Greens:'道路绿化',SurveyObjects:'草坡测量场景',Avenue:'中轴与广场',Stairs:'田径场楼梯',Market:'东门集市',SouthGate:'南门与胡杨大道',Details:'街景细节',Parks:'山地步道',Sports:'球场及体育设施',Roads:'道路',PathLights:'沿线路灯'};
+const labels={Lixing:'立行广场',NewCourts:'西区台阶与运动场',WestAnnex:'六七餐厅附楼与西区细部',Shansi:'善思亭',Zhiyuan:'致远亭',Ruoshui:'若水溪步道',Horizon:'天际线背景',Farm:'春晖农场',Lawn:'食堂旁草地',Terrain:'地形与远山',Survey:'实测三角网',Greens:'道路绿化',SurveyObjects:'草坡测量场景',Avenue:'中轴与广场',Stairs:'田径场楼梯',Market:'东门集市',SouthGate:'南门与胡杨大道',Details:'街景细节',Parks:'山地步道',Sports:'球场及体育设施',Roads:'道路',PathLights:'沿线路灯'};
 function attach(mesh,owner,part){
   if(!containers.has(owner)){
     const group=new T.Group();
@@ -50,13 +50,15 @@ for(let mesh of [...E.world.children,...scene.children.filter(m=>m.name.startsWi
  // Keep branch silhouettes and planted grass, leave the costly per-leaf sprays to the real-time version.
  if(key==='spray')continue;
  let kind=['grassTips','grassCone','bud','leaf','cone','crown','twig','bloom','bough0','bough1','bough2','grove0','grove1','grove2'].includes(key)?'Trees':key==='post'||key==='bikeRing'?'Fixtures':'Structures';
+ const tuft=mesh.material.userData.sprouts
+ if(tuft)kind='Shoots_'+mesh.name.split('_')[1]
  let m=new T.Matrix4(),c=new T.Color();
  for(let i=0;i<mesh.count;i++){
    mesh.getMatrixAt(i,m);mesh.getColorAt(i,c);
    const x=m.elements[12],z=m.elements[14];
    const chunk=owner+'|'+kind+(/^([BS]\d+|Stairs|SurveyObjects)$/.test(owner)?'':'_'+Math.floor((x+25)/50)+'_'+Math.floor((z+25)/50));
    if(!pieces.has(chunk))pieces.set(chunk,[]);
-   pieces.get(chunk).push({geom:mesh.geometry,m:m.clone(),c:c.clone()})
+   pieces.get(chunk).push({geom:mesh.geometry,m:m.clone(),c:c.clone(),tuft:tuft?mesh.material:null})
  }
 }
 // Bake instances into spatially separated meshes for DCC tools without GPU-instancing support.
@@ -64,6 +66,7 @@ for(let [name,list] of pieces){
  let len=0,count=0;
  for(let l of list){len+=l.geom.attributes.position.count;count+=l.geom.index?.count||l.geom.attributes.position.count}
  let pos=new Float32Array(len*3),nor=new Float32Array(len*3),cl=new Uint8Array(len*4),idx=len<=65535?new Uint16Array(count):new Uint32Array(count);
+ const textured=list[0].tuft,uv=textured?new Float32Array(len*2):null;
  let point=new T.Vector3(),nm=new T.Matrix3(),v=0,ix=0;
  for(let {geom:g,m,c} of list){
    const {position:p,normal:n,color}=g.attributes;
@@ -72,6 +75,10 @@ for(let [name,list] of pieces){
    nm.getNormalMatrix(m);
    for(let i=0;i<p.count;i++){
      point.fromBufferAttribute(p,i).applyMatrix4(m).toArray(pos,v*3);
+     if(textured){
+        uv[v*2]=g.attributes.uv.getX(i)
+        uv[v*2+1]=g.attributes.uv.getY(i)
+     }
      point.fromBufferAttribute(n,i).applyNormalMatrix(nm).toArray(nor,v*3);
      cl[v*4]=Math.round(255*Math.min(1,c.r*(color?color.getX(i):1)));
      cl[v*4+1]=Math.round(255*Math.min(1,c.g*(color?color.getY(i):1)));
@@ -80,7 +87,8 @@ for(let [name,list] of pieces){
  }
  const shape=new T.BufferGeometry();
  shape.setAttribute('position',new T.BufferAttribute(pos,3));shape.setAttribute('normal',new T.BufferAttribute(nor,3));shape.setAttribute('color',new T.BufferAttribute(cl,4,true));shape.setIndex(new T.BufferAttribute(idx,1));
- const part=new T.Mesh(shape,colors);attach(part,...name.split('|'))
+ if(textured)shape.setAttribute('uv',new T.BufferAttribute(uv,2))
+ const part=new T.Mesh(shape,textured?mat(textured):colors);attach(part,...name.split('|'))
 }
 if(idGroups.size!==75)throw Error('Footprint groups: '+idGroups.size);
 console.log('Baked',root.children.length,'groups,',idGroups.size,'numbered buildings');
