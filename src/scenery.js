@@ -131,6 +131,9 @@ function gardensAroundPlaza(E,M,G){
    for(let j=0;j<13;j++){
      let x=s*(31.4+r()*.46),z=32.5+j*13.44;
      if(E.contact(x,z,1,2,E.level(x,z))||[75,113,147].some(t=>Math.abs(t-z)<6.94))continue;
+     // Leave the passage linking the two laboratory entrances open.
+     // Keep the crowns beside the planted edge of the lower stair instead.
+     if(j===2){x=s*22.54;z=81.81}
      G.tree(x,z,5.61+r()*.95,'broad','green')
    }
    for(let j=0;j<9;j++){

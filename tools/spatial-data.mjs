@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {nameplates,plateEnds} from '../src/road-plan.js'
 import {westSources} from '../src/west-frame.js'
 import {lightAt,additions} from './derived-layers.mjs'
 import {data,nodes,stair,at,alignRoads} from '../src/survey-frame.js'
@@ -90,7 +91,7 @@ const views=read('src/vistas.json'),vrURL='https://vr.om.cn/view/543119'
 layers['20_模型全景机位_估放']=views.map((v,i)=>feature('Point',EN(v.xyz[0],v.xyz[2]),{
  station_no:i+1,title:v.name,game_x:v.xyz[0],model_y:v.xyz[1],game_z:v.xyz[2],yaw_rad:v.yaw,pitch_rad:v.pitch,vfov_deg:v.fov,aspect:v.aspect,near_stop:v.stop+1,...lightAt(v),reference:vrURL,basis:'离线模型内选取的机位，未采用原站拍摄坐标或图像'
 }))
-layers['21_路名牌_估放']=places.streetSigns.map(([title,x,z,a])=>feature('Point',EN(x,z),{title,game_x:x,game_z:z,yaw_rad:a,basis:'参考全景标注，路牌的位置、方向和外观均为场景设计'}))
+layers['21_路名牌_估放']=nameplates.map(([title,x,z,a,setting,major])=>feature('Point',EN(x,z),{title,game_x:x,game_z:z,yaw_rad:a,setting,face_lr:plateEnds(a),major:Number(major),basis:title==='国桢路'?'全景名称，位置估放':/大道/.test(title)?'路名据近照，左右关系经同学确认，位置估放':'路名据近照，位置和走向根据背景参照估放'}))
 csv('模型全景机位',[
  ['全景编号','取景位置','场景 x','场景 y','场景 z','水平转角（弧度）','俯角（弧度）','基准竖直视场角（度）','机位','附近打卡编号','季节','北京时间','天气','日照日期','说明'],
  ...views.map((v,i)=>[i+1,v.name,...v.xyz,v.yaw,v.pitch,v.fov,v.high?'空中':'地面',v.stop+1,...Object.values(lightAt(v)),'游戏内机位。未提取原站相片或外方位元素'])

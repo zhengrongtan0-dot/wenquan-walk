@@ -1,11 +1,13 @@
 // Waypoints remain in the collision solver's frame. A look target is
 // [x, z, height above local ground]. Pauses are only at marked viewpoints.
+import {avenueName} from './road-plan.js'
 import {ridgeLane,ridgeRoute,toDining,plazaRoute,descent} from './campus-grade.js'
 import {clinicLocal,clinicAccess,outpatient} from './arts-plan.js'
 const highLane=ridgeLane.slice().reverse()
 const toPlaza=[[0,21],[-34,16],[-68.5,16],[-87,16]]
 export const leftTurn=[[-87,16],[-105.92,33.8],[-151.81,33.8]]
 export const highParking=ridgeRoute.slice(2)
+const labLane=[[-29.7,-98.34],[-26.32,-104.45],[-27.18,-125.27],[-27.18,-145.63],[-49.47,-145.63],[-67.18,-145.77]]
 export const toCenter=[[-77.2,-98.5],[-39.2,-98.5],[-17.37,-92.02],[-2.25,-96.45],...highLane.slice(1,7)]
 export const toTrack=[[-122.11,-247.5],[-126,-231.25],...descent.slice(2),[186,-239.3],[234.05,-240.11],[253,-223.41],[279,-204.3],[279,-177]]
 export const artsStreet=[[331.31,50.765],[348.9,50.765],[361.49,50.765],[361.49,94.44],[361.49,140.18],[361.49,185.84],[361.49,208.43],[322.25,209.12],[318.41,222.18],[320.84,238.15],[319.8,265.29],[299.54,265.29],[299.54,282.82],[298.31,331.33],[298.13,382.45],[290.24,382.45]]
@@ -14,16 +16,19 @@ export const sceneTrails={
  7:{name:'图书馆到田径场',caption:'两段长阶、四教、山上停车场、生科楼、活动中心、五餐长下坡',id:10,
    start:plazaRoute[0],points:[
     ['第一段长阶',plazaRoute.slice(1,3),[0,26,8],4.13],
-    ['行远楼与停车平台',[[0,66.72]],[-54.1,61.4,6.45],4.23,1.22],
-    ['行知楼',[[0,53.9]],[72,60,6.73],4.83,1.25],
+    ['行远楼与停车平台',[[0,66.72]],[-38.6,60.83,7.35],4.23,1.22],
+    ['行知楼',[[0,53.9]],[63.22,58.56,7.47],4.83,1.25],
     ['第二段长阶',[[0,46.3],[0,33.2]],[0,-1.58,8.96],4.06],
     ['图书馆前广场',[[0,21]],[0,-9,18.62],4.46,2.06],
     ['向左去四教',toPlaza.slice(1),null,6.43],
     ['四号教学楼',leftTurn.slice(1),[-152.31,22.5,6.64],5.95,1.37],
     ['往高处走',[[-105.92,33.8],[-87,16],...highParking.slice(1,4)],[-83.8,-54,3.51],6.49],
     ['上坡到停车场',highParking.slice(4,-1),null,5.57],
-    ['生科实验楼',[[-77.2,-98.5],[-77.2,-111.16]],[-77.37,-122.6,7.87],4.85,1.51],
-    ['高地停车场',toCenter.slice(0,4),null,6.71],
+    ['高地停车场',toCenter.slice(0,2),null,6.71],
+    ['沿生科楼东侧往北',labLane.slice(0,4),null,6.03],
+    ['生科实验楼东门',labLane.slice(4),[-80.055,-146.165,5.78],4.89,1.76],
+    ['从内院折回',labLane.slice(0,-1).reverse(),null,6.82],
+    ['走向活动中心',toCenter.slice(2,4),null,6.15],
     ['大学生活动中心',highLane.slice(1,7),[21.74,-139.01,6.64],5.46,1.31],
     ['高地转弯',highLane.slice(7,13),null,5.92],
     ['俯瞰篮球场',highLane.slice(13,15),[112,-176,2.49],5.92,.8],
@@ -94,6 +99,7 @@ export function streetZone(x,z){
     if(a>=-12.13&&a<1.1&&b>=12&&b<42)return '校医院 · 院门'
     if(a>1.1&&a<15.5&&b>3&&b<50)return '校医院 · 前院'
  }
+ return avenueName(x,z)
 }
 export function trailCards(E,begin){
  const by=id=>document.getElementById(id),pane=by('trailPanel'),btn=by('trailToggle')

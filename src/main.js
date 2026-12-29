@@ -336,7 +336,6 @@ async function main(){
    else if(Math.abs(p.x)<38&&p.z>=144&&p.z<300)zone='校园中轴';
    else if(Math.abs(p.z-fieldCenter[1])<84&&Math.abs(p.x-fieldCenter[0])<53)zone='田径场';
    else if(p.x>297&&p.z<-160&&p.x<648)zone='北苑';
-   else if(Math.abs(p.x)<30&&p.z>379&&p.z<496)zone='胡杨大道';
    else if(p.x>560&&p.z>56&&nearest>74)zone='家属区';
    else if(nearest>108)zone='校园漫步';
    else zone=stops[nearId].name;

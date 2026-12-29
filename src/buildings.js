@@ -1,3 +1,5 @@
+import {mainDoors,doorAnchor} from './door-plan.js'
+import {platformDoor,academicApproach} from './academic-doors.js'
 import {activityInterior} from './activity-centre.js'
 import {upperSky,hallPoint} from './hall-plan.js'
 import {hallIds,hallTop,northOpening} from './dining-plan.js'
@@ -29,10 +31,10 @@ export const insidePoly=(x,z,P)=>{
 }
 const types={
   2:['dorm',6,westAngle],3:['dorm',6,westAngle+pi],110:['dorm',6,westAngle+pi],116:['dorm',6,westAngle],117:['cafe',2,westAngle+pi],
-  4:['lab',5],5:['lab',5],6:['lecture',4],8:['classroom',5,0,true],9:['lab',5],
+  4:['lab',5,pi/2],5:['lab',5,-pi/2],6:['lecture',4],8:['classroom',5,0,true],9:['lab',5,pi/2],
   13:['cafe',3],14:['market',3],15:['hall',3],
-  19:['hall',6,0,true],20:['hall',4,pi],21:['classroom',4],
-  37:['classroom',5,pi/2,true],38:['classroom',5,-pi/2,true],39:['classroom',5,0,true],
+  19:['hall',6,-pi/2,true],20:['hall',4,pi],21:['classroom',4],
+  37:['classroom',5,pi/2,true],38:['classroom',5,-pi/2,true],39:['classroom',5,-pi/2,true],
   40:['classroom',4,pi/2],41:['classroom',4],42:['cafe',3],49:['market',5],
   79:['clinic',2,-pi/2],101:['classroom',4],102:['lab',4,pi/2],103:['hall',4,pi/2],
   104:['lecture',4,-pi/2],105:['hall',4,0,true],106:['cafe',3],107:['gym',3,-pi/2],
@@ -64,12 +66,14 @@ export function vectorBlocks(E,M,A,G){
      let a=E.anchored((x+u)*.5,(z+v)*.5,ang,datum);return {x,z,u,v,ang,length,a,i}
    });
    let preference=edges.slice().sort((l,r)=>Math.cos(r.ang-want)+.007*r.length-Math.cos(l.ang-want)-.007*l.length);
+   const entry=doorAnchor(id,edges),model=mainDoors[id]
    let door=null,rear=null;
    {
-     search:for(let e of preference){
+     search:for(let e of entry?[entry.e]:preference){
        let roomW=liberal&&id!==21?11.82:house?11.42:kind==='cafe'||kind==='market'?18:14,roomD=id===79?9.92:house?9.35:kind==='cafe'||kind==='market'?16:14;
+       if(entry){roomW=entry.width;roomD=entry.depth}
        if(e.length<roomW+.45)continue;
-       for(let f of [...(id===38?[.762]:id===37?[.555]:id===41?[.722]:id===106?[northOpening]:[]),.5,.36,.64,.27,.73]){
+       for(let f of entry?[entry.frac]:[...(id===38?[.762]:id===37?[.555]:id===41?[.722]:id===106?[northOpening]:[]),.5,.36,.64,.27,.73]){
           if(Math.min(f,1-f)*e.length<roomW/2+.22)continue;
           let a=e.a.sub((f-.5)*e.length,0);
           // Reject a door opening outside the campus, into a neighboring polygon or into the adjacent wing.
@@ -205,7 +209,7 @@ export function vectorBlocks(E,M,A,G){
        }
        a.box(3.336*s,1.86,-.02,1.881,3.64,.171,0x45616c);
        a.block(3.31*s,0,2.1,.46,3.7);
-       if(id===79||liberal||dining)continue
+       if(id===79||liberal||dining||model?.style==='arch'||id===9)continue
        a.box(5.34*s,2.19,1.67,.48,4.41,.48,0xfce4b7);a.block(5.34*s,1.67,.55,.55,4.5);
        a.box(5.34*s,.352,1.67,.72,.69,.67,0xb1987f)
      }
@@ -222,10 +226,10 @@ export function vectorBlocks(E,M,A,G){
      E.decal(u,.057,v,rw,rd,M.indoor,rw/5,rd/5,ang);
      decorate(a,kind,rw,rd,4.52,name);
      }
-     if(id!==79&&!liberal&&!dining){
+     if(id!==79&&!liberal&&!dining&&model?.style!=='arch'){
      a.box(0,4.43,.96,11.79,.28,2.66,0xf4dcb0);a.box(0,4.62,.98,11.99,.16,2.71,0x905c43);
      a.block(0,1,12,2.72,.47,4.22);
-     if(!liberal&&!house&&!special&&!westNums[id])a.sign(name,0,4.83,2.383,Math.max(7.3,name.length*1.22),1.47,0,'#ffefb8',kind==='cafe'?'#1e5d51':kind==='lab'?'#244763':'#823e2a');
+     if(!liberal&&!house&&!special&&!westNums[id]&&id!==9)a.sign(name,0,4.83,2.383,Math.max(7.3,name.length*1.22),1.47,0,'#ffefb8',kind==='cafe'?'#1e5d51':kind==='lab'?'#244763':'#823e2a');
      else if(house)a.sign('家 属 区',0,4.28,2.385,4.09,.83,0,'#fffbe4','#455968');
      }
      if(id===79)clinicCourt(E,M,G,door,h);
@@ -233,7 +237,9 @@ export function vectorBlocks(E,M,A,G){
      else if(special)academicWings(E,M,A,id,door,h);
      else if(westNums[id])dormRoof(E,M,id,door);
      else if(liberal)artsFacade(E,M,G,id,door,h,nFloors,edges);
+     else if(model?.style==='arch')platformDoor(E,M,door,id,h,name);
      else frontage(E,M,G,door,id,kind,h,nFloors);
+     if(model)academicApproach(E,M,G,door,id,h)
      if(id===9)labRoof(E,M,G,h);
      if(id===21)academyClock(E,M);
      if(id===38||id===5)eastPortals(E,M,A,id);
@@ -244,7 +250,7 @@ export function vectorBlocks(E,M,A,G){
      }
      if(places.aliases[id]&&id!==38&&id!==108)a.sign(places.aliases[id],0,3.95,-rd+.196,5.29,.71,0,'#fbebc8','#95523c');
      let [ex,ez]=a.at(0,0);
-     E.entries.push({id,name,x:ex,z:ez,y:datum,yaw:ang,width:rw,depth:rd,type:kind,...(id===38?{through:true,rear:[...qixue.door]}:{})});
+     E.entries.push({id,name,x:ex,z:ez,y:datum,yaw:ang,width:rw,depth:rd,type:kind,...(model?{side:model.side,street:model.street}:{}),...(id===38?{through:true,rear:[...qixue.door]}:{})});
      const [fx,fz]=a.at(0,4.76);G.square(fx,fz,12.26,9.59,M.walk,ang,.033+(id%17)*.00009)
    }else if(!house&&preference[0].length>6){
      const e=preference[0].a;

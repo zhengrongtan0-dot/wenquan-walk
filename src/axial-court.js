@@ -128,7 +128,7 @@ function upperLot(E,M,G){
      bays(E,M,u,v,t>0?pi:0,7,u<x?(t<0?{0:4,3:2,4:9,6:6}:{1:1,2:0,5:3}):(t<0?{0:8,1:2,3:4,6:0}:{1:4,4:5,5:7}))
    }
  }
- // Keep the approach to the lab door clear through the centre of the lot.
+ // Keep a marked path through the centre of the car park. The lab opens to the east.
  for(let i=-4;i<=4;i++)E.decal(-77.2,.057,-98.54+i*.948,4.073,.38,M.paint,1,1,0,0xf4efdf,1)
  G.square(-77.2,-112.43,7.961,6.16,M.walk,0,.039)
  for(let u of [-98.6,-84.77,-68.9,-53.33]){
@@ -153,7 +153,8 @@ function restTable(E,M,G){
     }
     for(let v of [mid-4.18,mid+4.18])E.decal(s*15.94,.046,v,31.86,.322,M.trim,8.7,.148,0,0xb4ada7)
     E.decal(s*12.04,.043,mid,.333,z1-z2-.02,M.trim,.148,9.25,0,0xc1b9b6)
-    G.road(s*23.74,mid,s*(s>0?63.86:39.2),mid,7.28,'path')
+    const door=E.entries.find(e=>e.id===(s<0?4:5))
+    G.road(s*23.74,mid,door.x,door.z,7.28,'path')
     for(let j of [-1,1]){
       const u=s*(s<0?34.38:42)
       planting(E,M,G,u,mid+j*8.8,6.84,'spire','green',2.274,4.1)
@@ -161,8 +162,8 @@ function restTable(E,M,G){
     G.lamp(s*20.11,91,true);G.lamp(s*20.7,31.58,true)
  }
  for(let [i,f] of flights.slice(2).entries()){
-   const door=E.entries.find(p=>p.id===(i===0?4:5))
-   let z=door.z,span=f.end-z
+   // The lateral stairs still meet the south wall. Main doors face the central landing.
+   let z=i===0?75.205:68.975,span=f.end-z
    G.square(f.x,z+span*.5,12.24,span+.32,M.paving,0,.036)
    G.square(f.x,f.z+3.85,16.49,7.74,M.paving,0,.034)
    // Horizontal routes in front of the flanking buildings join the centre.

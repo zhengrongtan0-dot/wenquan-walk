@@ -21,7 +21,7 @@ export function roomDirectory(E){
  const data=items.map((e,i)=>{
    let b=E.plans.find(b=>b.id===e.id),s=Math.sin(e.yaw),c=Math.cos(e.yaw);
    const x=e.x-s*3.13,z=e.z-c*3.13,name=e.type==='housing'?'家属区 · '+mark(e.id):e.name;
-   const alias=places.aliases[e.id],label=alias?alias+' · ':'',type=e.through?'一层走廊':rooms[e.type],source=[2,3,110,116].includes(e.id)?'参照市规划公示与个人矢量图估放':isArts(e.id)?'结合楼群轮廓、屋面和路网校正位置':e.id===79?'柏油路转弯处过街，登护坡步梯到门诊':places.sources[e.id]?'参考第二套矢量估放':e.id>=100?'按土地利用图估放':e.id===7?'按图书馆参考点定位':'依矢量轮廓建模';
+   const alias=places.aliases[e.id],label=alias?alias+' · ':'',type=e.through?'一层走廊':rooms[e.type],source=e.side?'主门朝'+e.side+'，从'+e.street+'进楼':[2,3,110,116].includes(e.id)?'参照市规划公示与个人矢量图估放':isArts(e.id)?'结合楼群轮廓、屋面和路网校正位置':e.id===79?'柏油路转弯处过街，登护坡步梯到门诊':places.sources[e.id]?'参考第二套矢量估放':e.id>=100?'按土地利用图估放':e.id===7?'按图书馆参考点定位':'依矢量轮廓建模';
    return {id:offset+i,building:e.id,name,alias,label,plan:b,x,z,tx:x,tz:z,door:[e.x,e.z],yaw:Math.atan2(-s,c),type,tag:mark(e.id),category:useOf(e.id,e.type),
       desc:e.through?'齐学楼一层。沿走廊出后门，经过路旁木亭，再直走下楼梯到立行广场。':label+source+'。选择进楼可到一层'+type+'，或沿路线走进门。'}
  });

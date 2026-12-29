@@ -2,6 +2,7 @@ import {pi,TAU,randomizer} from './engine.js'
 // Street-level details. All decorative coordinates are local to the entrance, regardless of the traced façade angle.
 export function frontage(E,M,G,door,id,kind,h,storeys) {
  const {a,offset,edge:{length:L,ang}}=door;
+ if(id===9)return
  const length=L/2-Math.abs(offset),rand=randomizer(498271+id);
  const side=[-1,1],cream=0xffe8c4,brick=0x9e4d32,bronze=0x704a36,iron=0x404c51;
  function band(x,high,len,depth,shade,thick=.2){

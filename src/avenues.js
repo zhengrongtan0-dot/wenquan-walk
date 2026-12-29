@@ -1,3 +1,4 @@
+import {streetPlates} from './wayfinding.js'
 import {westClear} from './west-frame.js'
 import {branches} from './canopies.js'
 import {bareCrown} from './crowns.js'
@@ -11,14 +12,7 @@ import stations from './vistas.json' with {type:'json'}
 export function avenuePlanting(E,M,G,stops){
  const r=randomizer(3451),green=[0x779448,0x527a46,0x80a64b,0x95ab4c,0x63843a];
  E.groupAs('Roads');
- for(const [text,x,z,angle] of places.streetSigns){
-   const a=E.area(x,z,angle);
-   a.shape('post',0,1.84,0,.071,3.68,.071,0x444d4f);
-   a.shape('post',0,.39,0,.125,.78,.125,0x58544e);
-   a.box(0,3.21,0,3.19,.905,.17,0x144d53);
-   a.block(0,0,.28,.28,3.72,0,0,'post');
-   for(let s of [-1,1])a.sign(text,0,3.21,s*.094,3.18,.896,s<0?pi:0,'#fff8df','#18585b')
- }
+ streetPlates(E)
  // Add pedestrian verges on long, gently sloping streets without covering the measured patch.
  const restriction=(x,z)=>x>353&&x<395&&z>6&&z<424||westClear(x,z)||Math.abs(x)<35||measured(x,z)||insidePoly(x,z,places.lawn)||insidePoly(x,z,places.farm);
  const free=(x,z,pad=2.1)=>inBounds(x,z)&&!restriction(x,z)&&E.level(x,z)-groundBase(x,z)<.14&&
@@ -69,4 +63,3 @@ export function avenuePlanting(E,M,G,stops){
     }
  }
 }
-

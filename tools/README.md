@@ -6,6 +6,8 @@
 
 运行 `npm run guide` 后，可运行 `node tools/highlights.mjs` 更新 84 个机位的总览图和重点场景。运行 `npm run build:qa` 和 `node tools/detail-shots.mjs after featured 1680` 可重拍图书馆北侧、博雅和北苑三张外景。步行剖面图另由 `node tools/terrain-test.mjs` 生成。
 
+运行 `node tools/doors-test.mjs` 检查五处主门朝向、旧门封闭、三列往返和两组自动导航。先完成 `node tools/geometry-check.mjs --all`、`node tools/viewpoints.mjs` 和 `npm run guide`，再运行 `node tools/door-sheet.mjs` 生成主门示意图。
+
 构建测试版后可运行 `node tools/atrium-test.mjs`，检验从活动中心入口到双梯夹层的往返步行。保留仓库历史时，`node tools/changes.mjs --capture` 可生成离线的[改造前后对照页](../预览/校园改造前后对照.html)。
 
 ## 获取项目

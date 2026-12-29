@@ -1,3 +1,4 @@
+import {signRows} from '../src/road-plan.js'
 import {activityOutline} from '../src/hall-plan.js'
 import {gardenRoute} from '../src/dining-plan.js'
 import fs from 'node:fs'
@@ -22,15 +23,12 @@ places.extra[108]=activityOutline()
 places.uses={...places.uses,110:'西区公寓',111:'北苑西侧公寓',112:'北苑东侧公寓北翼',113:'北苑东侧公寓南翼',114:'家属区南楼'}
 // Split the two joined wings only in the modeled layer. The primary FID 40 remains intact.
 const raw40=JSON.parse(fs.readFileSync('src/layout.json','utf8')).P[40]
-places.recut={40:raw40.slice(1,9)}
+places.recut={...places.recut,40:places.recut?.[40]||raw40.slice(1,9)}
 places.extra[115]=[raw40[0],raw40[1],...raw40.slice(8)]
 places.uses={...places.uses,9:'生科实验楼',40:'文科3号楼',108:'大学生活动中心',115:'文科2号楼'}
 places.aliases={...places.aliases,4:'实训楼',9:'生物实验楼',21:'文宗楼',40:'文源楼',41:'文泽楼',102:'文津楼',103:'文溯楼',115:'文汇楼'}
-// Names visible in the tour. The placement and orientation of these signs are scenic choices.
-places.streetSigns=[
- ['胡杨大道',-7.09,509,0],['树人大道',32.54,219.76,1.57],['秀松路',74.89,-62.64,1.57],
- ['重远路',-222.34,-281.64,.51],['国桢路',347.77,-131.22,0]
-]
+// Preserve the manually refined teaching-block outlines when refreshing derived data.
+places.streetSigns=signRows()
 places.track=[279,-177]
 places.courts=[['basket',124.5,-208,66,32],['basket',132.5,-160,50,64],['basket',149.4,-112,17,32],['lixing',222,74,48,74],['volley',330.5,293,52,40],['volley',188.5,-165.8,26,26],['football',330.5,342,52,56],['badminton',342.2,398,28,50]]
 places.sources=src

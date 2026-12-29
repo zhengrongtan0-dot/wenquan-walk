@@ -13,6 +13,7 @@ const cases=[
  "terrain-test",
  "geometry-check",
  "atrium-test",
+ "doors-test",
  "routes-test",
  "auto-walk",
  "directory-test",

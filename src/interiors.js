@@ -134,7 +134,8 @@ export function roomFixtures(E,M){
      for(let s of [-1,1]){let b=a.sub(s*2.61,-d+2.14);b.box(0,.61,0,2.74,1.18,.85,tableWood,0,2);b.sign('咨 询 台',0,.73,.448,1.56,.55);b.block(0,0,2.74,.85,1.25)}
    }else if(kind==='classroom'||kind==='lecture'||kind==='lab'){
      screen(a.sub(0,back,0,2.22),Math.min(w*.72,8),2.28,kind==='lecture'?label:kind==='lab'?'探索与发现':'今天不点名');
-     for(let s of [-1,1])for(let i=0;i<4;i++){
+     const rows=Math.min(4,Math.max(1,1+Math.floor((d-6.44)/2.38)))
+     for(let s of [-1,1])for(let i=0;i<rows;i++){
        let b=a.sub(s*3.22,-3.2-i*2.38);
        if(kind==='lecture'){
          b.box(0,.39,0,3.74,.71,.69,0xa54031,0,2);b.box(0,.86,.39,3.74,.74,.19,0x973a2f,0,2);

@@ -6,7 +6,7 @@ const scene=new T.Scene();
 const {E,M}=makeCampus(scene,true);
 skyWeather(scene,{shadowMap:{}},E,M);
 const containers=new Map(),idGroups=new Map();
-const labels={Lixing:'立行广场',NewCourts:'西区台阶与运动场',WestAnnex:'六七餐厅附楼与西区细部',Shansi:'善思亭',Zhiyuan:'致远亭',Ruoshui:'若水溪步道',Horizon:'天际线背景',Farm:'春晖农场',Lawn:'食堂旁草地',Terrain:'地形与远山',Survey:'实测三角网',Greens:'道路绿化',SurveyObjects:'草坡测量场景',Avenue:'中轴与广场',Stairs:'田径场楼梯',Market:'东门集市',SouthGate:'南门与胡杨大道',Details:'街景细节',Parks:'山地步道',Sports:'球场及体育设施',Roads:'道路',PathLights:'沿线路灯'};
+const labels={Lixing:'立行广场',NewCourts:'西区台阶与运动场',WestAnnex:'六七餐厅附楼与西区细部',Shansi:'善思亭',Zhiyuan:'致远亭',Ruoshui:'若水溪步道',Horizon:'天际线背景',Farm:'春晖农场',Lawn:'食堂旁草地',Terrain:'地形与远山',Survey:'实测三角网',Greens:'道路绿化',SurveyObjects:'草坡测量场景',Avenue:'中轴与广场',Stairs:'田径场楼梯',Market:'东门集市',SouthGate:'南门与中轴入口',Details:'街景细节',Parks:'山地步道',Sports:'球场及体育设施',Roads:'道路',PathLights:'沿线路灯'};
 function attach(mesh,owner,part){
   if(!containers.has(owner)){
     const group=new T.Group();

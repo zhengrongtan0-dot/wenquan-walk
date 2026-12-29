@@ -35,7 +35,7 @@ if '--arcpy' in sys.argv:
     assert len(names)==len(layers)==27
     assert report['05_游览点_估放']['features']==54
     assert report['20_模型全景机位_估放']['features']==84
-    assert report['21_路名牌_估放']['features']==5
+    assert report['21_路名牌_估放']['features']==17
     assert report['10_补充建筑_估放']['features']==17
     assert report['13_楼宇用途_推定']['features']==75
     assert sum(v['features'] for n,v in report.items() if n[:2] in ['14','15','16'])==218

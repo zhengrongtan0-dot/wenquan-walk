@@ -1,3 +1,4 @@
+import {nameplates} from './road-plan.js'
 import {libraryFootprint} from './library.js'
 import {shadedRelief,walkProfile,graphProfile} from './map-relief.js'
 import {boundary,clamp,pi,TAU} from './engine.js'
@@ -197,10 +198,10 @@ export function mapSystem(E,directory,nav){
    for(let [x,z,t] of [[-205,-352,'学生公寓'],[502,-371,'北苑'],[279,-280,'田径场'],[114,186,'教学区'],[222,104,'立行广场'],[734,180,'家属区'],[-452,239,'春晖山'],[-290,343,'春晖农场'],[245,-22,'食堂旁草地'],[489,249,'桃李山'],[116,535,'南门'],[267,440,'文科楼群'],[791,-141,'东门'],[-544,-131,'西区']])if(!uses||Math.hypot(x-all[selected].plan.x,z-all[selected].plan.z)>93/zoom)note(x,z,t);
    if(!uses||all[selected].building!==7)note(0,-46,'黄文弼图书馆',21,'#85481b');
    if(zoom>1.46&&!uses){
-     for(let [x,z,t] of [[0,307,'校训石'],[116,366,'行政楼'],[-93,166,'三教'],[70,165,'二教'],[119,283,'一教'],[-155,-24,'四教'],[-12,-204,'山坡弯道'],[317,-16,'博雅餐厅'],[98,-186,'篮球场'],[326,305,'排球场'],[325,355,'足球场'],[409,11,'校医院'],[149,-7,'实测草坡'],[396,-143,'商业街']])note(x,z,t,19,'#764b30')
+     for(let [x,z,t] of [[0,349,'校训石'],[116,366,'行政楼'],[-93,166,'三教'],[70,165,'二教'],[119,283,'一教'],[-155,-24,'四教'],[-12,-204,'山坡弯道'],[317,-16,'博雅餐厅'],[98,-186,'篮球场'],[326,305,'排球场'],[325,355,'足球场'],[409,11,'校医院'],[149,-7,'实测草坡'],[396,-143,'商业街']])note(x,z,t,19,'#764b30')
    }
    if(zoom>2.03){
-     for(const [name,x,z] of places.streetSigns)note(x,z-9,name,17.2,'#285462');
+     for(const [name,x,z,,,major] of nameplates)if(major||zoom>5.5)note(x,z-5,name,17.2,'#245484');
      if(!uses)for(const [name,x,z] of [['善思亭',154,93],['致远亭',174,-59],['若水溪',187,129],['生科实验楼',-74,-131],['西区大台阶',-522,-301],['六、七餐厅',-493,-225]])note(x,z,name,19.5,'#336341');
    }
    if(relief&&samples.length){
