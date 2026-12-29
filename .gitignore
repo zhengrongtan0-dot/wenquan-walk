@@ -22,6 +22,7 @@ Thumbs.db
 
 # The original .blend may contain local paths. Only publish its reviewed copy.
 /三维模型/*
+!/三维模型/README.md
 !/三维模型/奶蛙游新师_公开版.blend
 !/三维模型/温泉校区.glb
 !/三维模型/奶蛙.glb
