@@ -5,27 +5,54 @@ import {groundBase} from './land.js'
 // A coarse, local roof-height mask is shared by the surface shader and the particle simulation.
 // The game can keep snow on rooftops while characters walk in dry rooms underneath.
 export function roofAtlas(E){
- const n=2048,c=document.createElement('canvas');c.width=c.height=n;
- const g=c.getContext('2d',{willReadFrequently:true});
- g.fillStyle='black';g.fillRect(0,0,n,n);g.translate(n*.5,n*.5);
- for(let p of E.plans){
-   const pts=p.points,x=p.x,z=p.z,ang=p.yaw||0;
-   const upper=groundBase(x,z)+(p.modelHeight??(p.name==='善思亭'?4.3:3.5));
-   const value=Math.max(1,Math.min(255,Math.floor(2*(upper+28-2.2))));
-   g.fillStyle='rgb('+value+',0,0)';
-   if(pts){
-     g.beginPath();for(let [x,z] of pts)g.lineTo(x,z);g.closePath();g.fill()
-   }else if(p.w&&p.d){
-     g.save();g.translate(x,z);g.rotate(-ang);g.fillRect(-p.w*.5,-p.d*.5,p.w,p.d);g.restore()
+ const n=2048,by=new Uint8Array(n*n)
+ // Store heights directly. An antialiased canvas blends the roof with the
+ // empty value (-28 m) along a diagonal, which lets rain through a corner.
+ // Fill the interior by scanline, then cover each cell cut by a roof edge.
+ function cover(pts,h){
+   const val=Math.max(1,Math.min(255,Math.floor(2*(h+28))))
+   const write=(z,x0,x1)=>{
+      if(z<-n/2||z>=n/2)return
+      let lo=Math.max(-n/2,Math.floor(x0)),hi=Math.min(n/2-1,Math.floor(x1))
+      const row=(z+n/2)*n+n/2
+      for(let x=lo;x<=hi;x++)by[row+x]=Math.max(by[row+x],val)
+   }
+   const edges=pts.map(([x,z],j)=>{
+     const [u,v]=pts[(j+1)%pts.length]
+     return z<=v?[x,z,u,v]:[u,v,x,z]
+   })
+   const start=Math.max(-n/2,Math.floor(Math.min(...edges.map(e=>e[1]))))
+   const end=Math.min(n/2,Math.ceil(Math.max(...edges.map(e=>e[3]))))
+   for(let z=start;z<end;z++){
+      const cuts=[]
+      for(const [x,a,u,b] of edges){
+         if(b<=z||a>=z+1||a===b)continue
+         const k=(u-x)/(b-a)
+         const x0=x+(Math.max(z,a)-a)*k,x1=x+(Math.min(z+1,b)-a)*k
+         // Avoid filling the neighbouring pixel at exact integer boundaries.
+         write(z,Math.min(x0,x1)+1e-7,Math.max(x0,x1)-1e-7)
+         if(z+.5>=a&&z+.5<b)cuts.push(x+(z+.5-a)*k)
+      }
+      cuts.sort((a,b)=>a-b)
+      for(let i=1;i<cuts.length;i+=2)write(z,cuts[i-1],cuts[i]-1e-7)
    }
  }
- // Shallow individual canopies on the second teaching building and the timber pavilion.
- function surfacePatch(x,z,w,d,h){
-    g.fillStyle='rgb('+Math.floor((h+28)*2)+',0,0)';g.fillRect(x-w*.5,z-d*.5,w,d)
+ function rect(x,z,w,d,yaw,h){
+    const c=Math.cos(yaw),s=Math.sin(yaw)
+    cover([[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+(c*u*w+s*v*d)/2,z+(c*v*d-s*u*w)/2]),h)
  }
- surfacePatch(154,93.02,9.06,9.06,4.09);
- const values=g.getImageData(0,0,n,n).data,by=new Uint8Array(n*n);
- for(let i=0;i<by.length;i++)by[i]=values[i*4];
+ for(const p of E.plans){
+   const h=groundBase(p.x,p.z)+(p.modelHeight??(p.name==='善思亭'?4.3:3.5))-2.2
+   if(p.points?.length>=3)cover(p.points,h)
+   else if(p.w&&p.d)rect(p.x,p.z,p.w,p.d,p.yaw||0,h)
+ }
+ rect(154,93.02,9.06,9.06,0,4.09)
+ // Porticos project beyond the digitised perimeter.
+ for(const p of E.entries){
+   if(p.id!==79&&p.id!==7)continue
+   const clinic=p.id===79,d=clinic?1.5:1.84
+   rect(p.x+d*Math.sin(p.yaw),p.z+d*Math.cos(p.yaw),clinic?10.41:44.77,clinic?3.287:4.18,p.yaw,p.y+(clinic?4.08:6.61))
+ }
  const mask=new T.DataTexture(by,n,n,T.RedFormat,T.UnsignedByteType);
  mask.needsUpdate=true;
  const height=(x,z)=>x< -1024||x>=1024||z< -1024||z>=1024?-28:by[(Math.floor(z)+1024)*n+Math.floor(x)+1024]*.5-28;

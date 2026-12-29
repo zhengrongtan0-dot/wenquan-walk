@@ -1,3 +1,4 @@
+import {timberRails} from './slope-detail.js'
 import * as T from 'three'
 import {sideHeight} from './dining-plan.js'
 import {clinicHeight} from './arts-plan.js'
@@ -132,24 +133,26 @@ export function addTerrain(E,M){
 }
 export function stepsToTrack(E,M){
    const angle=stairAngle,{x,start,end,width}=stair;
-   // Eight flights, consistent with the surveyed relief. The reference shows
-   // open grass shoulders either side of broad pale granite slabs.
+   // Treads, warmer edging and the railing seen in the field survey photos.
    const pos=(u,v)=>at(x+u,v)
    function fixed(u,v,y,w,h,d,color,q=0){
       const [xx,zz]=pos(u,v)
       E.shape('box',xx,y-groundBase(xx,zz),zz,w,h,d,color,angle,0,0,q)
    }
    function step(v,depth,y,landing){
-     const top=landing?0xbeb5a8:0xcbc4b9
-     fixed(0,v,y-.616,width+.281,1.224,depth+.013,landing?0xa49b91:0x988373)
+     const top=landing?0xc18b61:0xcc976e
+     fixed(0,v,y-.616,width+.281,1.224,depth+.013,landing?0x995831:0x90522d)
      fixed(0,v,y-.033,width+.315,.066,depth+.022,top)
+     const [x,z]=pos(0,v)
+     const a=E.anchored(x,z,angle,y)
+     a.panel(0,.002,0,width-.086,depth+.011,0,M.wood,2.5,Math.max(1,Math.round(depth/.17))/28,true,1,0xfff4e1,0,(Math.floor(v*4)%26)/28)
      if(!landing){
-       fixed(0,v+depth*.5-.059,y+.002,width-.326,.007,.052,0x928576,1)
-       fixed(0,v+depth*.5-.117,y+.002,width-.326,.007,.018,0x92887f,2)
+       fixed(0,v+depth*.5-.059,y+.005,width-.326,.007,.052,0x926547,1)
+       fixed(0,v+depth*.5-.117,y+.002,width-.326,.007,.018,0x7e5941,2)
      }
      for(let i=-2;i<=2;i++)fixed(i*width/6,v,y+.002,.011,.006,depth-.003,0x8e837b,1)
      if(landing)for(let i=-1;i<=1;i++)fixed(0,v+i*depth/4,y+.002,width-.279,.006,.012,0x8e837b,1)
-     for(let side of [-1,1])fixed(side*(width*.5+.043),v,y-.068,.239,.249,depth+.008,0xada290,1)
+     for(let side of [-1,1])fixed(side*(width*.5+.043),v,y-.068,.239,.249,depth+.008,0xa76c41,1)
    }
    const approach=drops[0].v-start+1
    step(start-1+approach/2,approach,0,true)
@@ -162,5 +165,6 @@ export function stepsToTrack(E,M){
        for(let k=-46;k<=46;k++)fixed(k*.086,middle,H+.006,.048,.009,.174,0x443f3a,2)
      }
    }
+   timberRails(E)
    E.roads.push([...at(x,start),...at(x,end),width,'steps'])
 }

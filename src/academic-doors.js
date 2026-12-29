@@ -1,49 +1,32 @@
-// The two laboratory buildings share a ceremonial front on the intermediate
-// landing. All elements sit in the door's frame. Keep a clear 4.6 m opening.
+// The laboratory buildings and Duxue share a ceremonial front on their
+// respective terraces. All elements sit in the door's frame. Keep a clear 4.6 m opening.
 import {pi} from './engine.js'
+import {landingArch} from './landing-arch.js'
 import {raisedLetters} from './raised-letters.js'
-const both=[-1,1],wall=0xe2c9a4,sand=0xeec276,pale=0xf3dabc,
+const both=[-1,1],wall=0xe2c9a4,pale=0xf3dabc,
       cocoa=0x815347,dark=0x313a39,brass=0xc69750
-function skyArch(a,c,r,y,z,length,depth,q){
- const count=40
- for(let k=0;k<count;k++){
-   let th=(k+.5)*pi/count
-   a.shape('box',r*Math.cos(th),y+r*Math.sin(th),z,length,r*pi/count+.027,depth,
-     k%5===2&&q===1?0xe6b363:c,0,0,th,q)
- }
- for(let s of both)a.box(s*r,(y+4.62)*.5,z,length,y-4.59,depth,c,0,q)
-}
 export function platformDoor(E,M,door,id,h,name){
  const {a}=door
- const spring=14.279
  a.box(0,12.795,.815,13.64,16.62,1.774,wall)
  a.block(0,.818,13.715,1.74,16.697,4.445)
- a.box(0,12.418,1.712,10.778,15.522,.15,sand)
- a.panel(0,12.172,1.801,10.248,15.13,0,M.arch)
+ landingArch(E,a)
  for(let s of both){
     const x=s*6.497
     a.box(x,10.476,1.429,2.069,20.977,3.024,0xe2c19b)
     a.box(x,2.128,1.489,2.142,4.256,3.084,0x9c806e)
     a.block(x,1.423,2.145,3.131,21.294)
     a.box(x,4.256,1.382,2.356,.186,3.472,pale)
-    a.box(x,11.824,2.955,.843,12.88,.111,0x5a5149)
-    a.panel(x,11.816,3.021,.606,12.616,0,M.facade('atrium'),.182,.92)
-    for(let k of [-1,1])a.box(x+k*.272,20.082,2.994,.132,.885,.151,cocoa,0,1)
-    for(let i=0;i<5;i++)a.box(x,6.252+2.695*i,3.039,.71,.078,.118,0xbb996d,0,1)
+    for(let k of [-1,1]){
+       a.box(x+k*.347,19.272,2.945,.349,.913,.064,0x947152)
+       a.box(x+k*.347,19.299,2.984,.238,.812,.065,0x343d3d)
+       a.box(x+k*.347,18.866,3.007,.355,.058,.217,pale,0,1)
+    }
     for(let t of [.26,.51,3.58])a.box(x,t,3.052,2.128,.042,.065,0x766052,0,2)
     a.box(s*4.669,2.259,1.323,.564,4.446,2.68,0xd4af83)
     a.block(s*4.669,1.323,.562,2.68,4.446)
     a.box(4.339*s,1.537,2.55,.094,2.815,.17,brass,0,1)
     for(let i=0;i<4;i++)a.shape('disk',s*(.75+1.355*i),4.006,2.11,.141,.046,.141,0xfff1bd,0,0,0,1,'glow')
  }
- skyArch(a,0xf2ce84,5.231,spring,2.043,.628,.817,0)
- skyArch(a,0xf4dda8,5.634,spring,2.393,.162,.358,1)
- skyArch(a,0xb67f44,4.866,spring,2.077,.127,.341,1)
- for(let x=-3;x<=3;x++){
-   const u=x*1.167,H=spring+Math.sqrt(4.835**2-u*u)
-   a.box(u,(H+5.09)/2,1.938,.097,H-5.09,.142,dark,0,1)
- }
- for(let i=0;i<4;i++)a.box(0,7.372+i*2.374,1.96,9.63,.138,.157,dark,0,1)
  for(let [y,w,z,depth,tone] of [[h-.596,15.686,1.063,1.101,cocoa],[h+.043,15.98,1.096,.192,pale],[h+.278,15.48,.788,.266,0xa5927f]]){
     a.box(0,y,z,w,depth,4.54,tone)
  }

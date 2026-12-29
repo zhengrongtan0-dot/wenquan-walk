@@ -51,6 +51,9 @@ for(let z=-310;z<=54;z+=2)for(let x=42;x<359;x+=2){
    if((x>215||z< -106||x<80)&&((z+310)%4||(x-42)%4))continue;
    grid(x,z)
 }
+// Keep long faces of the eastern verge out of the flat lawn.
+for(let z=-30;z<=12;z+=2)for(let x of [217.5,219,220.5,221])grid(x,z)
+for(let x=216;x<=276;x+=2)for(let z of [3,4])grid(x,z)
 for(let z=18;z<=178;z+=2)for(let x=110;x<=210;x+=2)grid(x,z)
 for(let z=-96;z<=114;z+=3)for(let x=345;x<=481;x+=3)grid(x,z)
 for(let z=-55;z<45;z+=1)for(let x=90;x<131;x+=1)grid(x,z)

@@ -1,3 +1,4 @@
+import {sapling} from './slope-detail.js'
 import {at,local,stair,data} from './survey-frame.js'
 import {groundBase,measured} from './land.js'
 import {gap} from './parks.js'
@@ -45,22 +46,14 @@ export function photoDetails(E,M,G,A,terrain){
    let [x,z]=at(u,v);
    if(!measured(x,z)||gap(u,v,-15,95,23,123)<4.5||Math.hypot(u-44,v-139)<4.25||planted()<.19)continue;
    let h=3.68+planted()*2.82;
-   shape('post',x,h*.325,z,.102,h*.65,.102,0x684b3a);
-   shape('post',x,.527,z,.111,1.05,.111,0xe2dbbd,0,0,0,1);
-   shape('leaf',x,h*.76,z,h*.26,h*.36,h*.25,planted()<.46?0x628b39:0x84a83c);
-   for(let k=0;k<4;k++){
-      let d=(k+planted()*.73)*1.57,r=.48+planted()*.36,dx=r*Math.sin(d),dz=r*Math.cos(d);
-      shape('bud',x+dx,h*(.62+.1*planted()),z+dz,h*.22,h*.23,h*.231,k===0?0xa3bc49:0x739744,d,0,0,1);
-      line(x,h*.38,z,x+dx,h*.62,z+dz,.059,0x745b40,1)
-   }
-   block(x,z,.234,.234,h*.55,0,0,'tree');E.trees.push([x,z,h*.281,0x63923b])
+   sapling(E,x,z,h,planted)
  }
  for(let q=0;q<1680;q++){
    const [x,z]=at(-14+planted()*83,81+planted()*85);
    if(!measured(x,z))continue;
    const h=.081+planted()*.188;
-   shape('cone',x,h*.39,z,.089,h,.106,planted()>.61?0x739840:0xafb464,planted()*6,.43,-.27,2);
-   if(planted()<.086)shape('bud',x,h,z,.052,.043,.052,0xffea89,0,0,0,2)
+   shape('grassTips',x,-.018,z,.153,h,.146,planted()>.61?0x8c9a47:0xb2ad62,planted()*6,0,0,2,'grassTips');
+   if(planted()<.086)shape('bloom',x,h,z,.052,.043,.052,0xffea89,0,0,0,2)
  }
  for(let [x,z] of [at(19.8,120.6),at(44,139)]){
    const a=area(x,z,.74);

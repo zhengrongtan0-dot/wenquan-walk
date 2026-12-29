@@ -57,14 +57,15 @@ try{
  await page.fill('#lookup','S114');assert.equal(await page.locator('#list button').count(),1)
  await page.click('#warp');assert.match((await state()).zone,/公共门厅/)
  await key('r')
- const grass=await page.evaluate(()=>{
+ // Check the walking surface relative to the independently measured low point.
+ const grass=await page.evaluate(y=>{
    const {E,nav}=audit
    let drift=0,blocked=0,n=0
    for(let x=221;x<=269;x+=1)for(let z=-48;z<=3;z+=1){
-      n++;let h=E.level(x,z);drift=Math.max(drift,Math.abs(h+6.345));blocked+=+!!E.contact(x,z,.45,1.6,h)
+      n++;let h=E.level(x,z);drift=Math.max(drift,Math.abs(h-y));blocked+=+!!E.contact(x,z,.45,1.6,h)
    }
    return {drift,blocked,n,cross:nav.lineClear(218,-20,272,-20)&&nav.lineClear(245,-54,245,7)}
- })
+ },data.low-data.zero+.055)
  results.lawn=grass;assert.ok(grass.drift<.001);assert.equal(grass.blocked,0);assert.equal(grass.cross,true)
  await page.evaluate(()=>{audit.warp(10);let {tx,tz}=audit.stops[10];audit.life.reset();audit.place(tx,tz+1.06,0)})
  await page.waitForFunction(()=>audit.state.canKick,null,{timeout:4000});await key('Space');

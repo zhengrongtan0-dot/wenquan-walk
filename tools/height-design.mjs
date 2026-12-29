@@ -272,6 +272,9 @@ export function height(x,z){
    width=mix(width,Math.min(width,Math.max(4.55,u-stair.x-4.91+d)),north)
    width=mix(width,7.9,smooth(z,-12,-52)*smooth(x,192,166))
    width=mix(width,8.35,smooth(x,141,121)*south)
+   // Complete the blend before the flat recreation lawn. At the eastern
+   // tip of the survey, the verge narrows to about 18.5 metres.
+   if(x>194)width=Math.min(width,Math.max(15,219-x+d))
    const t=clamp(d/width),e=.16
    const ratio=t<e?t*t/(2*e):t>1-e?1-e-(1-t)**2/(2*e):t-e*.5
    model=mix(h,model,ratio/(1-e))

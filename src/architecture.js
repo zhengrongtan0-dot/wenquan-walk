@@ -1,7 +1,8 @@
+import {libraryFront} from './library-front.js'
 import {towerNorth} from './north-halls.js'
 import {fanLibrary,libraryLantern} from './library.js'
 import {southGate} from './entrance.js'
-import {headerArch,windowTrim,roofAir} from './facade-trim.js'
+import {headerArch,roofAir} from './facade-trim.js'
 import * as T from 'three'
 import {roomFixtures} from './interiors.js'
 import {pi,TAU,rand,pick} from './engine.js'
@@ -140,65 +141,11 @@ export function architecture(E,M,G){
    }
  }
  function library(){
-   const H=0;
    let a=E.anchored(0,-17);plans.push({name:'黄文弼图书馆',x:0,z:-17,w:44,d:34,yaw:0,kind:'library',color:mapColor.library});
    shell(a,'黄文弼图书馆',44,34,47.2,'tower','library',0,-17,0,0);
    fanLibrary(E,M,G)
-   for(let s of [-1,1]){
-     a.box(s*20.36,25.42,17.42,3.83,44.27,1.77,0xead2af);
-     a.box(s*18.34,25,17.5,.41,43.29,1.72,0x846448);
-     a.box(s*17.92,25,17.19,.65,42.08,1.16,0x323d44);
-     a.box(s*21,25,-17.23,2.14,46.35,1.35,trim);
-     a.box(s*22.2,24.54,11.81,1.91,42.9,2.6,0xecd4b4);
-     a.box(s*21.85,24.35,-8,2.14,42.8,2.4,trim);
-     a.box(s*22.14,24,2.4,.57,43.81,1.67,glass);
-     a.box(s*16,2.48,18.13,10,4.92,2.48,base);
-     for(let j=0;j<2;j++){
-        let x=s*(10+j*5.36);
-        a.box(x,2.72,18.38,4.73,5.23,1.94,base);a.panel(x,2.41,19.375,4.58,4.91,0,M.arch);
-        a.block(x,18.36,5.36,2.18,5.12)
-     }
-     for(let j=0;j<4;j++){
-       let x=s*(6.17+j*5.39);a.box(x,2.64,19.54,1.13,5.26,1.41,0xf7dfbd);
-       a.box(x,.46,19.54,1.4,.88,1.62,0xaa8b6d);a.box(x,5.06,19.54,1.49,.47,1.66,trim);
-       a.block(x,19.54,1.24,1.55,5.32)
-     }
-     a.block(s*20,18.4,4,2.6,5.12);
-     a.box(s*17.773,25.08,17.285,.855,37.62,.451,0x354650);
-     a.panel(s*17.757,24.082,17.536,1.137,35.39,0,M.facade('atrium'),.25,2.25);
-     a.box(s*18.38,25.94,18.148,.26,38.66,.868,0x976f4e);
-     a.box(s*22.025,24.13,7.278,1.381,36.76,6.513,0xceac85);
-     a.panel(s*22.75,23.45,7.33,5.83,33.84,s*pi/2,M.facade('tower'),.5,2.25);
-     a.box(s*22.437,29.32,-3.376,1,32.311,1.68,0xb8997c);
-     for(let j=0;j<5;j++){
-       let u=23.82+j*4.62;
-       a.box(s*u,6.11,11.549,.947,12.24,1.29,0xecd9bd);
-       a.box(s*u,1.09,11.64,1.11,2.18,1.43,0xb69982);
-       a.block(s*u,11.49,1.05,1.32,12.24);
-       if(j<4)a.panel(s*(u+2.31),6.244,11.698,3.857,9.552,0,M.facade('atrium'),.25,.75)
-     }
-     a.box(s*33.22,12.1,11.686,24.15,1.06,1.54,0xe3cbae);
-     a.box(s*33.22,13.1,11.643,24.23,.51,1.62,0x8f6356)
-   }
-   a.box(0,5.67,18.84,46,1.22,4.65,0xe9cba0);
-   a.box(0,6.36,18.96,46.41,.29,4.83,trim);a.block(0,18.87,46.41,4.89,1.64,4.94);
-   a.sign('黄 文 弼 图 书 馆',0,5.77,21.235,14.9,1.55,0,'#773c28',null,{script:true});
-   a.panel(0,23.76,17.056,35.68,35.34,0,M.facade('tower'),2.25,2.25);
-   windowTrim(a.sub(0,17.057),35.68,6.09,35.34,9,9,'tower',true,(x,y)=>Math.abs(x)<3.597&&y>39);
-   for(let k of [-1,1]){
-     roofAir(a,k*12,9.65,48.32,3);
-
-     for(let row=0;row<4;row++){
-        const b=a.sub(k*(6.17+5.39*row),19.54);
-        for(let side of [-1,1])b.box(side*.44,2.72,.718,.091,3.547,.031,0xd3b895,0,2);
-        b.box(0,4.694,0,1.22,.177,1.57,0xb28e64,0,1);
-        b.box(0,1.021,0,1.326,.123,1.566,0xf2d9af,0,1);
-        b.box(0,4.948,-1.64,.928,.17,.57,0xffdda1,0,1,'glow')
-     }
-   }
-   a.box(0,44.1,17.758,36.4,.412,1.27,0x715443);
-   a.box(0,43.829,17.266,35.74,.278,.856,0x2b404f);
-   a.box(0,45.86,17.52,44,3.64,1.99,0xf3dcbb);
+   libraryFront(E,M,a)
+   for(let k of [-1,1])roofAir(a,k*12,9.65,48.32,3)
    a.box(0,47.75,0,44.85,.33,36.92,0xe7d5bb);
    a.box(0,48,0,45.31,.22,37.43,0x997650);
    a.box(0,48.13,0,44.43,.23,36.55,0xa59a8d);
@@ -218,10 +165,6 @@ export function architecture(E,M,G){
    }
    libraryLantern(E,M,a)
    towerNorth(E,M,a)
-   a.panel(0,42.62,17.553,36,2.94,0,M.facade('atrium'),2.5,.25);
-   a.box(0,42.63,18.38,7.19,7.17,1.52,trim);
-   a.panel(0,42.63,19.213,5.68,5.89,0,M.facade('atrium'),.51,.51);
-   a.box(0,39.09,18.36,7.56,.34,2.21,0xefdbc3);
    // This doorway is on the upper court. The two long stairs occur beyond the open paving.
    for(let s of [-1,1])G.lamp(s*20.17,5.62,true)
  }

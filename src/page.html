@@ -32,9 +32,9 @@
  <div id="match" hidden></div>
  <button id="surveyToggle" hidden><i data-icon="map"></i>查看实测草坡 <kbd>I</kbd></button>
  <div id="surveyPanel" hidden>
-   <div><strong>实测草坡</strong><button class="surveyClose" id="surveyClose" aria-label="关闭三角网">×</button></div>
+   <div><strong>实测草坡</strong><button id="surveyFold" aria-expanded="false" aria-controls="surveyPlot">看坡面图</button><button class="surveyClose" id="surveyClose" aria-label="关闭三角网">×</button></div>
    <small>106 个测点 · 195 个三角面</small>
-   <canvas id="surveyPlot" title="点击三角网，选择最近的测点" aria-label="点选实测点"></canvas>
+   <canvas id="surveyPlot" title="橙色表示模型长梯，点击三角网可选择最近的测点" aria-label="实测三角网与模型长梯位置，点击选择测点"></canvas>
    <div class="heightBar"></div><div class="heightScale"><span>877.421</span><span>890.211 m</span></div>
    <b id="surveyElev"></b><small id="surveyFace"></small>
    <small><span id="surveyMode">最近测点</span>　<span id="surveyPoint"></span></small>

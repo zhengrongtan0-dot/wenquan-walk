@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {data,nodes,at,stair} from './survey-frame.js'
+import {data,nodes,stair,stepAt,drops} from './survey-frame.js'
 import {measured} from './land.js'
 // Heights displayed here always come from original TIN Z values or barycentric interpolation of a source triangle.
 export function surveyView(scene,E,goTo){
@@ -29,12 +29,34 @@ export function surveyView(scene,E,goTo){
  const sphere=new T.Mesh(new T.SphereGeometry(.176,16,10),new T.MeshBasicMaterial({color:0xffdf56}));root.add(sphere)
  const cn=el('surveyPlot'),ctx=cn.getContext('2d'),cache=document.createElement('canvas');cn.width=cache.width=446;cn.height=cache.height=252;
  const pen=cache.getContext('2d');
- const X=x=>98+(x-101)*2.45,Y=z=>8+(z+61)*2.45
+ // Use one scale for both axes and for the modelled stair. Its small
+ // offset from the broken TIN edge stays visible on the map.
+ const scale=2,X=x=>96+(x-90)*scale,Y=z=>10+(z+82)*scale
+ const onPlot=(p)=>[X(p[0]),Y(p[1])]
  function plot(){
-    pen.fillStyle='#45665a';pen.font='bold 20px "Microsoft YaHei"';
-    pen.fillText('高',48,157);pen.fillText('低',377,73);
-    pen.strokeStyle='#436752';pen.lineWidth=4;
-    pen.beginPath();pen.moveTo(25,190);pen.lineTo(74,190);pen.stroke();pen.font='17px Arial';pen.fillText('20 m',27,211);
+    const text=(s,x,y,c='#305646',size=19)=>{
+       pen.fillStyle=c;pen.font='bold '+size+'px "Microsoft YaHei"';pen.fillText(s,x,y)
+    }
+    pen.save()
+    const a=onPlot(stepAt(stair.x,stair.start)),b=onPlot(stepAt(stair.x,stair.end))
+    pen.translate(...a);pen.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]))
+    const w=stair.width*scale,len=(stair.end-stair.start)*scale
+    pen.fillStyle='#ffedcc';pen.strokeStyle='#985124';pen.lineWidth=2.2
+    pen.fillRect(0,-w/2,len,w);pen.strokeRect(0,-w/2,len,w)
+    for(let d of drops){
+       pen.fillStyle='#be783a';pen.fillRect((d.v-stair.start)*scale,-w/2,d.landing?1.45:.86,w)
+    }
+    pen.restore()
+    text('长梯（模型）',16,27,'#904615',18)
+    text('上口',39,79);text('坡脚',261,26)
+    pen.strokeStyle='#436752';pen.lineWidth=3
+    pen.beginPath();pen.moveTo(36,194);pen.lineTo(36,202);pen.lineTo(36+20*scale,202);pen.lineTo(36+20*scale,194);pen.stroke()
+    text('20 m',34,225)
+    text('北',395,47)
+    pen.beginPath();pen.moveTo(404,57);pen.lineTo(395,87);pen.lineTo(404,81);pen.lineTo(413,87);pen.closePath();pen.fill()
+    text('高',103,166);text('低',340,89)
+    pen.fillStyle='#13473a';pen.beginPath();pen.arc(348,215,7.5,0,2*Math.PI);pen.fill()
+    text('位置',364,222)
     for(let tri of data.tri){
        const a=tri.map(i=>nodes[i]),v=tri.reduce((s,i)=>s+nodes[i][1],0)/3;
        let u=Math.max(0,Math.min(3.9999,(1+v/(data.zero-data.low))*4)),k=Math.floor(u);
@@ -47,6 +69,12 @@ export function surveyView(scene,E,goTo){
  }
  plot()
  let active=false,last=0,chosen=-1,closest=0;
+ const fold=el('surveyFold')
+ fold.onclick=()=>{
+   const open=card.classList.toggle('plotOpen')
+   fold.setAttribute('aria-expanded',String(open))
+   fold.textContent=open?'收起图':'看坡面图'
+ }
  const select=el('surveySelect');
  const codes=nodes.map((p,i)=>[p[3],i]).sort((a,b)=>a[0]-b[0]);
  for(let [id,i] of codes)select.add(new Option('08TP '+String(id).padStart(3,'0'),i));
@@ -93,7 +121,7 @@ export function surveyView(scene,E,goTo){
       ctx.beginPath();ctx.arc(X(x),Y(z),r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=outline;ctx.lineWidth=w;ctx.stroke()
    }
    dot(x,z,chosen<0?8:13,'#ff6a2e','#fff5da',3);
-   if(v)dot(p.x,p.z,8.5,'#13473a','#fff',3.15)
+   if(X(p.x)>9&&X(p.x)<437&&Y(p.z)>9&&Y(p.z)<243)dot(p.x,p.z,8.5,'#13473a','#fff',3.15)
  }
  return {get active(){return active},update,show}
 }

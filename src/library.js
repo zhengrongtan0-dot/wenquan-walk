@@ -122,11 +122,4 @@ export function libraryLantern(E,M,a){
    for(let i=1;i<4;i++)glass.box(s*1.316*i,49.931-.244*i,0,.109,.115,29.846,0x76a4ac)
  }
  glass.box(0,49.934,0,.241,.173,29.945,0xc1d0cc)
- for(let s of [-1,1]){
-    let b=a.sub(s*20.36,18.314)
-    dressed(E,b,0,25.43,0,3.803,44.23,0xf3ddbd,'ashlar',0)
-    b.box(-1.82*s,25.502,.063,.16,43.62,.197,0xcdb598)
-    b.box(1.86*s,25.488,.082,.192,43.67,.244,0xf0dcba)
- }
- dressed(E,a,0,45.86,18.523,44.064,3.624,0xf6e1bf,'ashlar',0)
 }
