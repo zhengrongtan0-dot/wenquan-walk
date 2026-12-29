@@ -1,0 +1,175 @@
+{
+  "项目": "奶蛙游新师 · 温泉校区",
+  "校验范围": "Edge 无头浏览器及触屏尺寸模拟、离线正式版、独立构建、Blender 重开、ArcGIS Pro 的 ArcPy 重开和搬移。范围限本机和本次交付版本。",
+  "正式游戏_SHA256": "8034597b82b37a936f5376aaf4190c3d1086253cd22d25557bbf6bcb652d8698",
+  "正式版与两个源码构建及解压副本一致": true,
+  "本地场景测试": 24,
+  "独立目录场景测试": 24,
+  "通过的测试": [
+    "gallery-test",
+    "landings-test",
+    "courtyard-test",
+    "terrain-test",
+    "geometry-check",
+    "routes-test",
+    "auto-walk",
+    "directory-test",
+    "vista-test",
+    "sky-test",
+    "day-test",
+    "test",
+    "inspect",
+    "slope-views",
+    "survey",
+    "overlooks",
+    "precipitation",
+    "roof-test",
+    "walkers-test",
+    "postcard-test",
+    "audio-test",
+    "sky-detail-test",
+    "blend-test",
+    "lawn-test"
+  ],
+  "离线运行": {
+    "loaded": 8911,
+    "scene": "奶蛙游新师 · 温泉校区",
+    "views": 64,
+    "files": [],
+    "errors": [],
+    "frame": true,
+    "season": "冬 19:13"
+  },
+  "场景": {
+    "pathCount": 2809,
+    "treeCount": 3001,
+    "doorCount": 75,
+    "shapeCount": 75
+  },
+  "自动漫游": {
+    "visited": 53,
+    "finished": true,
+    "stalls": [],
+    "remaining": [],
+    "travel": 8179.843534892208,
+    "time": 1383.3118999999938
+  },
+  "附注": "travel 为场景路径长度，单位米。time 为模拟时间，单位秒。路线和相对标高不可用作工程量测。",
+  "实习草坡复核": {
+    "n": 106,
+    "bad": [],
+    "offset": 0,
+    "maxOffset": 0,
+    "heightCheck": 106
+  },
+  "全景落点尝试数": 128,
+  "屋顶遮挡检查数": 152,
+  "Blender重开": {
+    "buildings": 58,
+    "supplements": 17,
+    "measuredFaces": 195,
+    "vertices": 106,
+    "sceneDrift": 0.0,
+    "unpackedImages": [],
+    "cameras": 75,
+    "clips": {
+      "奶蛙": [
+        "Dance",
+        "Idle",
+        "Jump",
+        "Kick",
+        "Run",
+        "Walk",
+        "Wave"
+      ],
+      "奶鼠": [
+        "Dance",
+        "Idle",
+        "Jump",
+        "Kick",
+        "Run",
+        "Walk",
+        "Wave"
+      ],
+      "奶蛋": [
+        "Dance",
+        "Idle",
+        "Jump",
+        "Kick",
+        "Run",
+        "Walk",
+        "Wave"
+      ]
+    }
+  },
+  "ArcGIS重开": {
+    "maps": {
+      "01　温泉校区 · 建筑与游览点": 24,
+      "05　校园地形与建筑 · 相对高度": 3,
+      "03　二教后门与立行广场": 20,
+      "02　图书馆东侧 · 测量实习草坡": 11,
+      "04　西区新楼与餐厅": 14
+    },
+    "layers": 27,
+    "panels": [
+      [
+        "01  校区建筑与场地",
+        8000
+      ],
+      [
+        "02  测量实习草坡",
+        740
+      ],
+      [
+        "03  二教后门与立行广场",
+        1040
+      ],
+      [
+        "04  西区新楼与餐厅",
+        1550
+      ]
+    ],
+    "model": {
+      "建筑外壳 · 75 个编号": [
+        300,
+        80931,
+        75
+      ],
+      "道路、场地与构筑物": [
+        26,
+        143533,
+        12
+      ],
+      "地面 · 场景相对高": [
+        22,
+        134728,
+        2
+      ]
+    },
+    "startup": [
+      -531718.0,
+      1691035.0,
+      13000.0
+    ]
+  },
+  "ArcGIS提示": "本机缺少代码页 936 转换表，复查图层名、中文属性、要素数量和图面通过。",
+  "机位对照页": {
+    "图片": 96,
+    "机位": 6,
+    "每处环境": 16,
+    "窗口尺寸": 6
+  },
+  "短片": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 30,
+    "frames": 4316,
+    "duration": 143.86666666666667,
+    "issues": []
+  },
+  "压缩包文件数": {
+    "奶蛙游新师_工程源码.zip": 157,
+    "奶蛙游新师_随身版.zip": 3,
+    "温泉校区_GIS交接.zip": 233
+  }
+}

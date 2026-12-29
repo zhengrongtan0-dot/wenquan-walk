@@ -1,0 +1,5 @@
+# Preserve file bytes across checkouts for reproducible SHA-256 verification.
+* -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+三维模型/温泉校区.glb filter=lfs diff=lfs merge=lfs -text

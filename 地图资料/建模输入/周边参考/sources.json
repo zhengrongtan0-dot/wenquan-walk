@@ -1,0 +1,40 @@
+{
+  "collected":"2026-12-29",
+  "S2_2026":[
+    {
+      "item":"S2C_45TWJ_20261123_0_L2A",
+      "date":"2026-11-23T05:16:31.939000Z",
+      "asset":"https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/T/WJ/2026/11/S2C_45TWJ_20261123_0_L2A/TCI.tif",
+      "gsd":10,
+      "file":"S2C-45TWJ-20261123.tif",
+      "license":"Contains modified Copernicus Sentinel data 2026"
+    },
+    {
+      "item":"S2C_45TWJ_20261031_0_L2A",
+      "date":"2026-10-31T05:06:33.357000Z",
+      "asset":"https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/T/WJ/2026/10/S2C_45TWJ_20261031_0_L2A/TCI.tif",
+      "gsd":10,
+      "file":"S2C-45TWJ-20261031.tif",
+      "license":"Contains modified Copernicus Sentinel data 2026"
+    }
+  ],
+  "S2":{
+    "item":"S2C_45TWJ_20250929_0_L2A",
+    "date":"2025-09-29T05:16:48.263000Z",
+    "asset":"https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/T/WJ/2025/9/S2C_45TWJ_20250929_0_L2A/TCI.tif",
+    "gsd":10,
+    "license":"Contains modified Copernicus Sentinel data 2025"
+  },
+  "GLO30":{
+    "asset":"https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N43_00_E087_00_DEM/Copernicus_DSM_COG_10_N43_00_E087_00_DEM.tif",
+    "license":"https://registry.opendata.aws/copernicus-dem/"
+  },
+  "OSM":"https://api.openstreetmap.org/api/0.6/map.json?bbox=87.6815,43.785,87.726,43.8185",
+  "hashes":{
+    "GLO30-N43E087.tif":"33f54b8501477cd377c6cd50d6888cecaa34c18fb6f2c16414c5087c52dd7fae",
+    "osm-public.json":"d5f96890243100c0868f9c11039f33de325d2750691db7e0c3aa2e85ce0af471",
+    "S2C-45TWJ-20261031.tif":"2aba1395d7d582c2288c956c5e5651ea31f144fed114d81aaa0e0e0c2c6dc05c",
+    "S2C-45TWJ-20261123.tif":"601e55b3f0feb8d66a93c19e85b9a389e7073319a3607366ba785516e9abbf0f",
+    "S2C-45TWJ.tif":"b134cfacadc157a4395b66f9326559a4c03cf55590351da6f55c0fb000d2c8e8"
+  }
+}

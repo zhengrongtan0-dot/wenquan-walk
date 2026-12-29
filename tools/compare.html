@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>温泉校区的四季 · 奶蛙游新师</title>
+<style>
+:root{--bg:#f8f6ed;--teal:#114c43;--ink:#163f38;--quiet:#527167;--light:#e6ece0;--line:#cdd6c7;--paper:#fffef8;--accent:#edba43;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,select{cursor:pointer;font:inherit;color:inherit;appearance:none;border:0;outline-offset:4px;background:none;padding:0;min-width:0}button:focus-visible,select:focus-visible,.frame:focus-visible{outline:3px solid #ca8827}button,select{-webkit-tap-highlight-color:transparent}
+button:hover{color:#007762}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.full{width:min(94%,1530px);margin:auto;padding:0 0 14px}
+header,header>div,.actions,.counter,.controls,.bar,.mediafoot,.foot{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:22px 0}h1,h2,p{margin:0}h1{font-size:clamp(20px,1.6vw,26px);letter-spacing:.04em}header span{display:block}
+.emblem{display:grid;grid-template-columns:1fr 1fr;gap:3px;rotate:-9deg;margin:1px 5px}
+.emblem b{width:13px;height:13px;border-radius:70% 70% 10% 70%;background:#f49880}.emblem b:nth-child(2){background:#68aa87;rotate:90deg}.emblem b:nth-child(3){background:#edb237;rotate:-90deg}.emblem b:nth-child(4){background:#91bddd;rotate:180deg}
+.badge{color:var(--quiet);font-weight:600;font-size:14px;margin-left:4px;border-left:1px solid var(--line);padding-left:15px}
+.actions button,.controls button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;min-height:40px;border-radius:32px;border:1px solid var(--line);padding:0 15px}
+.actions button:hover,.controls button:hover,.quick button:hover{background:#e5ecdc}
+.actions .strong{color:var(--paper);background:var(--teal);border-color:var(--teal)}
+.actions .strong:hover{color:white;background:#1b6a5e}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(276px,22vw,346px);gap:clamp(18px,2vw,32px);align-items:start}
+.side{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:17px;align-self:stretch;padding:18px clamp(14px,1.45vw,25px);border-radius:20px;background:var(--paper);border:1px solid #d7ded0}
+.counter{font-size:12px;font-weight:bold;color:#516e62;letter-spacing:.07em;justify-content:space-between}
+#stationCode{background:#e6ede1;padding:4px 9px;border-radius:8px;color:var(--teal);letter-spacing:.015em}
+h2{font-size:clamp(25px,2.15vw,35px);margin:9px 0 8px;line-height:1.2;letter-spacing:.025em}
+.note{color:var(--quiet);font-size:14px;line-height:1.7}
+.bar{justify-content:space-between;font-size:13px;font-weight:700;gap:4px;margin-bottom:9px}
+.swap{display:flex;align-items:center;gap:5px;color:#206356;font-size:13px}
+.pick{padding-top:14px;border-top:1px solid var(--line)}
+.custom{display:grid;gap:8px}.custom label{border:1px solid var(--line);border-radius:10px;position:relative;display:grid;grid-template-columns:33px minmax(0,1fr);align-items:center;background:#fbfbf4}
+.custom label:after{content:"";width:6px;height:6px;border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg);position:absolute;right:14px;top:14px;pointer-events:none}
+.custom select{width:100%;padding:9px 22px 9px 3px;min-height:40px;line-height:1.3;font-size:14px;font-weight:600}
+.custom i{font-style:normal;color:#4c685d;font-size:12px;text-align:center}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.quick button{font-size:13px;font-weight:600;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fafbf4}
+.quick button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.media{grid-column:1;grid-row:1;min-width:0}
+.frame{aspect-ratio:16/9;position:relative;isolation:isolate;border-radius:20px;background:#b7c5ac;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;--amt:54%}
+.frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;pointer-events:none}
+#lhs{clip-path:inset(0 calc(100% - var(--amt)) 0 0)}
+.rule{position:absolute;inset:0 auto 0 var(--amt);transform:translateX(-50%);background:#fffdf7;width:3px;box-shadow:0 0 5px #14302350;pointer-events:none}
+.grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:49px;height:49px;background:var(--paper);box-shadow:0 2px 14px #00271a44;display:grid;place-items:center;color:var(--teal)}
+.grip svg{width:29px;height:29px;stroke-width:2.2}
+.frame:active .grip{background:#f7c965}
+.flag{position:absolute;top:15px;left:15px;border:1px solid #ffffff55;background:#0a312fd9;font-size:14px;padding:8px 15px;border-radius:26px;color:#fff;pointer-events:none;font-weight:600;font-variant-numeric:tabular-nums}
+.flag.right{left:auto;right:15px}
+.mediafoot{justify-content:space-between;padding-top:10px;gap:7px}
+.mediafoot>span{font-size:13px;color:var(--quiet)}
+.controls{gap:6px}.controls button{padding:0 12px;min-height:34px;font-size:13px}
+.controls svg{width:15px;height:15px}
+#play[aria-pressed=true]{background:var(--light)}
+#scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.15vw,19px);margin:20px 0 17px}
+#scenes button{font-size:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;font-weight:600;border-radius:10px}
+#scenes img{display:block;width:100%;background:var(--line);border-radius:11px;aspect-ratio:16/7.6;object-fit:cover;outline-offset:2px;transition:filter .2s}
+#scenes button[aria-pressed=true] img{outline:3px solid var(--teal)}
+#scenes button:hover img{filter:saturate(1.15) brightness(.94)}
+#scenes span{display:flex;gap:9px;align-items:center}
+#scenes small{font:600 12px/1.4 system-ui;color:#4f7065}
+.foot{justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;color:var(--quiet);font-size:12px;line-height:1.55}
+details{color:var(--quiet);font-size:12px;line-height:1.65}summary{cursor:pointer}details p{max-width:75ch;margin:6px 0}a{color:var(--teal)}
+@media(min-width:1100px) and (min-height:860px){.side{justify-content:space-evenly;padding-block:23px}.quick button{min-height:44px}.custom select{min-height:44px}.custom label:after{top:16px}}
+@media(max-width:1099px){.side{padding-block:13px;gap:12px}.bar{margin-bottom:6px}.quick button{min-height:35px}.note{font-size:13px}.mediafoot>span{font-size:12px}.pick{padding-top:10px}}
+@media(max-width:975px){
+ .badge{display:none}main{display:flex;flex-direction:column;gap:14px}.media,.side{width:100%}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:16px;gap:14px}
+ .intro{grid-column:1/-1}h2{font-size:23px;margin:5px 0}.pick{border:0;padding:0}
+ #scenes{margin-top:18px}#scenes span{font-size:13px;gap:4px}
+}
+@media(max-width:690px){
+ header{padding:15px 0}.emblem{margin:0 1px}.emblem b{width:10px;height:10px}.emblem{gap:2px}
+ header>div,.actions{gap:6px}h1{font-size:18px}.actions button{min-height:34px;font-size:12px;padding:0 9px;gap:4px}
+ .actions svg{width:15px;height:15px}.flag{top:7px;left:7px;font-size:11px;padding:5px 8px}.flag.right{right:7px}
+ .frame{border-radius:13px}.rule{width:2px}.grip{width:34px;height:34px}.grip svg{width:22px;height:22px}
+ .controls button{font-size:12px;padding:0 8px;gap:4px;min-height:30px}
+ .mediafoot{padding-top:7px}.mediafoot>span{font-size:11px}
+ .desktop{display:none}.side{grid-template-columns:1fr;padding:12px;gap:10px;border-radius:15px}
+ .intro{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}.intro h2{grid-row:1;grid-column:1;margin:0;font-size:20px}
+ .intro .counter{grid-row:1;grid-column:2;justify-content:flex-end;font-size:11px}
+ .intro .note{grid-row:2;grid-column:1/-1;font-size:12px;line-height:1.55}
+ .quick{grid-template-columns:repeat(3,1fr);gap:6px}.quick button{font-size:12px;border-radius:8px;min-height:34px}
+ .custom{grid-template-columns:1fr 1fr;gap:7px}.custom select{font-size:12px;padding-right:16px}
+ .custom label{grid-template-columns:24px 1fr}.custom label:after{right:9px}
+ .bar{font-size:12px}.bar .swap{font-size:12px}#scenes{grid-template-columns:repeat(3,1fr);gap:12px 10px}
+ #scenes button{gap:5px}#scenes small{display:none}#scenes span{font-size:12px}#scenes img{border-radius:7px;aspect-ratio:16/8.5}
+ .foot{display:block;font-size:11px}.foot details{margin-top:6px}
+}
+@media(max-width:375px){.actions button{padding:0 7px}.actions svg,.emblem,#idx{display:none}.custom i{display:none}.custom label{display:block}.custom select{padding-left:7px}.controls svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="full">
+<header>
+<div><div class="emblem" aria-hidden="true"><b></b><b></b><b></b><b></b></div><h1>温泉校区的四季</h1><span class="badge">奶蛙游新师　/　模型取景</span></div>
+<div class="actions"><button id="expand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>全屏</span></button><button id="save" class="strong"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>存图</button></div>
+</header>
+<main>
+<div class="media">
+<div class="frame" id="frame" role="slider" aria-label="拖动两幅场景的分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+<img id="rhs" alt=""><img id="lhs" alt="">
+<span class="flag" id="leftLabel"></span><span class="flag right" id="rightLabel"></span>
+<div class="rule"><span class="grip"><svg viewBox="0 0 32 32"><path d="M11 10l-6 6 6 6m10-12 6 6-6 6"/></svg></span></div>
+</div>
+<div class="mediafoot"><span>左右拖动分界线<span class="desktop">，比较同一机位的景色</span></span><div class="controls"><button id="reset">居中</button><button id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>自动对照</span></button></div></div>
+</div>
+<aside class="side">
+<div class="intro"><div class="counter"><span id="idx">01 / 06</span><span id="stationCode"></span></div><h2 id="point"></h2><p class="note" id="note"></p></div>
+<div class="pick"><div class="bar">选一组景色</div><div class="quick" id="pairs"></div></div>
+<div class="pick"><div class="bar">自选画面<button class="swap" id="swap"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>左右互换</button></div><div class="custom"><label><i>左</i><select id="l" aria-label="左侧景色"></select></label><label><i>右</i><select id="r" aria-label="右侧景色"></select></label></div></div>
+</aside>
+</main>
+<nav id="scenes" aria-label="六个取景点"></nav>
+<footer class="foot"><span>新疆师范大学温泉校区　/　三维游览模型　·　北京时间，模拟天气</span>
+<details><summary>取景与署名</summary><p>画面由《奶蛙游新师》在固定机位渲染。游戏内按 O 调整季节、时间和天气，按 Z 选景。此离线相册可以单独浏览。</p><p>外围道路与轮廓 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>，ODbL 1.0。Contains modified Copernicus Sentinel data 2025, 2026. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details>
+</footer>
+</div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

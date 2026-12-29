@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:ESRI::102025" } },
+"xy_coordinate_resolution": 3.76026e-09,
+"z_coordinate_resolution": 0.0001,
+"features": [
+{"type":"Feature","id":1,"properties":{},"geometry":{"type":"Point","coordinates":[-531578.616207264,1690715.86574793]}},
+{"type":"Feature","id":2,"properties":{},"geometry":{"type":"Point","coordinates":[-531982.528888451,1690758.207205461]}},
+{"type":"Feature","id":3,"properties":{},"geometry":{"type":"Point","coordinates":[-531329.395052142,1691415.581774263]}},
+{"type":"Feature","id":4,"properties":{},"geometry":{"type":"Point","coordinates":[-531779.109477831,1691227.903415985]}},
+{"type":"Feature","id":10,"properties":{},"geometry":{"type":"Point","coordinates":[-531644.989567466,1691482.69773094]}},
+{"type":"Feature","id":11,"properties":{},"geometry":{"type":"Point","coordinates":[-531216.42112435,1691708.551432619]}}
+]
+}

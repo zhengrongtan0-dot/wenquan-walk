@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "奶茶店",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:ESRI::102025" } },
+"features": [
+{"type":"Feature","id":0,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531516.220877736457624,1691262.602938864845783]}},
+{"type":"Feature","id":1,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531780.974514888832346,1691201.986775962403044]}}
+]
+}

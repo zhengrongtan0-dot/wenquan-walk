@@ -1,0 +1,46 @@
+{
+  "dataset": "CreateTin",
+  "pointSource": "Export_Output",
+  "spatialReference": "独立坐标，未定义空间参考。按米使用，垂直基准未知。",
+  "sourceNodes": 106,
+  "validFaces": 195,
+  "boundaryNodes": 15,
+  "sourceXYZMin": [
+    -14.84490966796875,
+    80.6060791015625,
+    877.4210205078125
+  ],
+  "sourceXYZMax": [
+    68.87310791015625,
+    167.96112060546875,
+    890.2109985351562
+  ],
+  "relativeHeight": 12.78997802734375,
+  "planArea": 5511.536080878228,
+  "surfaceArea": 5593.415714148807,
+  "maxSourceXYDifference": 3.860288688804089e-05,
+  "maxSourceZDifference": 3.0273437459982233e-05,
+  "arcgisFaceMatchCount": 195,
+  "sourceFacesPreserved": true,
+  "medianFaceSlopeDeg": 9.49335737959679,
+  "maxFaceSlopeDeg": 76.16186011032255,
+  "placement": "沿原线要素 54 主段定向。用户确认图书馆往田径场为下坡，实测草坡在楼梯右侧。原始点未提供全校控制点，刚性平移和旋转为估放，水平及竖向都不缩放。",
+  "origin": [
+    151.0,
+    -18.0
+  ],
+  "referenceXY": [
+    27.0,
+    124.0
+  ],
+  "positiveX": [
+    0.2801434303110576,
+    0.9599581545325575
+  ],
+  "positiveY": [
+    0.9599581545325575,
+    -0.2801434303110576
+  ],
+  "gameZero": 890.2109985351562,
+  "equation": "[x,z]=origin+(X-27)*positiveX+(Y-124)*positiveY, y=Z-gameZero"
+}

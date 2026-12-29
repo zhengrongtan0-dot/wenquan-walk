@@ -1,0 +1,19 @@
+{
+"type": "FeatureCollection",
+"name": "羽毛球场",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:ESRI::102025" } },
+"features": [
+{"type":"Feature","id":0,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531344.717550182132982,1691022.182833046652377]}},
+{"type":"Feature","id":1,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531338.843788434634916,1691024.405337491538376]}},
+{"type":"Feature","id":2,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531332.652526052086614,1691028.374095428967848]}},
+{"type":"Feature","id":3,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531327.731266209622845,1691030.596599874086678]}},
+{"type":"Feature","id":4,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531321.063752874615602,1691016.626571933971718]}},
+{"type":"Feature","id":5,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531326.778764304588549,1691013.29281526664272]}},
+{"type":"Feature","id":6,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531332.811276369611733,1691009.641557964030653]}},
+{"type":"Feature","id":7,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531337.732536212191917,1691006.149050978943706]}},
+{"type":"Feature","id":8,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531331.700024147168733,1690991.385271451435983]}},
+{"type":"Feature","id":9,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531325.350011447095312,1690994.719028118997812]}},
+{"type":"Feature","id":10,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531320.746252239565365,1690997.576533833984286]}},
+{"type":"Feature","id":11,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531314.554989857133478,1691000.27528923144564]}}
+]
+}

@@ -1,0 +1,21 @@
+{
+"type": "FeatureCollection",
+"name": "排球场",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:ESRI::102025" } },
+"features": [
+{"type":"Feature","id":0,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531396.840571097913198,1691106.126473162788898]}},
+{"type":"Feature","id":1,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531382.44720897777006,1691115.757325757760555]}},
+{"type":"Feature","id":2,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531369.006348762777634,1691123.165673907846212]}},
+{"type":"Feature","id":3,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531394.512233107932843,1691098.612291467608884]}},
+{"type":"Feature","id":4,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531378.954701992799528,1691106.54980734270066]}},
+{"type":"Feature","id":5,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531364.878840507706627,1691115.439825122710317]}},
+{"type":"Feature","id":6,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531390.067224217928015,1691089.40477305254899]}},
+{"type":"Feature","id":7,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531375.35636146273464,1691097.871456652646884]}},
+{"type":"Feature","id":8,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531361.809667702647857,1691106.338140252744779]}},
+{"type":"Feature","id":9,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531386.892217867891304,1691080.938089452683926]}},
+{"type":"Feature","id":10,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531372.816356382798404,1691089.828107232693583]}},
+{"type":"Feature","id":11,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531357.682159447693266,1691098.823958557797596]}},
+{"type":"Feature","id":12,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531669.009170988108963,1691463.111839905148372]}},
+{"type":"Feature","id":13,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531663.717493738047779,1691451.205566092627123]}}
+]
+}

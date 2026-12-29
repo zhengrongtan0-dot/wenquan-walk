@@ -1,0 +1,43 @@
+# Local dependencies, captures and independent builds
+.work/
+node_modules/
+__pycache__/
+*.py[cod]
+*.blend[0-9]
+*.blend@
+*.lock
+*.log
+*.tmp
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+.DS_Store
+
+# Track the ready-to-play bundle and the portable, sanitized GIS archive.
+*.zip
+!/奶蛙游新师_随身版.zip
+/文件校验.sha256
+
+# The original .blend may contain local paths. Only publish its reviewed copy.
+/三维模型/*
+!/三维模型/奶蛙游新师_公开版.blend
+!/三维模型/温泉校区.glb
+!/三维模型/奶蛙.glb
+!/三维模型/奶鼠.glb
+!/三维模型/奶蛋.glb
+!/三维模型/角色三视图与动作.html
+
+# Keep working geodatabases, logs and machine-specific projects local.
+/地图资料/*
+!/地图资料/*.md
+!/地图资料/*.csv
+!/地图资料/*.json
+!/地图资料/温泉校区对照.gpkg
+!/地图资料/温泉校区图册.pdf
+!/地图资料/校内地面_模型相对高.tif
+!/地图资料/校内地面_模型相对高.tif.ovr
+!/地图资料/温泉校区_GIS公开版.zip
+!/地图资料/实测草坡/
+!/地图资料/建模输入/

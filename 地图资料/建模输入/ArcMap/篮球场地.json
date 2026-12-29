@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "篮球场地",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:ESRI::102025" } },
+"features": [
+{"type":"Feature","id":0,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531717.149831680580974,1691476.73154073767364]}},
+{"type":"Feature","id":1,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531705.296474640490487,1691446.568980412557721]}},
+{"type":"Feature","id":2,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531693.23145051044412,1691417.041421357309446]}},
+{"type":"Feature","id":3,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531680.637258655391634,1691387.937196482205763]}},
+{"type":"Feature","id":4,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531706.778144270530902,1691408.574737757444382]}},
+{"type":"Feature","id":5,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531721.700674115563743,1691401.166389607358724]}},
+{"type":"Feature","id":6,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531718.843168400577269,1691437.573129087453708]}},
+{"type":"Feature","id":7,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531732.919029885553755,1691430.270614482462406]}},
+{"type":"Feature","id":8,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531731.3315267105354,1691468.264857137575746]}},
+{"type":"Feature","id":9,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531745.513221740606241,1691458.739838087465614]}},
+{"type":"Feature","id":10,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531758.530747775686905,1691451.543157027335837]}}
+]
+}

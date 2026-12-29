@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14564b"><title>奶蛙游新师 · 温泉校区</title>
+<style>/*STYLE*/</style></head>
+<body>
+<main id="stage" aria-label="温泉校区三维漫游"><canvas id="scene" tabindex="0"></canvas></main>
+<section id="hud" hidden>
+ <div class="top left">
+  <button id="place" data-tip="校园地图  M"><i data-icon="school"></i><span><small>新疆师范大学 · 温泉校区</small><strong id="location">图书馆广场</strong></span></button>
+  <button id="album" data-tip="打开游园手册  M"><i data-icon="stamp"></i><span>游园印章</span><b id="count">0 / 53</b></button>
+ </div>
+ <div class="top right">
+  <button id="time" class="round" aria-controls="skyPanel" data-tip="季节、时间与天气  O"><i data-icon="sun"></i><span>夏 10:45</span></button>
+  <button id="view" class="round" data-tip="切换视角  V"><i data-icon="eye"></i></button>
+  <button id="vrOpen" class="round" data-tip="模型全景  K"><i data-icon="sphere"></i><span>全景</span></button>
+  <button id="photo" class="round" data-tip="拍照模式  P"><i data-icon="camera"></i></button>
+  <button id="sound" class="round" data-tip="打开音效  B"><i data-icon="mute"></i></button>
+  <button id="full" class="round" data-tip="全屏  F"><i data-icon="full"></i></button>
+  <button id="help" class="round" data-tip="操作说明  H"><i data-icon="help"></i></button>
+ </div>
+ <div class="bottom left" id="miniholder">
+  <button id="mini" aria-label="打开校园地图"><canvas></canvas><span><i data-icon="map"></i>地图 <b>M</b></span></button>
+ </div>
+ <div id="keybar"><span><kbd>WASD</kbd>移动</span><span><i data-icon="mouse"></i>拖动视角</span><span><kbd>Shift</kbd>跑</span><span><kbd>空格</kbd>跳</span><span><kbd>J</kbd>漫游</span><button id="quickFrames" title="看图选景"><kbd>Z</kbd>选景</button><button id="quickSky" aria-controls="skyPanel" title="季节、时间和天气"><kbd>O</kbd>环境</button><span><kbd>G</kbd>动作</span></div>
+ <div class="bottom right" id="team">
+   <button class="round" id="together" data-tip="切换独行与结伴  C"><i data-icon="team"></i></button>
+   <div id="portraits"></div>
+ </div>
+ <div id="status" hidden></div>
+ <button id="route" hidden title="结束导航"><i data-icon="arrow"></i><span></span><b>×</b></button>
+ <div id="match" hidden></div>
+ <button id="surveyToggle" hidden><i data-icon="map"></i>查看实测草坡 <kbd>I</kbd></button>
+ <div id="surveyPanel" hidden>
+   <div><strong>实测草坡</strong><button class="surveyClose" id="surveyClose" aria-label="关闭三角网">×</button></div>
+   <small>106 个测点 · 195 个三角面</small>
+   <canvas id="surveyPlot" title="点击三角网，选择最近的测点" aria-label="点选实测点"></canvas>
+   <div class="heightBar"></div><div class="heightScale"><span>877.421</span><span>890.211 m</span></div>
+   <b id="surveyElev"></b><small id="surveyFace"></small>
+   <small><span id="surveyMode">最近测点</span>　<span id="surveyPoint"></span></small>
+   <div id="surveyPick"><select id="surveySelect" aria-label="按实测点号查询"><option value="-1">跟随角色</option></select><button id="surveyGo" title="走到选定测点的位置">到点位</button></div>
+   <small id="surveyXY"></small>
+   <div class="obsBtns"><button id="surveyStair">到楼梯口</button><button id="surveyAerial">俯看地形</button></div>
+   <small class="surveyNote">独立坐标 · 在校园内的位置为估放</small>
+ </div>
+ <div id="touch">
+   <div id="stick"><span></span></div>
+   <div id="actions">
+    <button id="run" data-action="run">跑</button><button id="jump" data-action="jump">跳</button><button id="emote" data-action="emote">挥手</button>
+   </div>
+ </div>
+</section>
+<section id="shoot" hidden>
+ <button class="round" id="shootTime" aria-label="环境设置" aria-controls="skyPanel"><i data-icon="sun"></i></button>
+ <button id="postcard" title="保存这个视角的春日、夏雨、秋暮和冬雪合照  X"><span aria-hidden="true"></span>四季同框</button>
+ <div id="vrbar" hidden>
+  <div class="stationTop">
+   <button id="vrPrev" aria-label="上一处全景">‹</button>
+   <div class="stationName"><small id="vrCount">模型全景</small><select id="vrList" aria-label="选择全景位置"></select></div>
+   <button id="vrNext" aria-label="下一处全景">›</button>
+  </div>
+  <div class="stationZoom"><button id="vrIn" aria-label="放大">＋</button><button id="vrReset" aria-label="恢复初始构图"><i data-icon="sphere"></i></button><button id="vrOut" aria-label="缩小">−</button></div>
+  <div class="stationBottom">
+   <button id="vrGrid" title="看图选景  Z" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg>看图选景</button>
+   <div><button id="vrWalk">到这里</button><a id="vrSource" target="_blank" rel="noopener noreferrer" href="https://vr.om.cn/view/543119" title="联网打开中琅视华的原全景，在原站选择相应地点">原实拍 ↗</a><button id="vrSave">保存照片</button><button id="vrExit">退出</button></div>
+  </div>
+ </div>
+ <div class="finder"></div><div id="viewLabel" hidden></div><div class="shootbar"><button id="face"><i data-icon="team"></i>看镜头</button><button id="pose">换动作</button><button id="panorama" title="依次切换三个山上取景角度  L">山上取景</button><button id="capture"><i data-icon="camera"></i>保存照片</button><button id="finish">退出</button></div>
+</section>
+<dialog id="frames" aria-labelledby="framesTitle">
+ <header><h2 id="framesTitle">看图选景</h2><span id="frameTotal" aria-live="polite"></span>
+ <input id="frameLookup" type="search" placeholder="搜索地点或机位号" aria-label="搜索地点或机位号" maxlength="32">
+ <button id="closeFrames" aria-label="关闭选景"><i data-icon="close"></i></button></header>
+ <nav id="frameFilters" aria-label="机位分类"></nav>
+ <div id="frameGrid"><p id="frameEmpty" hidden>没找到这个地点，可以试试「二教」「五餐」或「钟楼」。</p></div>
+ <footer><label><input type="checkbox" id="framePin">沿用当前季节、时间和天气</label><span>缩略图为各机位的默认景色</span></footer>
+</dialog>
+<aside id="skyPanel" aria-label="校园环境" hidden>
+  <div class="skyHeading"><strong>校园环境</strong><button id="skyReset">恢复默认</button><button id="skyClose" aria-label="关闭环境设置"><i data-icon="close"></i></button></div>
+  <div class="skyRow" id="skySeasons"></div>
+  <div id="skyClock"><div><strong id="skyNow">10:45</strong><small id="skySeasonLabel"></small></div>
+    <svg viewBox="0 0 312 65" aria-hidden="true">
+      <path d="M0 35H312" stroke="#fffc" stroke-dasharray="2 5" stroke-width="1"/>
+      <path id="solarPath" stroke="#fff2ba" stroke-width="1.4"/>
+      <g id="solarOrb"><circle r="10" fill="#ffefbb39" stroke="none"/><circle r="5" fill="#ffcd55" stroke="#fffee4"/></g>
+    </svg>
+    <input type="range" min="0" max="1439" value="645" step="1" id="hourSlider" aria-label="北京时间">
+    <small id="skyRange"></small>
+  </div>
+  <div class="skyRow" id="skyTimes"></div>
+  <details id="skyDate">
+    <summary><span>日照日期</span><span id="solarDate"></span></summary>
+    <div id="dateTools">
+      <label>精确时间<input type="time" id="minuteInput" aria-label="精确北京时间" step="60"></label>
+      <label>1 月<input type="range" min="1" max="365" value="176" id="daySlider" aria-label="日照日期">12 月</label>
+      <div><button id="firstSnow">10 月 24 日 · 初雪</button><button id="blueHour">11 月 10 日 · 下课</button></div>
+      <div class="dateNote">只调日照，植被随季节变化<button id="resetDay">用代表日</button></div>
+    </div>
+  </details>
+  <label id="clockRate">时间流速<select id="skySpeed">
+    <option value="0">固定时刻</option><option value="1">正常</option><option value="12">12 倍</option>
+    <option value="60">60 倍</option><option value="240">240 倍 · 6 分钟一天</option>
+  </select></label>
+  <label id="cycleRow"><span>自动轮换<small id="cycleLeft"></small></span><select id="skyCycle" aria-label="自动轮换">
+   <option value="0">关闭</option><option value="1">四季 · 每 60 秒</option><option value="2">天气 · 每 45 秒</option>
+   <option value="3">四季与天气</option>
+  </select></label>
+  <div class="skyRow" id="skyWeather"></div>
+  <label id="skyAmount"><span id="amountLabel">雨量</span><input type="range" min="16" max="100" step="1" id="intensity" aria-label="天气强度"></label>
+  <label id="snowLayer"><input type="checkbox" id="snowGround">保留积雪</label>
+  <label id="skyCarry" title="切换机位和落地时沿用当前季节、时间与天气"><input type="checkbox" id="skyPin">全景沿用当前环境</label>
+  <small class="timeNote">北京时间 · 按所选日期估算日照</small>
+</aside>
+<div id="toast" hidden role="status"></div><div id="burst"></div>
+<section class="modal" id="atlas" hidden>
+ <div class="window atlas">
+  <header><i data-icon="map"></i><div><h1>温泉校区</h1><small>游园手册　<span id="atlasCount"></span></small></div>
+  <button id="rearWalk" title="从齐学楼后门经致远亭旁的步道前往立行广场">二教后门</button><button id="tour" title="依次游览地图上的地点，按方向移动即可接管">自动漫游</button><button id="backhome">回到起点</button><button class="close round" aria-label="关闭地图"><i data-icon="close"></i></button></header>
+  <div class="mapbody"><div id="maparea"><div class="paperbox"><canvas id="paper"></canvas><div id="pins"></div></div>
+   <div id="mapSwitch"><button id="stampView" aria-pressed="true">游园印章</button><button id="useView" aria-pressed="false">楼宇用途</button></div>
+   <div id="maplegend" hidden></div>
+   <div id="compass" aria-label="北方"><svg viewBox="0 0 42 52"><text x="21" y="13">N</text><g transform="rotate(27.64,21,32)"><path fill="#fffceb" d="M21,14 L31,46 21,38 11,46 Z"/><path fill="#216556" d="M21,14 L21,38 11,46 Z"/><path fill="none" stroke="#185447" stroke-width="1.5" d="M21,14 L31,46 21,38 11,46 Z"/></g></svg></div>
+   <div id="reliefKey" hidden>图书馆广场地面为 0 m · 等高距 5 m<em></em><div><b>−13</b><b>0</b><b>+15</b><b>+35</b><b>+55 m</b></div></div>
+   <div id="maptools"><button id="relief" aria-pressed="false" title="查看地势和到选中地点的步行剖面">地势</button><button id="zout" aria-label="缩小地图" title="缩小地图">−</button><button id="zreset" title="显示校园全图">全图</button><button id="zin" aria-label="放大地图" title="放大地图">+</button></div>
+   <div id="credit">个人矢量图 · 游览示意　© OpenStreetMap contributors</div>
+  </div>
+  <div class="side">
+    <div id="searchRow"><input id="lookup" placeholder="查楼名、用途或模型编号" aria-label="查找楼宇" autocomplete="off"><button id="clearFilter" aria-label="清空搜索">×</button></div>
+    <div id="list"></div>
+    <section id="selected"><div><h2></h2><span></span><button id="vrJump" hidden><i data-icon="sphere"></i>全景</button></div><p></p>
+     <aside id="routeProfile" hidden><strong id="profileSummary"></strong><canvas id="profile" width="646" height="142" aria-label="步行路线高程剖面"></canvas><small>按模型步道估算 · 仅实测草坡内采用测点</small></aside>
+     <div class="go"><button id="lead"><i data-icon="arrow"></i>导航</button><button id="auto">自动走</button><button id="warp"><i data-icon="bolt"></i>传送</button></div>
+    </section>
+  </div></div>
+ </div>
+</section>
+<section class="modal" id="manual" hidden>
+ <div class="window manual"><header><i data-icon="school"></i><div><h1>奶蛙游新师</h1><small>新疆师范大学 · 温泉校区</small></div><button class="close round" aria-label="关闭说明"><i data-icon="close"></i></button></header>
+ <div class="readme">
+ <p>带奶鼠和奶蛋逛校园。走近地图上的 53 个地点就能盖章，进度保存在这台设备上。打开地图，切到“楼宇用途”，可按名称或编号查找 75 栋建筑中的 76 处室内空间。</p>
+ <div class="keys">
+  <p><kbd>W A S D</kbd>走动　<kbd>Shift</kbd>跑步</p><p><kbd>空格</kbd>跳跃或踢球</p>
+  <p>鼠标拖动转向　滚轮拉近拉远</p><p><kbd>← → ↑ ↓</kbd>调整镜头</p>
+  <p><kbd>1 2 3</kbd>切换主角</p><p><kbd>C</kbd>结伴或独行</p>
+  <p><kbd>G</kbd>挥手或跳舞</p><p><kbd>M</kbd>地图、导航、传送</p>
+  <p><kbd>V</kbd>跟随、第一人称、航拍</p><p>航拍时 <kbd>Q</kbd>降　<kbd>E</kbd>升</p>
+  <p><kbd>P</kbd>拍照　<kbd>Enter</kbd>保存</p><p><kbd>O</kbd>季节、时间、天气与流速</p>
+  <p><kbd>Y</kbd>换季　<kbd>T</kbd>换时段　<kbd>N</kbd>换天气</p><p><kbd>U</kbd>从二教后门走到立行广场</p>
+  <p><kbd>I</kbd>实测草坡与三角网</p><p><kbd>J</kbd>自动漫游</p>
+  <p><kbd>B</kbd>音效　<kbd>F</kbd>全屏</p><p><kbd>R</kbd>重回起点　<kbd>Esc</kbd>返回</p>
+ </div>
+ <p class="note">拍照时按 <kbd>X</kbd> 保存相同视角的四季合照。<kbd>Z</kbd> 看图选景，<kbd>K</kbd> 在 <span id="countVr">64</span> 处模型机位环视。点“原实拍”联网打开原站，点“到这里”落地游览。<kbd>L</kbd> 切换三处山上取景，按 Esc 返回。<kbd>J</kbd> 开始或暂停自动漫游，用 WASD 或摇杆接管。地图里选中地点后，可点“地势”查看沿途高差，也可以让角色自动走过去。环境设置可轮换季节和天气。楼宇开放局部门厅或典型房间。13 号楼南侧可从六餐走楼梯上七餐。到田径场靠近足球，面朝球门按空格射门。触屏用左侧摇杆移动，在画面空白处拖动转向。</p>
+ <div class="settings"><label for="quality">画质</label><select id="quality"><option value="auto">自动</option><option value="fine">精细</option><option value="fast">流畅</option></select><label class="pedestrian"><input type="checkbox" checked id="people">行人</label><button id="clear">清空印章</button><button class="close resume">继续游览</button></div>
+ <small class="footnote">根据个人矢量图、校园实拍与校方导览制作的非官方三维场景。建筑与道路有简化，室内和部分地形为近似复原，仅供虚拟游览。<br>校外道路与轮廓 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>，ODbL 1.0。高程与影像参考 Copernicus。</small>
+ <details class="credits"><summary>建模依据与数据署名</summary>
+ <p>把个人矢量化地图对到图书馆，用校园照片和<a href="https://vr.om.cn/view/543119" target="_blank" rel="noopener noreferrer">多点实拍全景</a>确定主要景物。西区新楼参考市规划公示、卫星影像和在校同学反馈。原景观湖按现状做成草地。13 号楼旁的餐厅附楼按照片暂估为一层。致远亭也可搜索“志远亭”。</p>
+ <p>106 个实测点和 195 个三角面只覆盖图书馆通往田径场的楼梯右侧。实测数据采用独立坐标，坡面按下行方向估放。其余台阶、楼高及周边轮廓为建模估计。季节取代表日，采用北京时间，天气为演示效果。</p>
+ <p>Contains modified Copernicus Sentinel data 2025, 2026.<br>Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+ <p>按 B 启用环境声。风、鸟、流水与雨声由 Sound 生成，脚步和互动音效由程序合成。</p>
+ <p>Three.js · MIT · © 2010–2025 Three.js Authors</p>
+ </details>
+ </div></div>
+</section>
+<section id="loader">
+ <div><div class="spinner"><span></span></div><h1>奶蛙游新师</h1><p id="loading">正在搭建温泉校区…</p><progress max="100" value="12"></progress></div>
+</section>
+<script>
+window.failCampus=function(e){let box=document.getElementById('loader');box.hidden=false;document.getElementById('loading').textContent='暂时无法进入校园。请用支持 WebGL 2 的新版 Edge 或 Chrome 打开，并开启图形加速。'+(e?.message||e);box.querySelector('progress').hidden=true}
+window.addEventListener('error',e=>{if(!document.getElementById('loader').hidden)window.failCampus(e)})
+</script>
+<script>/*GAME*/</script></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色三视图 · 奶蛙游新师</title>
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;--paper:#fffef6;--green:#134e43;--muted:#597369;--line:#d7dfd3;--milk:#f6f4e9;background:var(--milk);color:var(--green)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}h1,h2,p{margin:0}main{width:min(94%,1320px);margin:auto;padding:21px 0}
+header,.heading,.bars,.bar,.segments,.row,.player,.features,footer{display:flex;align-items:center;gap:10px}
+header,footer,.bars,.heading{justify-content:space-between}
+header{margin-bottom:15px}
+h1{font-size:22px;letter-spacing:.025em}h2{font-size:32px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{outline-offset:3px;border:1px solid var(--line);background:var(--paper);border-radius:25px;white-space:nowrap;padding:9px 16px;font-size:14px;font-weight:650}
+button:focus-visible,select:focus-visible,input:focus-visible,#stage:focus-visible{outline:3px solid #dd9417}
+button:hover{background:#e8efdc}
+button[aria-pressed=true],button.strong{background:var(--green);color:var(--paper);border-color:var(--green)}
+button[aria-pressed=true]:hover,button.strong:hover{background:#216556}
+#save svg{margin-right:6px;vertical-align:-3px}
+.sub{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+.chip{background:#ffdb78;color:#433919;padding:7px 13px;border-radius:20px;font-size:13px;font-weight:650}
+.card{padding:18px 22px 16px;background:var(--paper);border-radius:22px;border:1px solid var(--line)}
+.segments{gap:0;background:#e9eee2;padding:4px;border-radius:34px}
+.segments button{border:0;background:none;min-width:72px;padding:9px 19px}
+.segments button[aria-pressed=true]{background:#fffef9;color:var(--green);box-shadow:0 2px 7px #193b3021}
+.segments button:hover{color:#077562}
+#people button{min-width:76px}
+#people button[aria-pressed=true]{background:#fdd869;color:#423808}
+#routes{margin-left:auto}
+#body{margin:16px 0 14px;background:linear-gradient(170deg,#f8f8f0,#f6f5ec);border-radius:15px;overflow:hidden;border:1px solid #eaeade}
+.heading{padding:16px 23px 0}
+#height{font-size:14px;font-variant-numeric:tabular-nums;font-weight:700}
+#stage{position:relative;display:block;overflow:hidden;cursor:grab;height:clamp(310px,51vh,593px);outline-offset:-4px;touch-action:none;user-select:none}
+#stage:active{cursor:grabbing}
+#canvas{display:block;width:100%;height:100%}
+#message{position:absolute;inset:36% 5% auto;text-align:center;font-weight:650}
+#legend{position:relative;display:flex;justify-content:space-around;align-items:center;margin:-6px 0 17px;pointer-events:none;white-space:nowrap;text-align:center;font-size:14px;font-weight:650;letter-spacing:.08em}
+#legend span{display:inline-block;text-align:center;min-width:6em;color:#38574b}
+#legend i{display:block;margin:auto auto 6px;width:22px;height:2px;background:#ccac47}
+#legend span[hidden]{display:block!important;visibility:hidden}
+#clipBar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#clips{display:flex;flex-wrap:wrap;gap:6px}
+#clips button{padding:8px 17px}
+#reset{border:0;color:#46655b}
+#play{min-width:77px;display:flex;justify-content:center;align-items:center}
+.player{margin-top:13px;border-top:1px solid var(--line);padding:13px 0 1px}
+#cursor{min-width:30px;flex:1;accent-color:#125749}
+#values{font:600 13px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#speed{padding:6px 10px;font-size:13px;background:#eef1e7}
+footer{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+#hint{font-size:13px;color:#546f62}
+#badge{display:grid;grid-template-columns:1fr 1fr;gap:3px;rotate:-8deg;margin:1px 4px}
+#badge b{width:12px;height:12px;border-radius:70% 70% 10% 70%;background:#f49880}
+#badge b:nth-child(2){background:#68aa87;rotate:90deg}#badge b:nth-child(3){background:#edb237;rotate:-90deg}#badge b:nth-child(4){background:#91bddd;rotate:180deg}
+@media(min-width:1201px) and (max-height:820px){#stage{height:48vh}.card{padding:11px 17px}.player{padding-top:9px;margin-top:8px}.heading{padding-top:8px}#body{margin:9px 0}main{padding:13px 0}#legend{margin:-7px 0 10px}}
+@media(max-width:980px){#clips button{padding:8px 11px}#stage{height:min(52vh,51vw)}.card{padding:13px}#hint{font-size:12px}.segments button{padding:8px 14px;min-width:auto}}
+@media(max-width:730px){.sub{display:none}main{width:95%;padding:14px 0}#people button,.segments button{padding:8px 12px;font-size:13px;min-width:auto}#clips{gap:5px;display:grid;grid-template-columns:repeat(4,1fr);flex:1}#clipBar{gap:5px}#reset{font-size:12px;padding:8px}#clips button{font-size:13px;padding:8px 6px}#stage{height:49vw}.heading{padding:11px 13px 3px}h2{font-size:22px}#height{font-size:12px}.player{gap:6px}footer{align-items:flex-start}.credit{display:none}#legend{font-size:12px;margin:0 0 9px}#legend i{width:14px;margin-bottom:4px}#viewModes{max-width:100%}#stage.single{height:min(58vh,87vw)}}
+@media(max-width:560px){
+ h1{font-size:18px}.row{gap:6px}header{margin-bottom:10px}#save{padding:8px 10px;font-size:12px}.chip{font-size:11px;padding:6px 10px}#save svg{display:none}
+ .bars{flex-direction:column;gap:8px}.card{padding:9px;border-radius:15px}#people,#viewModes{width:100%;justify-content:center}#people button,#viewModes button{flex:1;padding:9px 2px}
+ #body{margin:10px 0}.heading{padding:11px 10px 5px}#legend{font-size:11px}#hint{font-size:12px}#stage{height:52vw}
+ #clips{grid-template-columns:repeat(4,1fr)}#clips button,#reset{font-size:12px}#reset{padding:7px 1px}#clipBar{gap:7px}
+ #play{min-width:53px;padding:9px 5px;font-size:12px}#speed{font-size:12px;padding:7px 3px}#values{font-size:11px}.player{margin-top:10px;padding-top:10px}h2{font-size:21px}
+}
+@media(max-width:350px){#badge{display:none}.chip{font-size:10px;padding:5px}#height{font-size:11px}#values{font-size:10px}.player{gap:3px}#clips button{font-size:11px;padding:7px 2px}}
+</style>
+</head>
+<body><main>
+<header><div class="row"><span id="badge" aria-hidden="true"><b></b><b></b><b></b><b></b></span><h1>奶蛙游新师</h1><span class="chip">角色模型</span></div>
+<div class="row"><span class="sub">3 个角色　/　21 个动作片段</span>
+<button id="save" class="strong"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存图片</button></div></header>
+<section class="card">
+<div class="bars"><nav class="segments" id="people" aria-label="选择角色"></nav><nav class="segments" id="viewModes" aria-label="观察方式"></nav></div>
+<div id="body">
+<div class="heading"><h2 id="name">奶蛙</h2><span id="height"></span></div>
+<div id="stage" tabindex="0" aria-label="角色三维视图，环视时可拖动旋转或滚轮缩放"><canvas id="canvas"></canvas><div id="message">正在读取三维角色…</div></div>
+<div id="legend"></div>
+</div>
+<div id="clipBar"><div id="clips" aria-label="选择动作"></div><button id="reset">恢复视角</button></div>
+<div class="player"><button id="play" class="strong" aria-label="播放或暂停">暂停</button><input type="range" min="0" max="1000" step="1" id="cursor" aria-label="动作进度" value="0"><output id="values">0.00 / 4.70 s</output>
+<select id="speed" aria-label="播放速度"><option value="0.25">0.25 倍</option><option value="0.5">0.5 倍</option><option value="1" selected>1 倍</option><option value="1.5">1.5 倍</option></select></div>
+</section>
+<footer><span id="hint">三视图使用正交相机。选中角色可转到环视。</span><span class="credit">温泉校区　/　游戏模型　·　单位为米</span></footer>
+</main><script>/*BOOT*/</script></body></html>

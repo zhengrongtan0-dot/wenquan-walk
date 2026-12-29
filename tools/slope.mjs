@@ -1,0 +1,104 @@
+import {at,local,stair,flight,interval,bounds,nodes,data} from '../src/survey-frame.js'
+import cdt2d from 'cdt2d'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const [x1,z1,x2,z2]=bounds
+import {westLocal,westFlights,W,worksZone} from '../src/west-frame.js'
+import {ring,edge,height,bg,outside,pads} from './height-design.mjs'
+import {plazaSteps as S,secondarySteps as T} from '../src/levels.js'
+const mix=(a,b,t)=>a+(b-a)*t;
+const pts=[],pos=[],constraints=[],placed=new Map()
+function pull(x,z,y){
+ const ix=Math.round(x*1e5)+'_'+Math.round(z*1e5)
+ if(placed.has(ix))return placed.get(ix);
+ const key=pts.length;pts.push([x,z]);placed.set(ix,key);
+ let p=[x,y??height(x,z),z];
+ // Category only, never satellite pixels. No physical detail is implied by the interpolation.
+ const d=outside(x,z);
+ const rough=x< -249&&z<92?worksZone(...westLocal(x,z)):0;
+ if(rough>0)p.push(6,Math.round(rough*(.938+.056*Math.sin(x*.19+z*.055))*1e3)/1e3)
+ else if(d>2)p.push(1+bg(x,z,true),Math.min(1,(d-2)/60))
+ pos.push(p);return key
+}
+function loop(list){for(let i=0;i<list.length;i++)constraints.push([list[i],list[(i+1)%list.length]])}
+const border=[]
+for(let x=x1;x<x2;x+=40)border.push(pull(x,z1))
+for(let z=z1;z<z2;z+=40)border.push(pull(x2,z))
+for(let x=x2;x>x1;x-=40)border.push(pull(x,z2))
+for(let z=z2;z>z1;z-=40)border.push(pull(x1,z))
+loop(border)
+loop(ring.map(([x,y,z])=>pull(x,z,y)))
+function grid(x,z){
+ const [inside,d]=edge(x,z),[u,v]=local(x,z);
+ if(inside||d<.221||v>=77.9&&v<=154.58&&Math.abs(u-stair.x)<4.96)return;
+ if(x>=S.start-1.6&&x<=S.end+1.1&&Math.abs(z-S.z)<S.edge+.43)return;
+ if(x>=T.start-.81&&x<=T.end+.9&&Math.abs(z-T.z)<T.width/2+.54)return;
+ pull(x,z)
+}
+for(let z=z1+8;z<z2;z+=4)for(let x=x1+8;x<x2;x+=4){
+  const detail= x>=42&&x<=355&&z>=-310&&z<=51 || x>=110&&x<=210&&z>=16&&z<=178 || x>=345&&x<=476&&z>=-96&&z<114;
+  if(detail)continue;
+  const city=x>=-896&&x<=944&&z>=-608&&z<=744;
+  const hill=city&&((x>352&&x<619&&z>=-45&&z<530)||(x<12&&x>-617&&z>=-36&&z<592));
+  const stride=city?(hill?8:12):32;
+  if(x%stride||z%stride)continue;
+  grid(x,z)
+}
+for(let z=-310;z<=54;z+=2)for(let x=42;x<359;x+=2){
+   if((x>215||z< -106||x<80)&&((z+310)%4||(x-42)%4))continue;
+   grid(x,z)
+}
+for(let z=18;z<=178;z+=2)for(let x=110;x<=210;x+=2)grid(x,z)
+for(let z=-96;z<=114;z+=3)for(let x=345;x<=481;x+=3)grid(x,z)
+for(const p of pads){
+  for(let i=0;i<p.p.length;i++){
+    let [x,z]=p.p[i],[u,v]=p.p[(i+1)%p.p.length];
+    let n=Math.ceil(Math.hypot(x-u,z-v)/5.8);
+    for(let j=0;j<n;j++)for(const [dx,dz] of [[0,0],[-5,0],[0,-5],[5,0],[0,5]])grid(mix(x,u,j/n)+dx,mix(z,v,j/n)+dz)
+  }
+}
+for(let z=80;z<=106;z+=1.5)for(let x of [157.83,158.12,158.36,158.72,159.12,159.39,161])grid(x,z)
+for(let u=-109;u<=93;u+=3)for(let v=-27;v<=275;v+=3)grid(...W(u,v))
+for(let u=-93;u<=22;u++)for(let v=100;v<=132;v++)grid(...W(u,v))
+for(let u=5;u<=186;u+=2.4)for(let v=128;v<=326;v+=2.4)if(worksZone(u,v)>.004)grid(...W(u,v))
+for(let p of westFlights)for(let i=-6;i<=p.count*p.step/.17+6;i++)for(let dv of [-4.4,0,4.4])grid(...W(p.start+p.dir*i*.17,p.v+dv))
+for(let x=206;x<=278;x+=4)for(let z of [-55.5,-55,-48,-4,9])grid(x,z)
+for(let z=20;z<=168;z+=4)for(let x of [192,195,203])grid(x,z)
+for(const {start,end,z,edge,width,flights,run,landing} of [S,T]){
+  const half=(edge||width/2)+.28;
+  function row(x){
+     for(let dz of [-half,0,half])pull(x,z+dz)
+  }
+  row(start-.79);row(start);
+  for(let i=0;i<flights;i++){
+     let x=start+(run+landing)*i+landing/2
+     for(let j=0;j<=10;j++)row(x+j*run/10);
+     row(x+run+landing/2)
+  }
+  row(end+.86)
+}
+for(let j=0;j<=80;j++){
+   let v=78+j*.956;
+   for(let u of [-4.63,0,4.63])pull(...at(stair.x+u,v));
+}
+for(let i=0;i<ring.length;i++){
+ const [x,h,z]=ring[i],[a,k,b]=ring[(i+1)%ring.length];
+ const n=Math.floor(Math.hypot(a-x,b-z)/3);
+ for(let j=1;j<n;j++){
+   let x0=mix(x,a,j/n),z0=mix(z,b,j/n),d=Math.hypot(x0-151,z0+18);
+   let u=x0+.48*(x0-151)/d,v=z0+.48*(z0+18)/d;
+   if(!edge(u,v)[0])pull(u,v)
+ }
+}
+let cells=cdt2d(pts,constraints,{exterior:false,interior:true,delaunay:true});
+let sum=0
+for(let f of cells){
+ let [[x,z],[a,b],[c,d]]=f.map(i=>pts[i]);
+ const area=((a-x)*(d-z)-(c-x)*(b-z))*.5;
+ if(area>0)f.reverse();
+ sum+=Math.abs(area)
+}
+assert.ok(Math.abs((x2-x1)*(z2-z1)-5511.536080878228-sum)<.0001,'The terrain mask must match the measured perimeter');
+let file='src/terrace.json'
+fs.writeFileSync(file,JSON.stringify({pos:pos.map(v=>v.map(q=>+q.toFixed(6))),cells}))
+console.log(pts.length,cells.length,Math.round(sum),Math.round(fs.statSync(file).size/1024)+'KB')

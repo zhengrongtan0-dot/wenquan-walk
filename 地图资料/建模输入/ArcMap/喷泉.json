@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "喷泉",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:ESRI::102025" } },
+"features": [
+{"type":"Feature","id":0,"properties":{"Id":0},"geometry":{"type":"Point","coordinates":[-531645.103645923314616,1690899.660907424520701]}}
+]
+}

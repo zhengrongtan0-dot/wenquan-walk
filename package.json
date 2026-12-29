@@ -1,0 +1,29 @@
+{
+  "name": "wenquan-walk",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "build:qa": "node tools/build.mjs --qa",
+    "test:all": "node tools/check-all.mjs",
+    "test:release": "npm run build && node tools/release.mjs && node tools/postcard-test.mjs 奶蛙游新师.html",
+    "characters": "node tools/export-characters.mjs && node tools/build-characters.mjs && node tools/characters-test.mjs",
+    "compare": "npm run build:qa && node tools/compare-capture.mjs && node tools/compare-build.mjs && node tools/compare-test.mjs",
+    "guide": "npm run build:qa && node tools/vista-test.mjs && node tools/sky-test.mjs && node tools/film.mjs --stills && node tools/guide.mjs",
+    "models": "node tools/export-characters.mjs && node tools/export-campus.mjs",
+    "film": "npm run build:qa && node tools/film.mjs && node tools/mix-film.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "cdt2d": "^1.0.0",
+    "exifr": "^7.1.3"
+  }
+}
