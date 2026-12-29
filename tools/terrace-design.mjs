@@ -31,7 +31,7 @@ export function northTerrain(x,z,h,track){
       rise=mix(rise,smooth(z,93,55),smooth(-x,115,143))
       rise2=mix(rise2,smooth(z,65,37),smooth(-x,115,142))
     }
-    a=H.rest*rise+(H.library-H.rest)*rise2
+    a=mix(H.concourse,H.rest,rise)+(H.library-H.rest)*rise2
     if(x>122)a*=smooth(x,136,122)
  }
  if(z< -24){
@@ -123,10 +123,13 @@ export function finishNorth(x,z,y,track){
 // Profile controls on the narrow ridge between Kunlun Hall and the TIN.
 // Each anchor is [east,south,relative height]. Only the surface under the
 // carriageway and its approach verges is graded. Measured vertices win later.
-const eastDrive=[[88.73,-55.98,0],[89.64,-49.31,0],[94.35,-39.81,1.102],[100.5,-13,4.18],[104.28,3,5.76],[107.8,18,5.76],[111.8,34.9,3.09],[122,40.5,1.78],[134,37.97,0],[136.16,85.48,0]]
-const eastCross=[[56.48,32.95,5.76],[93,32.46,5.76],[111.8,34.9,3.09]]
-const backDrive=[[-83.57,-34.56,5.76],[-55.59,-71.3,8.23],[-27.4,-82.55,10.32],[-19.32,-85.78,10.32],[-2.25,-96.45,10.32],[27.2,-92.04,10.32],[52.72,-88.2,5.76],[56.23,-85.06,5.76],[86.89,-57.6,.11],[88.73,-55.98,0]]
-const garageLane=[[35.91,-80.41,5.76],[41.46,-79.26,5.76],[49.25,-75.16,5.76],[52.41,-75.61,5.76],[53.19,-78.46,5.76],[52.72,-88.2,5.76]]
+// The south entrance to the survey lane is not the library apron. Leave
+// space to lose the remaining height on the planted side of the road.
+const mid=H.library+(H.science-H.library)*.542
+const eastDrive=[[88.73,-55.98,0],[89.64,-49.31,0],[94.35,-39.81,.94],[100.5,-13,3.72],[104.28,3,4.76],[107.8,18,4.92],[111.8,34.9,3.44],[122,40.5,1.78],[134,37.97,0],[136.16,85.48,0]]
+const eastCross=[[56.48,32.95,H.library],[78,32.78,H.library],[93,32.46,5.91],[111.8,34.9,3.44]]
+const backDrive=[[-83.57,-34.56,H.library],[-55.59,-71.3,mid],[-27.4,-82.55,H.science],[-19.32,-85.78,H.science],[-2.25,-96.45,H.science],[27.2,-92.04,H.science],[52.72,-88.2,H.library],[56.23,-85.06,H.library],[86.89,-57.6,.11],[88.73,-55.98,0]]
+const garageLane=[[35.91,-80.41],[41.46,-79.26],[49.25,-75.16],[52.41,-75.61],[53.19,-78.46],[52.72,-88.2]].map(p=>[...p,H.library])
 const labLane=[[44.38,80.58,0],[73.1,80.58,0],[82,85.48,0],[103,85.48,0],[136.16,85.48,0]]
 function drive(y,x,z,pts,core,side){
  let nearest=side,q=y
@@ -152,14 +155,14 @@ function padMask(x,z,line,a,b){
 const highEdge=[[27,-97.51],[37,-104],[42,-111],[44.6,-124]]
 function libraryBend(x,z,y){
  if(z> -28||x<9||x>108||z< -132)return y
- const h1=Math.max(0,Math.min(H.science-H.library,(x-26.89+Math.min(z+97.89,0)*1.02)*.174))
+ const h1=Math.max(0,Math.min(H.science-H.library,(x-26.89+Math.min(z+97.89,0)*1.02)*(H.science-H.library)/26.2))
  const s=Math.min((x-56.19)*.743+(z+84.51)*.669,(x-54.88)*1.34)
- const h2=Math.max(0,Math.min(H.library,s*.159))
+ const h2=Math.max(0,Math.min(H.library,s*H.library/41.4))
  const q=H.science-h1-h2
  const main=padMask(x,z,backDrive,4.96,7.82)
  const slip=padMask(x,z,garageLane,3.89,7.11)
  const join=padMask(x,z,eastDrive,5.35,9.12)
- const east=mix(q,Math.max(0,(z+49.91)*.1097),smooth(x,77.4,86.8)*smooth(z,-65.87,-54.23))
+ const east=Math.max(q,Math.max(0,(z+49.91)*.0993)*smooth(x,76.4,86.8)*smooth(z,-65.87,-54.23))
  const flat=mix(east,H.library,slip*(1-main))
  const link=mix(flat,H.science,smooth(z,-95.23,-100.251)*padMask(x,z,highEdge,4.41,9.51))
  return mix(y,link,smooth(x,9.01,21.01)*smooth(z,-28.5,-37.49)*Math.max(main,slip,join,padMask(x,z,highEdge,4.65,7.32)))
@@ -170,18 +173,49 @@ export function serviceRoads(x,z,y){
  if(z<-23)y=drive(y,x,z,backDrive,5.62,9.87)
  if(x> -67&&x< -22&&z< -46)y=drive(y,x,z,backDrive,5.9,10.04)
  if(x>=25&&x<46&&z< -92&&z> -113){
-    const q=H.science-.164*Math.max(0,x-28+(z+95)*1.033)
+    const q=H.science-(H.science-H.library)/27.8*Math.max(0,x-28+(z+95)*1.033)
     y=mix(y,Math.max(y,q),smooth(z,-92.44,-96.31)*smooth(x,45.5,38.52))
  }
  if(x>74&&z>=-65)y=drive(y,x,z,eastDrive,5.55,8.34)
  if(x>81&&x<98&&z> -67&&z< -43)y=mix(y,0,smooth(Math.hypot(x-91.6,z+53.5),8.82,5.2))
  if(x< -10&&x> -97&&z< -23&&z> -111){
-    const ramp=Math.max(H.library,Math.min(H.science,8.23+.0623*(x+55.59)-.02*(z+71.3)))
+    const ramp=Math.max(H.library,Math.min(H.science,mid+(H.science-H.library)*(.013662*(x+55.59)-.004386*(z+71.3))))
     y=mix(y,ramp,padMask(x,z,backDrive,5.765,9.34)*smooth(x,-96.6,-88.6)*smooth(z,-23.6,-31.7))
  }
  y=libraryBend(x,z,y)
- if(x>=87&&x<94.5&&z>=-18&&z<=20)y=5.76
+ if(x>=87&&x<94.5&&z>=-18&&z<=20)y=H.library
  if(x>43&&z>=23&&z<44)y=drive(y,x,z,eastCross,3.17,6.24)
  if(x>36&&z>74&&Math.abs(x-91.19)>5.36)y=drive(y,x,z,labLane,3.51,6.56)
  return y
+}
+
+// Side road between Kunlun Hall and the surveyed slope. With the library
+// forecourt raised, use the full distance from the hall to the survey edge,
+// rather than dropping the paved apron onto the shoulder in one grid cell.
+export function hallVerge(x,z,y,dist,rim){
+ if(x<63||x>125||z< -49||z>34)return y
+ let i=1
+ while(i<eastDrive.length-1&&eastDrive[i][1]<z)i++
+ const [a,b]=eastDrive[i-1],[c,e]=eastDrive[i]
+ const X=mix(a,c,(z-b)/(e-b))
+ const s=x-X,mask=smooth(z,-49,-35)*smooth(z,34,24)
+ const lane=3.75
+ const R=z< -13?mix(0,4.11,(z+49.31)/36.31):z<18?mix(4.11,3.93,smooth(z,-13,18)):mix(3.93,3.44,(z-18)/16.9)
+ const tilt=.066
+ let target=R-tilt*s
+ if(s<=-lane){
+   const upper=93.14+(z+15)*.077-16*smooth(z,-15.32,-36)-4*smooth(z,19,31)
+   const t=Math.max(0,Math.min(1,(X-lane-x)/(X-lane-upper)))
+   target=mix(R+tilt*lane,H.library,t*(.83+.17*t*(3-2*t)))
+   const shoulder=smooth(x,Math.min(upper-6.4,X-19),upper)
+   return mix(y,target,mask*shoulder)
+ }
+ if(s>lane){
+   // The side of the surveyed wedge is almost parallel to the lane.
+   // This weighted section is zero exactly on the fixed TIN edge.
+   const t=(s-lane)*.976/(dist+(s-lane)*.976)
+   const eased=t<.11?t*t/.22/.855:t<.82?(t-.055)/.855:1-(1-t)**2/(.36*.855)
+   target=mix(R-tilt*lane,rim,eased)
+ }
+ return mix(y,target,mask)
 }

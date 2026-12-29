@@ -14,7 +14,7 @@
 | 精选路线与镜头 | [分段路线](trails.js) · [机位生成](../tools/viewpoints.mjs) |
 | 二教后门、善思亭与若水溪 | [善思亭与致远亭](timber.js) · [二教](qixue.js) · [课间场景](afterclass.js) · [全景](panorama.js) |
 | 西区宿舍和六七餐厅 | [西区](west-campus.js) · [餐厅](west-dining.js) · [内梯](canteen.js) · [附房](annex-yard.js) |
-| 地形、台阶与实测草坡 | [地面](land.js) · [高差](levels.js) · [测坡定位](survey-frame.js) · [西区地形](west-frame.js) |
+| 地形、台阶与实测草坡 | [地面](land.js) · [高差](levels.js) · [实测边界与长梯定位](survey-frame.js) · [接坡检验](../tools/profile-survey.mjs) · [西区地形](west-frame.js) |
 | 三只角色与校园行人 | [角色](cast.js) · [行人](walkers.js) · [雨伞](umbrellas.js) |
 | 地图、楼名搜索与自动步行 | [地图](map.js) · [搜索](finder.js) · [寻路](path.js) |
 | 光照、天气与季节 | [时钟](climate.js) · [天空](atmosphere.js) · [天气](weather.js) · [树冠](crowns.js) · [足迹](traces.js) |

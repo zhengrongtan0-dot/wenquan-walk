@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 const cases=[
  "profile-east",
  "profile-north",
+ "profile-survey",
  "trace-trails",
  "trail-test",
  "gallery-test",

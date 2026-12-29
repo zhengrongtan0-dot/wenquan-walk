@@ -3,7 +3,7 @@ import {randomizer,inBounds,TAU} from './engine.js'
 import {groundBase} from './land.js'
 import {worksZone,westLocal,westFlights} from './west-frame.js'
 import {onSteps,onSmall} from './levels.js'
-import {local,stair} from './survey-frame.js'
+import {stepLocal as local,stair} from './survey-frame.js'
 
 // Local grass blades and small flowers are rebuilt only when the camera crosses a tile.
 // Static meadows and the surveyed triangles stay unchanged. Tile seeds also keep photos repeatable.

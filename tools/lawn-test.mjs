@@ -1,5 +1,5 @@
 import {start} from './browser.mjs'
-import {at,stair} from '../src/survey-frame.js'
+import {stepAt as at,stair,surveyRuns} from '../src/survey-frame.js'
 import {W,westFlights} from '../src/west-frame.js'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -9,7 +9,7 @@ const locations=[
  [279,-177,'pitch',15],[279,-146,'track',15],[0,81,'paved',6],
  [140,108,'rear door',1.2],[710,-150,'market',4.4]
 ]
-for(let j=0;j<8;j++)locations.push([...at(stair.x,85+j*9),'downhill',3.95])
+for(let {first,last} of surveyRuns)locations.push([...at(stair.x,(first+last)/2),'downhill',3.95])
 for(let p of westFlights)for(let i=0;i<p.count;i++)locations.push([...W(p.start+(i+.52)*p.step*p.dir,p.v),'west',3.41])
 try{
  await load('.work/qa.html')
@@ -36,7 +36,7 @@ try{
    weather.setOptions({season:0,minutes:801})
    const list=points.map(([x,z,region,r])=>[region,...measure(x,z,E.level(x,z),r)])
    weather.setOptions({season:3})
-   list.push(['winter',...measure(245,-25,-6.4,13)])
+   list.push(['winter',...measure(245,-25,E.level(245,-25),13)])
    return list
  },locations)
  console.log(checks)

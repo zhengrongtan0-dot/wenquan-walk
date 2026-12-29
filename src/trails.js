@@ -5,7 +5,7 @@ import {ridgeLane,ridgeRoute,toDining,plazaRoute,descent} from './campus-grade.j
 import {clinicLocal,clinicAccess,outpatient} from './arts-plan.js'
 const highLane=ridgeLane.slice().reverse()
 const toPlaza=[[0,21],[-34,16],[-68.5,16],[-87,16]]
-export const leftTurn=[[-87,16],[-105.92,33.8],[-151.81,33.8]]
+export const leftTurn=[[-87,16],[-95.18,12.565],[-104.996,12.747]]
 export const highParking=ridgeRoute.slice(2)
 const labLane=[[-29.7,-98.34],[-26.32,-104.45],[-27.18,-125.27],[-27.18,-145.63],[-49.47,-145.63],[-67.18,-145.77]]
 export const toCenter=[[-77.2,-98.5],[-39.2,-98.5],[-17.37,-92.02],[-2.25,-96.45],...highLane.slice(1,7)]
@@ -21,8 +21,8 @@ export const sceneTrails={
     ['第二段长阶',[[0,46.3],[0,33.2]],[0,-1.58,8.96],4.06],
     ['图书馆前广场',[[0,21]],[0,-9,18.62],4.46,2.06],
     ['向左去四教',toPlaza.slice(1),null,6.43],
-    ['四号教学楼',leftTurn.slice(1),[-152.31,22.5,6.64],5.95,1.37],
-    ['往高处走',[[-105.92,33.8],[-87,16],...highParking.slice(1,4)],[-83.8,-54,3.51],6.49],
+    ['四号教学楼东门',leftTurn.slice(1),[-108.095,12.805,5.15],3.94,1.42],
+    ['往高处走',[...leftTurn.slice(0,-1).reverse(),...highParking.slice(1,4)],[-83.8,-54,3.51],6.49],
     ['上坡到停车场',highParking.slice(4,-1),null,5.57],
     ['高地停车场',toCenter.slice(0,2),null,6.71],
     ['沿生科楼东侧往北',labLane.slice(0,4),null,6.03],

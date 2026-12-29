@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import sharp from 'sharp'
 import {start} from './browser.mjs'
-import {at,local,stair,interval,data,nodes} from '../src/survey-frame.js'
+import {at,stepAt,local,stair,interval,data,nodes} from '../src/survey-frame.js'
 const {page,browser,load,issues}=await start(1200,750)
 try{
  await load('.work/qa.html')
@@ -16,7 +16,7 @@ try{
         old=y
     }
     return {drift:drift.slice(0,4),steps,errors:errors.slice(0,5),can:nav.lineClear(...points[0],...points.at(-1)),star:stops[23],traffic:audit.traffic.count}
- },{nodes,points:Array.from({length:721},(_,j)=>at(-23,80+j*.1))})
+ },{nodes,points:Array.from({length:741},(_,j)=>stepAt(stair.x,stair.start-.5+j*.1))})
  console.log(v);fs.writeFileSync('.work/drift.json',JSON.stringify(v,null,2))
  const shots=[
    [[-23,79],[-23,152],.28],
@@ -30,7 +30,7 @@ try{
  ]
  const images=[]
  for(let [j,[[u,v],[du,dv],p,id]] of shots.entries()){
-    const [x,z]=at(u,v),[a,b]=at(du,dv);
+    const [x,z]=(u===-23?stepAt:at)(u,v),[a,b]=(du===-23?stepAt:at)(du,dv);
     await page.evaluate(([x,z,a,b,id,pitch])=>{
        if(id!=null)audit.warp(id);
        else{audit.warp(0);audit.place(x,z,Math.atan2(a-x,z-b));audit.setPitch?.(pitch)}

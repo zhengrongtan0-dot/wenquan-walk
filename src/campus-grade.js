@@ -5,16 +5,16 @@
 const clamp=t=>Math.max(0,Math.min(1,t))
 export const mix=(a,b,t)=>a+(b-a)*t
 export const smooth=(x,a,b)=>{let u=clamp((x-a)/(b-a));return u*u*(3-2*u)}
-export const H={concourse:0,rest:2.88,library:5.76,science:10.32,canteen:5.5,works:1.04,services:-4.18}
+export const H={concourse:0,rest:3.84,library:7.68,science:10.32,canteen:5.5,works:1.04,services:-4.18}
 function steps(x,z,w,n,run,y,rise,landing=0){
  return {x,z,w,n,run,y,rise,landing,end:z-n*run-landing,len:n*run+landing}
 }
 export const flights=[
-   steps(0,88.7,36.4,18,.552,0,H.rest,1.824),
-   steps(0,45.65,36.4,18,.552,H.rest,H.library-H.rest,1.824),
+   steps(0,88.7,36.4,24,.414,H.concourse,H.rest-H.concourse,1.824),
+   steps(0,45.65,36.4,24,.414,H.rest,H.library-H.rest,1.824),
    // Subsidiary stairways in the side aisles below the two flanking halls.
-   steps(-73.46,84.62,8.62,18,.288,0,H.rest),
-   steps(91.19,81.15,9.14,18,.32,0,H.rest)
+   steps(-73.46,84.62,8.62,24,.216,H.concourse,H.rest-H.concourse),
+   steps(91.19,81.15,9.14,24,.24,H.concourse,H.rest-H.concourse)
 ]
 export function terracesAt(x,z){
  if(z<33.66||z>89||x< -78||x>96)return null

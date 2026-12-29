@@ -1,9 +1,10 @@
+import {H} from '../src/campus-grade.js'
 import {artsGround} from './arts-ground.mjs'
 import {artsPads} from '../src/arts-plan.js'
 import fs from 'node:fs'
-import {northTerrain,platformById,finishNorth,serviceRoads} from './terrace-design.mjs'
+import {northTerrain,platformById,finishNorth,serviceRoads,hallVerge} from './terrace-design.mjs'
 import {plazaSteps as S,secondarySteps as T,stepsAlong,smallSteps,deck} from '../src/levels.js'
-import {local,stair,interval,flight,bounds,at,nodes,data} from '../src/survey-frame.js'
+import {local,stepLocal,stair,drops,shoulder,interval,flight,bounds,at,nodes,data} from '../src/survey-frame.js'
 const context=JSON.parse(fs.readFileSync('.work/relief.json'))
 const P=JSON.parse(fs.readFileSync('src/layout.json')).P
 import {westLocal,westBase,westFlights,westHeight,worksZone} from '../src/west-frame.js'
@@ -154,7 +155,7 @@ export function height(x,z){
  let model=core(x,z);
  if(outsideDist>3)model=mix(model,ref,smooth(outsideDist,3,126));
  // Keep broad sports platforms and the rectangular open lawn continuous.
- if(x>=206&&x<312&&z>=-55.55&&z<=17)model=deck.lawn;
+ if(x>=202&&x<312&&z>=-55.55&&z<=17)model=deck.lawn;
  if(x>=82&&x<331&&z<=-94&&z>=-266)model=-interval;
  if(x>=50&&x<=130&&z>25&&z<85)model=0;
  if(x< -126&&x> -756&&z<54){
@@ -213,17 +214,28 @@ export function height(x,z){
        model=mix(model,p.y,smooth(-distance(x,z,p.p),6.5,2.1))
     }
  }
- if(x>=60&&x<=124.5&&z>44.12&&z<=73.47)model=2.88;
+ if(x>=60&&x<=124.5&&z>44.12&&z<=73.47)model=H.rest;
  model=serviceRoads(x,z,model);
- // Limit TIN effects to its actual footprint and nearby transition.
+ // The original survey faces fill this hole, never sampled from the synthetic terrain.
  const [inside,d,h]=edge(x,z);
  if(inside)return h;
- if(d<16)model=mix(h,model,smooth(d,0,2.4+10*smooth(x,125,148)));
- if(z>=-126&&z<1){
-    const [u,v]=local(x,z),across=Math.abs(u-stair.x);
-    const fade=smooth(across,4.83,7.95),ends=smooth(v,75,79)*smooth(v,160,153);
-    const pad=flight(v)-.21*smooth(v,79.4,81.4)*smooth(v,152.6,150.6);
-    model=mix(model,pad,(1-fade)*ends)
+ // Lower terrace. The stage, bridges and paving share a single bench. Leave
+ // a gentle fall in the verge from the toe of the survey to the stage.
+ model=artsGround(x,z,model)
+ if(x>124&&x<276&&z>0&&z<195){
+    const floor=mix(deck.lawn,deck.plaza,smooth(z,4,32)*smooth(z,182,148)*smooth(x,272,250))
+    const east=smooth(x,185.03,191.7)
+    model=mix(model,floor,east*smooth(x,276,248))
+    if(z>24&&z<157){
+       // The grassy bank beside both runs follows the actual fall of the
+       // treads, with a continuous shoulder around the wooden lookout.
+       const south=smooth(z,40,80),left=mix(T.start,S.start,south)
+       const right=mix(T.end,S.end,south)
+       const toe=smooth(x,left-1.7,right)
+       const toeY=mix(0,floor,toe)
+       const mask=smooth(x,128,134)*smooth(z,24,35)*smooth(z,157,143)
+       model=mix(model,toeY,mask)
+    }
  }
  if(x>119&&x<=222&&z>24&&z<157){
     let k=Math.abs(z-S.z),path=(1-smooth(k,S.edge+.22,S.edge+7))*smooth(x,127,141)*smooth(x,199,190);
@@ -235,19 +247,74 @@ export function height(x,z){
     let b=smallSteps(x)-.198*smooth(x,T.start-.38,T.start+1.43)*smooth(x,T.end+.3,T.end-1.28);
     model=mix(model,b,smooth(Math.abs(z-T.z),6.17,1.78)*smooth(x,120,130)*smooth(x,198,191));
  }
- if(x>=59&&x<122.4&&z>=47&&z<72)model=2.88;
- if(x>=192&&x<=255&&z>=24&&z<=154)model=deck.lawn;
+ if(x>=59&&x<122.4&&z>=47&&z<72)model=H.rest;
+ if(x>=192&&x<=250&&z>=32&&z<=148)model=deck.plaza;
  if(x>=179&&x<192&&z>51&&z<155){
     const edge=smooth(x,179,184.52)*smooth(z,51,61)*smooth(z,155,144);
-    model=mix(model,deck.lawn,edge*smooth(Math.abs(z-S.z),6.82,9));
-    if(x>=185.035)model=deck.lawn
+    model=mix(model,deck.plaza,edge*smooth(Math.abs(z-S.z),6.82,9));
+    if(x>=185.035)model=deck.plaza
  }
  if(x>149&&x<165&&z>78&&z<105.87){
     const near=smooth(x,156.99,158.53)*smooth(x,165,159.29)*smooth(z,78,81.06)*smooth(z,105.87,104.74);
     model=mix(model,-1.68,near);
     if(x<=158.13&&x>149&&z>80&&z<105)model=0;
  }
- return artsGround(x,z,model)
+ // Apply after every built surface, especially the eastern playing fields.
+ // Width varies with available space to the drive, outer stair and stair
+ // behind Hall 2. The ends ease into a nearly constant central gradient.
+ if(d<26){
+   const [u,v]=stepLocal(x,z)
+   const west=1-smooth(x,115,139)
+   const south=smooth(z,4,28)
+   const north=smooth(z,-21,-50)
+   let width=mix(22,14.2,south)
+   width=mix(width,8.2+1.4*smooth(z,-10,30),west)
+   width=mix(width,Math.min(width,Math.max(4.55,u-stair.x-4.91+d)),north)
+   width=mix(width,7.9,smooth(z,-12,-52)*smooth(x,192,166))
+   width=mix(width,8.35,smooth(x,141,121)*south)
+   const t=clamp(d/width),e=.16
+   const ratio=t<e?t*t/(2*e):t>1-e?1-e-(1-t)**2/(2*e):t-e*.5
+   model=mix(h,model,ratio/(1-e))
+ }
+ model=hallVerge(x,z,model,d,h)
+ if(x<62||x>207||z< -109||z> -30)return model
+ const [u,v]=stepLocal(x,z),s=u-stair.x,half=4.63
+ if(v<=59||v>=169||s>28)return model
+ const top=flight(v)
+ const bed=top-.145*smooth(Math.abs(s),4.58,4.24)*smooth(v,78.54,drops[0].v)*smooth(v,drops.at(-1).v+1,drops.at(-1).v-.17)
+ // On the left, distribute the remaining fall over the entire verge up to
+ // the courts. On the right interpolate along survey cross-sections.
+ let target=bed,weight=smooth(v,73,78.2)*smooth(v,169,153)
+ if(s< -half){
+    const d=-s-half,t=clamp(.94*d/Math.max(1,z+94+.94*d))
+    target=mix(top,deck.track,t*(.53+.47*t*(3-2*t)))
+    target=mix(bed,target,smooth(d,0,1.02))
+    weight=smooth(v,77.7-Math.min(18,d*.558),78.1+Math.min(17,d*.88))*smooth(x,62,85)*smooth(v,169,153)*smooth(z,-109,-94)
+ }else if(s>half){
+    const a=s-half
+    const [first,middle,last]=shoulder
+    const [lo,hi]=v<middle.v?[first,middle]:[middle,last]
+    const along=clamp((v-lo.v)/(hi.v-lo.v))
+    const width=mix(lo.u,hi.u,along)-stair.x-half
+    const t=clamp(a/width)
+    const measured=mix(top,mix(lo.y,hi.y,along),t)
+    const near=mix(top,h,clamp(a/(d+a))*smooth(v,78.8,first.v))
+    const start=mix(near,measured,smooth(v,first.v-4,first.v))
+    target=mix(start,mix(top,deck.track,t),smooth(v,last.v,last.v+5.48))
+    target=mix(bed,target,smooth(a,0,1.05))
+    weight*=smooth(t,1.34,1)*smooth(v,77.8+Math.min(1.47,a*.35),78.2+Math.min(9.42,a*2.48))
+    if(a>.15&&(v<first.v||v>last.v))weight*=smooth(d,0,Math.min(2.2,a*.72))
+ }
+ let result=mix(model,target,weight)
+ // Ease the lane through the upper junction on both sides of the kerb.
+ // This apron finishes *before* the first riser.
+ if(v<80.8&&v>69&&x>82&&x<103&&z> -64&&z< -36){
+   const t=clamp((z+48.55)/8.74)
+   const road=.94*t*(.79+.21*t*(3-2*t))
+   const edge=smooth(x,82,88)*smooth(x,103,98)*smooth(z,-64,-59)*smooth(z,-36,-42)
+   const crossing=smooth(v,69+5.35*smooth(z,-53,-58),75+2.55*smooth(z,-53,-58))*smooth(v,78.39+1.95*smooth(Math.abs(s),4.23,6.84),78.16+.85*smooth(Math.abs(s),4.23,6.84))
+   result=mix(result,road,edge*crossing)
+ }
+ return result
 }
 export {ring}
-

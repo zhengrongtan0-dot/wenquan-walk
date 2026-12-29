@@ -3,7 +3,7 @@ import {libraryFootprint} from './library.js'
 import {shadedRelief,walkProfile,graphProfile} from './map-relief.js'
 import {boundary,clamp,pi,TAU} from './engine.js'
 import {stops,fieldCenter} from './campus.js'
-import {nodes,data,stair,at} from './survey-frame.js'
+import {nodes,data,stair,stepAt as at} from './survey-frame.js'
 import layout from './layout.json' with {type:'json'}
 import places from './places.json' with {type:'json'}
 import {groups,buildingAt} from './directory.js'

@@ -25,7 +25,7 @@ import {effects} from './audio.js'
 import {viewGallery} from './gallery.js'
 import {walkers} from './walkers.js'
 import {surveyView} from './survey-view.js'
-import {at as surveyAt,stair} from './survey-frame.js'
+import {stepAt as surveyAt,stair} from './survey-frame.js'
 const $=id=>document.getElementById(id),$$=s=>Array.from(document.querySelectorAll(s));
 const waitFrame=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 const save=(k,v)=>{try{localStorage.setItem('wenquan.v1.'+k,JSON.stringify(v));return true}catch{return false}};

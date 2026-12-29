@@ -4,6 +4,7 @@
 export const mainDoors={
  4:{side:'东',z:60.83,street:'长阶中间平台西端',style:'arch'},
  5:{side:'西',z:58.56,street:'长阶中间平台东端',style:'arch'},
+ 8:{side:'东',z:12.805,street:'馆前广场西侧',style:'arch'},
  9:{side:'东',z:-146.165,street:'面向活动中心的内院',style:'court',depth:9.39},
  19:{side:'西',z:356.17,street:'胡杨大道南段',style:'columns'},
  39:{side:'西',z:269.865,street:'胡杨大道一侧的凹廊',style:'hall'}

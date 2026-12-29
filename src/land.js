@@ -2,7 +2,7 @@ import * as T from 'three'
 import {sideHeight} from './dining-plan.js'
 import {clinicHeight} from './arts-plan.js'
 import {terracesAt,stairLevel} from './campus-grade.js'
-import {at,local,data,stair,flight,interval,nodes,bounds} from './survey-frame.js'
+import {stepAt as at,stepLocal as local,stairAngle,drops,data,stair,flight,interval,nodes,bounds} from './survey-frame.js'
 import terrace from './terrace.json' with {type:'json'}
 import {westLocal,westFlights,onWest,westHeight} from './west-frame.js'
 import {stepsAlong,smallSteps,onSteps,onSmall} from './levels.js'
@@ -131,7 +131,7 @@ export function addTerrain(E,M){
    E.terrainMesh=E.world.children.find(x=>x.name==='Campus_grade');
 }
 export function stepsToTrack(E,M){
-   const angle=Math.atan2(-data.down[0],-data.down[1]),{x,start,end,width,risers,run,landing,flights}=stair;
+   const angle=stairAngle,{x,start,end,width}=stair;
    // Eight flights, consistent with the surveyed relief. The reference shows
    // open grass shoulders either side of broad pale granite slabs.
    const pos=(u,v)=>at(x+u,v)
@@ -151,16 +151,15 @@ export function stepsToTrack(E,M){
      if(landing)for(let i=-1;i<=1;i++)fixed(0,v+i*depth/4,y+.002,width-.279,.006,.012,0x8e837b,1)
      for(let side of [-1,1])fixed(side*(width*.5+.043),v,y-.068,.239,.249,depth+.008,0xada290,1)
    }
-   step(start+.25*landing-.5,1+landing/2,0,true)
-   for(let j=0;j<flights;j++){
-     const y=-j*interval/flights,v0=start+9*j+landing/2,dv=run/risers,dy=interval/flights/risers
-     for(let k=0;k<risers;k++)step(v0+(k+.5)*dv,dv,y-k*dy,false)
-     const last=j===flights-1?1+landing/2:landing
-     step(v0+run+last/2,last,y-interval/flights,true)
-     if(j===flights-1||j===3){
-       const v=v0+run+.47,H=y-interval/flights+.008
-       fixed(0,v,H,width-.13,.01,.166,0x817a70,1)
-       for(let k=-46;k<=46;k++)fixed(k*.086,v,H+.006,.048,.009,.174,0x443f3a,2)
+   const approach=drops[0].v-start+1
+   step(start-1+approach/2,approach,0,true)
+   for(let j=0;j<drops.length;j++){
+     const {v,h,landing}=drops[j],depth=(drops[j+1]?.v??end+1)-v
+     step(v+depth*.5,depth,h,landing)
+     if(j===drops.length-1||j===35){
+       const middle=v+.47,H=h+.008
+       fixed(0,middle,H,width-.13,.01,.166,0x817a70,1)
+       for(let k=-46;k<=46;k++)fixed(k*.086,middle,H+.006,.048,.009,.174,0x443f3a,2)
      }
    }
    E.roads.push([...at(x,start),...at(x,end),width,'steps'])

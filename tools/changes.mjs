@@ -5,7 +5,15 @@ import {execFileSync} from 'node:child_process'
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import {start} from './browser.mjs'
+const grades=[
+ ['rim7','实测草坡下沿','看树与道路之间的草地。这里原本有一道陡壁，调整后，坡脚和道路连续相接。',[179.11,null,-24.75,1.815,-.027,57,1,636]],
+ ['v86b','从坡脚回望长梯','从同一处向上看，原先突起的草埂已接入踏步侧边。每级高约 18 厘米。',[155.46,null,-68.4,-1.183,-.117,57]],
+ ['v87a','长梯与实测边线','沿实测地块临梯两条边的总体走向布梯。测点与三角面在两个版本中的位置相同。',[148,52,-91,-2.884,.95,54]],
+ ['rise','图书馆中轴长阶','下段和上段长阶各增至 24 级。沿中轴走到图书馆前，共上升约 7.68 米。',[-3.3,null,98.5,.048,-.244,56,1,853]],
+ ['v88a','两段长阶间的平台','行远楼和行知楼之间保留一段可以停车的平地，平台在第一段长阶尽头。',[-26,17.5,94,.477,.22,58]]
+]
 const data=[
+ ...grades,
  ['lxView','文八门前的路边','沿街的柏油路保持水平。过街后先看到爬藤和石砌护坡，坡顶挡住了校医院。',[356.9,null,50.76,1.112,-.119,64]],
  ['lxStair','从坡脚看步梯','沿两侧护栏上行，在坡顶进入校医院前院。模型用 32 个踏步表达约 5.76 米的高差。',[373.249,null,-16.93,1.974,-.178,65,1,967]],
  ['lxClinic','坡上的校医院','穿过浅色门楼才到院内。两侧是低矮红砖附房，二层门诊楼退到院后。',[394.669,null,-8.728,1.974,-.158,64]],
@@ -25,6 +33,7 @@ const base='7dea895',root='.work/refine/',out='预览/校园改造前后对照.h
 fs.mkdirSync(root+'before',{recursive:true})
 if(process.argv.includes('--capture')){
  const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'})
+ async function replay(base,dest){
  const git=(...args)=>execFileSync('git',args,{maxBuffer:32000000})
  const path=root+'version-'+base
  const files=git('ls-tree','-r','--name-only','-z',base,'--','src','tools/build.mjs').toString().split('\0').filter(Boolean)
@@ -37,17 +46,20 @@ if(process.argv.includes('--capture')){
  // Use the same local renderer dependency in both builds.
  const {build}=await import('esbuild')
  const js=await build({entryPoints:[path+'/src/main.js'],bundle:true,minify:true,loader:{'.mp3':'binary'},write:false,target:['es2020'],define:{__WENQUAN_QA__:'true'},legalComments:'none'})
- fs.writeFileSync(root+'before/qa.html',fs.readFileSync(path+'/src/page.html','utf8')
+ fs.writeFileSync(dest,fs.readFileSync(path+'/src/page.html','utf8')
    .replace('/*STYLE*/',()=>fs.readFileSync(path+'/src/ui.css','utf8'))
    .replace('/*GAME*/',()=>js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')))
+ }
+ await replay(base,root+'before/qa.html')
+ await replay('a7bd6ce','.work/rim-before.html')
  run('tools/build.mjs','--qa')
  const cams=root+'changes.json'
  fs.writeFileSync(cams,JSON.stringify(Object.fromEntries(data.map(([id,,,cam])=>[id,cam]))))
- for(const v of ['before','current'])run('tools/detail-shots.mjs',v,data.map(r=>r[0]).join(','),'1600',cams)
+ for(const [v,group] of [['before',data.slice(grades.length)],['rimold',grades],['current',data]])run('tools/detail-shots.mjs',v,group.map(r=>r[0]).join(','),'1600',cams)
 }
 const images=[]
 for(const [id,title,note,cam] of data){
- const urls=await Promise.all(['before','current'].map(async v=>{
+ const urls=await Promise.all([grades.some(item=>item[0]===id)?'rimold':'before','current'].map(async v=>{
    const buf=await sharp(root+v+'/'+id+'.jpg').resize(1536,864).webp({quality:87}).toBuffer()
    return 'data:image/webp;base64,'+buf.toString('base64')
  }))

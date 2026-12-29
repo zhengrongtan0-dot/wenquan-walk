@@ -1,5 +1,5 @@
 import {start} from './browser.mjs'
-import {data} from '../src/survey-frame.js'
+import {data,stepAt} from '../src/survey-frame.js'
 import fs from 'node:fs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
@@ -52,7 +52,7 @@ const shots=[
 ];
 const checkOnly=process.argv.includes('--check')
 let board=checkOnly||process.argv.includes('--storyboard'),raw=process.argv.includes('--stills');
-const w=board?992:1920,h=board?558:1080,fps=30,sample={width:w,height:h,fps,views:JSON.parse(fs.readFileSync('src/lookouts.json')),frame:data,points:JSON.parse(fs.readFileSync("src/vistas.json"))};
+const w=board?992:1920,h=board?558:1080,fps=30,sample={width:w,height:h,fps,views:JSON.parse(fs.readFileSync('src/lookouts.json')),frame:{...data,stairTop:stepAt(-23,80),stairNext:stepAt(-23,81)},points:JSON.parse(fs.readFileSync("src/vistas.json"))};
 const {page,browser,load,issues}=await start(w,h);
 fs.mkdirSync('预览',{recursive:true})
 const file='.work/wenquan-new.mp4'

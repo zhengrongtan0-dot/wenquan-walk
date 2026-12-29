@@ -1,4 +1,4 @@
-// Five side-specific entrances. The expected side is independent of the model
+// Side-specific entrances. The expected side is independent of the model
 // configuration. Traverse both ways at three lateral offsets with the avatar.
 import {start} from './browser.mjs'
 import {nameplates,plateEnds,avenueName,signRows} from '../src/road-plan.js'
@@ -7,6 +7,7 @@ import fs from 'node:fs'
 const historic=[
   [4,1,-73.46,75.205,0,61.3],
   [5,-1,91.005,68.975,0,61.3],
+  [8,1,-152.355,27.55,-72,16],
   [9,1,-77.235,-115.475,-27.18,-145.63],
   [19,-1,77.705,399.445,31.4,356.63],
   [39,-1,97.525,301.405,38.31,270.72]

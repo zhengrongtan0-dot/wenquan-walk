@@ -1,4 +1,4 @@
-import {at,local,stair,flight,interval,bounds,nodes,data} from '../src/survey-frame.js'
+import {stepAt as at,stepLocal as local,drops,stair,flight,interval,bounds,nodes,data} from '../src/survey-frame.js'
 import {outpatient,bankBounds,stairCut as C,boulevard,hospitalDrive,northBend,toBoulevard} from '../src/arts-plan.js'
 import cdt2d from 'cdt2d'
 import {flights} from '../src/campus-grade.js'
@@ -33,7 +33,7 @@ loop(border)
 loop(ring.map(([x,y,z])=>pull(x,z,y)))
 function grid(x,z){
  const [inside,d]=edge(x,z),[u,v]=local(x,z);
- if(inside||d<.221||v>=77.9&&v<=154.58&&Math.abs(u-stair.x)<4.96)return;
+ if(inside||d<.57||v>=stair.start-1&&v<=stair.end+1&&Math.abs(u-stair.x)<4.96)return;
  if(x>=S.start-1.6&&x<=S.end+1.1&&Math.abs(z-S.z)<S.edge+.43)return;
  if(x>=T.start-.81&&x<=T.end+.9&&Math.abs(z-T.z)<T.width/2+.54)return;
  pull(x,z)
@@ -111,7 +111,14 @@ for(let u=5;u<=186;u+=2.4)for(let v=128;v<=326;v+=2.4)if(worksZone(u,v)>.004)gri
 for(let p of westFlights)for(let i=-6;i<=p.count*p.step/.17+6;i++)for(let dv of [-4.4,0,4.4])grid(...W(p.start+p.dir*i*.17,p.v+dv))
 for(let x=206;x<=278;x+=4)for(let z of [-55.5,-55,-48,-4,9])grid(x,z)
 for(let z=20;z<=168;z+=4)for(let x of [192,195,203])grid(x,z)
-for(const {start,end,z,edge,width,flights,run,landing} of [S,T]){
+for(let z=34;z<=115;z+=3)for(let x of [197,199,245,247])grid(x,z)
+for(let x=197;x<=247;x+=2.5)for(let z of [34,36,38,110,112,114])grid(x,z)
+for(let [a,b,c,d] of [[89.64,-49.31,94.35,-39.81],[94.35,-39.81,100.5,-13],[100.5,-13,104.28,3],[104.28,3,107.8,18]]){
+   const n=Math.ceil((d-b)/.203)
+   for(let k=0;k<=n;k++)for(let r of [-4.088,-3.71,3.74,4.04,4.35])
+     grid(mix(a,c,k/n)+r,mix(b,d,k/n))
+}
+for(const {start,end,z,edge,width,flights,risers,run,landing} of [S,T]){
   const half=(edge||width/2)+.28;
   function row(x){
      for(let dz of [-half,0,half])pull(x,z+dz)
@@ -119,22 +126,26 @@ for(const {start,end,z,edge,width,flights,run,landing} of [S,T]){
   row(start-.79);row(start);
   for(let i=0;i<flights;i++){
      let x=start+(run+landing)*i+landing/2
-     for(let j=0;j<=10;j++)row(x+j*run/10);
+     for(let j=0;j<=risers;j++)row(x+j*run/risers);
      row(x+run+landing/2)
   }
   row(end+.86)
 }
-for(let j=0;j<=80;j++){
-   let v=78+j*.956;
-   for(let u of [-4.63,0,4.63])pull(...at(stair.x+u,v));
+for(let v of [stair.start-1,stair.start-.9,stair.start-.6,stair.start,...drops.map(p=>p.v),...Array.from({length:8},(_,i)=>145+i),stair.end+1]){
+   for(let u of [-4.63,-4.41,-4.24,-2.6,-1.3,0,1.3,2.6,4.24,4.41,4.63])pull(...at(stair.x+u,v))
+   for(let u of [-13,-9,-6.42,-5.1,5.1,6.42,8.4])grid(...at(stair.x+u,v))
 }
+// Keep the 15 original constrained edges as-is. Parallel samples follow
+// the true perimeter normal, including the longest 62 m face. No resampling
+// of a measured triangle is involved in this exterior grading.
 for(let i=0;i<ring.length;i++){
- const [x,h,z]=ring[i],[a,k,b]=ring[(i+1)%ring.length];
- const n=Math.floor(Math.hypot(a-x,b-z)/3);
- for(let j=1;j<n;j++){
-   let x0=mix(x,a,j/n),z0=mix(z,b,j/n),d=Math.hypot(x0-151,z0+18);
-   let u=x0+.48*(x0-151)/d,v=z0+.48*(z0+18)/d;
-   if(!edge(u,v)[0])pull(u,v)
+ const [x,h,z]=ring[i],[a,k,b]=ring[(i+1)%ring.length]
+ const L=Math.hypot(a-x,b-z),n=Math.ceil(L/1.38),nx=(z-b)/L,nz=(a-x)/L
+ for(const t of [.43,1.22,2.46,4.12,6.49,9,12.3,16,20])for(let j=0;j<n;j++){
+   let r=(j+.5)/n
+   const u=mix(x,a,r)+t*nx,v=mix(z,b,r)+t*nz
+   if(t<.5){assert(!edge(u,v)[0]);pull(u,v)}
+   else grid(u,v)
  }
 }
 let cells=cdt2d(pts,constraints,{exterior:false,interior:true,delaunay:true});

@@ -80,9 +80,11 @@ window.studio=function({width:w,height:h,fps,views,frame,points}){
        aim(a(-16,32),a(147,136),a(113,92),a(18,71),1,-33,64.1);break
     }
     case 'down':{
-       const v=a(79,112.3),[x,z]=at(-23,v),[x1,z1]=at(-25.1,v-5.42),[x2,z2]=at(-21.87,v+3.34);
-       hero(x,z,atan2(...frame.down),5.73);
-       const level=-12.79*cut((v-80)/72);
+       const [ox,oz]=frame.stairTop,dx=frame.stairNext[0]-ox,dz=frame.stairNext[1]-oz
+       const along=(u,v)=>[ox+dx*(v-80)-dz*u,oz+dz*(v-80)+dx*u]
+       const v=a(79,112.3),[x,z]=along(0,v),[x1,z1]=along(-2.1,v-5.42),[x2,z2]=along(1.13,v+3.34);
+       hero(x,z,atan2(dx,dz),5.73);
+       const level=(g(x-1.5*dx,z-1.5*dz)+g(x,z)+g(x+1.5*dx,z+1.5*dz))/3;
        aim(x1,level+3.55,z1,x2,level+.836,z2,58.2);break
     }
     case 'survey':{

@@ -31,7 +31,7 @@ export const insidePoly=(x,z,P)=>{
 }
 const types={
   2:['dorm',6,westAngle],3:['dorm',6,westAngle+pi],110:['dorm',6,westAngle+pi],116:['dorm',6,westAngle],117:['cafe',2,westAngle+pi],
-  4:['lab',5,pi/2],5:['lab',5,-pi/2],6:['lecture',4],8:['classroom',5,0,true],9:['lab',5,pi/2],
+  4:['lab',5,pi/2],5:['lab',5,-pi/2],6:['lecture',4],8:['classroom',5,pi/2,true],9:['lab',5,pi/2],
   13:['cafe',3],14:['market',3],15:['hall',3],
   19:['hall',6,-pi/2,true],20:['hall',4,pi],21:['classroom',4],
   37:['classroom',5,pi/2,true],38:['classroom',5,-pi/2,true],39:['classroom',5,-pi/2,true],

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {nameplates,plateEnds} from '../src/road-plan.js'
 import {westSources} from '../src/west-frame.js'
 import {lightAt,additions} from './derived-layers.mjs'
-import {data,nodes,stair,at,alignRoads} from '../src/survey-frame.js'
+import {data,nodes,stair,stepAt as at,alignRoads} from '../src/survey-frame.js'
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'))
 const {plans,entries,site,metrics}=read('.work/geometry.json'),trans=read('地图资料/坐标转换.json')
 if(metrics.doorCount!==75||metrics.shapeCount!==75||metrics.pathCount!==2916)throw Error('Rebuild geometry-check.mjs --all first')

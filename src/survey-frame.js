@@ -4,25 +4,54 @@ import {W} from './west-frame.js'
 import {eastDrive,hospitalDrive,toBoulevard} from './arts-plan.js'
 import {descent} from './campus-grade.js'
 const {ref,origin,right,down,zero,low}=data;
-export const interval=zero-low,stair={x:-23,start:80,end:152,width:8.36,flights:8,risers:9,run:6.21,landing:2.79};
+export const interval=zero-low,stair={x:-23,start:79,end:152,width:8.36,flights:8,risers:9};
 export const at=(x,y)=>[origin[0]+right[0]*(x-ref[0])+down[0]*(y-ref[1]),origin[1]+right[1]*(x-ref[0])+down[1]*(y-ref[1])];
 export function local(x,z){
    const u=x-origin[0],v=z-origin[1];
    return [ref[0]+u*right[0]+v*right[1],ref[1]+u*down[0]+v*down[1]]
 }
 export const nodes=data.p.map(([x,y,h,code])=>{let [u,v]=at(x,y);return [u,h-zero,v,code]});
-export const stairAngle=Math.atan2(-down[0],-down[1]);
-export const bounds=[-1720,-1480,1720,1480];
-export function flight(y,steps=false){
-   let q=(Math.min(stair.end,Math.max(stair.start,y))-stair.start)/9,run=Math.floor(q);
-   let f=Math.max(0,Math.min(1,((q-run)*9-stair.landing*.5)/stair.run));
-   if(steps)f=Math.min(1,Math.floor(f*stair.risers+.000001)/stair.risers);
-   return -interval*(run+f)/stair.flights
+// The northern edge bends at the middle survey vertex. Parallel the chord
+// between the ends of the two long edges. Rotate the *stair*, never the TIN.
+export const stairEdge=[11,10,9].map(i=>nodes[data.hull[i]])
+const [A,B,C]=stairEdge,L=Math.hypot(C[0]-A[0],C[2]-A[2])
+const dx=(C[0]-A[0])/L,dz=(C[2]-A[2])/L
+const [X,Z]=at(stair.x,80)
+export const stepAt=(u,v)=>[X-dz*(u-stair.x)+dx*(v-80),Z+dx*(u-stair.x)+dz*(v-80)]
+export const stepLocal=(x,z)=>[stair.x-dz*(x-X)+dx*(z-Z),80+dx*(x-X)+dz*(z-Z)]
+export const stairAngle=Math.atan2(-dx,-dz)
+export const bounds=[-1720,-1480,1720,1480]
+export const shoulder=stairEdge.map(([x,y,z])=>{const [u,v]=stepLocal(x,z);return {u,v,y}})
+// The first two runs descend from the lip to the upper survey edge.
+// Set the following landings by the elevations along the two measured edges.
+// Offsets leave room for a flat between successive nine-riser runs.
+const dy=interval/(stair.flights*stair.risers)
+function station(h){
+ const [a,b]=h>shoulder[1].y?shoulder:shoulder.slice(1)
+ return a.v+(b.v-a.v)*(h-a.y)/(b.y-a.y)
+}
+export const surveyRuns=Array.from({length:stair.flights},(_,i)=>{
+   const first=i<2?79.12+3.43*i:i===2?85.98:station(-i*9*dy)+1
+   const last=i<2?first+2.43:station(-(i+1)*9*dy)-(i===7?.51:1)
+   return {first,last,pitch:(last-first)/8}
+})
+export const drops=surveyRuns.flatMap(({first,pitch},i)=>Array.from({length:stair.risers},(_,k)=>({
+   v:first+k*pitch,h:-(i*stair.risers+k+1)*dy,landing:k===stair.risers-1
+})))
+export function flight(v,steps=false){
+ if(v<drops[0].v)return 0
+ if(v>=drops.at(-1).v)return -interval
+ let lo=0,hi=drops.length-1
+ while(hi>lo+1){let m=(lo+hi)>>1;if(v+1e-7>=drops[m].v)lo=m;else hi=m}
+ if(steps)return drops[lo].h
+ // Mid-riser interpolation, regularised at landings.
+ const a=drops[lo],b=drops[hi]
+ return a.h+dy*(.5-(v-a.v)/(b.v-a.v))
 }
 export function alignRoads(R){
    const road=Object.fromEntries(Object.entries(R).map(([i,a])=>[i,a.map(v=>v.slice())]));
    // The APRX digitization was oblique. These junctions move just enough to fit the 1:1 survey and step landings.
-   const top=at(stair.x,stair.start),bottom=at(stair.x,stair.end);
+   const top=stepAt(stair.x,stair.start),bottom=stepAt(stair.x,stair.end);
    road[25].splice(-7,7,...[[62,-7.87],[61.94,71.75],[61.6,115.3],[54.66,125.3],[19.31,126.85],[-6,121.83],[-8.6,111.34],[-8.6,-9.6],[-14.86,-8.74]].map(q=>W(...q)));
    road[25].splice(12,8,...descent.slice().reverse());
    road[33].splice(-4,4,[88.73,-55.98],[89.64,-49.31],[94.35,-39.81],[100.5,-13],[107.8,18],[111.8,34.9],[122,40.5]);

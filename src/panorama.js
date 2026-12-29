@@ -272,7 +272,9 @@ function grandSteps(E,M,G){
  let prev=start-1.17;
  for(let k=0;k<flights;k++){
    const x=start+k*(run+landing)+landing/2;
-   for(let [i,n] of [[0,3],[3,4],[7,3]]){
+   // Six even cascades per flight. End every third tread exactly at its new height.
+   for(let i=0;i<risers;i+=3){
+      const n=Math.min(3,risers-i);
       const t=x+dx*(i+n);
       pool(prev,t,y0-k*h-i*h/risers,h*n/risers);prev=t;
    }

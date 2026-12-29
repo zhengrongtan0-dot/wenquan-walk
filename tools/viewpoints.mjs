@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {deck} from '../src/levels.js'
 import {groundBase as h} from '../src/land.js'
 import {W} from '../src/west-frame.js'
 import {optionsFor} from '../src/climate.js'
@@ -24,13 +25,13 @@ push('东门商街',16,[710,null,-137,-.136,-.071,71,indigo])
 push('立行广场',45,[218,null,92,.041,-.054,68])
 push('生科实验楼',9,[-49.23,null,-145.33,-1.534,-.198,67])
 push('博雅餐厅',27,[309,null,24,.45,-.124,66])
-push('若水溪',46,[198.32,null,112.9,-1.57,-.212,65])
+push('若水溪',46,[198.32,null,112.9,-1.57,-.27,65])
 push('北苑宿舍',11,[384.3,null,-189.5,-.176,-.44,74])
 push('春晖山晚霞',17,[-334,63,301,.929,.094,45,1],true)
 push('文科楼前',34,[357.19,null,64.8,-1.16,-.249,57])
 push('校医院',30,[394.669,null,-8.728,1.974,-.158,64])
 push('田径场',10,[320,null,-228.5,-2.185,-.101,29])
-push('图书馆东侧楼梯',23,[94.91,null,-53.71,1.246,.211,67])
+push('图书馆东侧楼梯',23,[94.8,null,-53.66,1.22,.241,66])
 push('草坡与跑道',23,[126.1,52,21,.933,.579,71],true)
 push('原景观湖草地',29,[245,null,-6.4,0,.127,70,gild])
 push('教学楼与广场',5,[0,null,165,.85,-.169,64,4])
@@ -56,6 +57,7 @@ for(let id of [2,3,4,6,7,8,12,14,18,19,20,21,22,26,28,31,32,33,35,36,38,39,40,41
   if(id===42)push(site[id].name,id,[249.1,null,100.61,.489,-.067,65,indigo]);
   else if(id===3)push(site[id].name,id,[31.4,null,356.63,1.542,-.224,65])
   else if(id===4)push(site[id].name,id,[38.31,null,270.72,1.55,-.184,64,blossom])
+  else if(id===7)push(site[id].name,id,[-76.53,null,16.21,-1.467,-.228,65,4])
   else if(id===19)push(site[id].name,id,[25.12,null,61.2,1.508,-.207,60,gild])
   else if(id===26)push(site[id].name,id,[-8.65,null,60.61,-1.563,-.232,67])
   else if(id===35)push(site[id].name,id,[373.32,null,-58.32,.281,-.183,69])
@@ -83,9 +85,14 @@ for(const [id,n,x,z,yaw,pitch,fov] of [
 }
 // Keep 01–80 stable. Append new scenes independently from the collection order.
 push('致远亭',53,[180.91,null,-68.922,-2.48,-.12,55,gild])
-push('木廊初雪 · 善思亭',44,[169.42,null,93.88,-1.483,-.302,38,custom(3,1,5,.92,true)])
+push('木廊初雪 · 善思亭',44,[169.42,.42,93.88,-1.483,-.192,38,custom(3,1,5,.92,true)])
 push('大学生活动中心 · 玻璃顶大厅',32,[7.067,null,-154.848,.011,-.247,54],false,{building:108,portrait:[-.521,72]})
-push('文一钟楼 · 表盘',14,[296.43,19.37,349,-2.554,-.068,28,custom(3,1,0)],true,{building:21})
+push('文一钟楼 · 表盘',14,[296.43,deck.liberal+25.77,349,-2.554,-.068,28,custom(3,1,0)],true,{building:21})
+// The walkable viewpoints flank the lower seam. View 87 is an aerial overview.
+push('实测草坡下沿',23,[172.8,null,-40.1,2.71,.002,55])
+push('坡脚回看长梯',23,[155.46,null,-68.4,-1.183,-.117,57])
+push('草坡与长梯俯瞰',23,[148,47,-94,-2.884,.884,54],true)
+push('中轴长阶与停车平台',0,[21.66,18.7,108,-.382,.167,58],true)
 for(let b of site)if(!out.some(v=>v.stop===b.id&&!v.building))throw Error('no view for '+b.name)
 fs.writeFileSync('src/vistas.json','[\n  '+out.map(v=>JSON.stringify(v)).join(',\n  ')+'\n]\n')
 console.log(out.length,'stations')

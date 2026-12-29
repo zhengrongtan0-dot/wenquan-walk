@@ -3,8 +3,8 @@ import {flights,tread,parking,ridgeLane} from './campus-grade.js'
 import {serviceDrives} from './north-halls.js'
 import {bays} from './parking.js'
 
-// Steps and collision in land.js share dimensions, including the long ninth
-// step. The meshed ground drops below the granite to avoid slivers in the sun.
+// Steps and collision in land.js share dimensions, including each long middle
+// tread. The meshed ground drops below the granite to avoid slivers in the sun.
 function stairwell(E,M,f){
  const a=E.anchored(f.x,f.z,0,f.y)
  const half=f.w/2,side=f.x!==0,w=side?.385:.575,dY=f.rise/f.n
@@ -177,7 +177,9 @@ function forecourt(E,M,G){
  const back=flights[1].end
  G.square(0,(back-5.2)/2,106,back+5.2,M.paving,0,.032,7.12)
  G.square(-72,17.41,38,31.28,M.paving,0,.031,7.12)
- G.square(-111,17.83,31,26.978,M.paving,0,.0314,7.12)
+ G.square(-100.92,13.51,14.44,26.978,M.paving,-.0188,.0314,7.12)
+ G.road(-85.85,15.946,-95.181,12.565,6.47,'path')
+ G.road(-95.181,12.565,-108.095,12.805,6.47,'path')
  G.square(56.39,25,10.7,13.91,M.paving,0,.032,7.12)
  for(let s of [-1,1]){
    E.decal(0,.044,19.74+s*7.079,105.93,.5,M.trim,30,.23,0,0xada4a1)
@@ -188,8 +190,8 @@ function forecourt(E,M,G){
       planting(E,M,G,s*45.97,z,5.747,'broad','green')
    }
  }
- // The yellow cross-hatched space in front of the library is for circulation.
- for(let i=-3;i<=3;i++)E.decal(-95.95,.055,18.1+i*.83,7.55,.405,M.paint,1,1,-.247,0xf5edda,1)
+ // A short crossing from the library walk to the east door of Duxue.
+ for(let i=-3;i<=3;i++)E.decal(-87+i*.791,.055,15.426+i*.245,.424,5.71,M.paint,1,1,-.295,0xf5edda,1)
  for(let z of [2.99,29.166]){
    E.decal(-69.48,.038,z,30.91,7.48,M.asphalt,5.26,1.2)
    bays(E,M,-69.67,z,z<10?0:pi,9,z<10?{1:0,2:4,6:1}:{2:7,4:9,7:6})

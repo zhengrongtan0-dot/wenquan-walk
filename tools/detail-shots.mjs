@@ -29,7 +29,7 @@ const width=Number(W), height=Math.round(width*9/16)
 const {page,browser,load,issues}=await start(width,height)
 try{
  await page.context().setOffline(true)
- await load(version==='before'?'.work/refine/before/qa.html':'.work/qa.html')
+ await load(version==='rimold'?'.work/rim-before.html':version==='before'?'.work/refine/before/qa.html':'.work/qa.html')
  await page.waitForFunction(()=>window.audit&&document.querySelector('#loader').hidden,null,{timeout:70000})
  await page.keyboard.press('k')
  await page.evaluate(()=>{const s=document.querySelector('#quality');s.value='fine';s.dispatchEvent(new Event('change'))})

@@ -12,6 +12,7 @@ const shots=read('src/vistas.json')
 const paths=[
  [4,'行远楼','第一段长阶上来，往左看。'],
  [5,'行知楼','从停车平台向右走，正对拱窗。'],
+ [8,'四教 · 笃学楼','在馆前广场左转，沿步道往西走。'],
  [9,'生科实验楼','沿东侧车道向北，左转进内院。'],
  [39,'一教 · 正学楼','从胡杨大道走进两翼之间的凹廊。'],
  [19,'行政楼','从胡杨大道向东，走过门前柱廊。']
@@ -49,7 +50,7 @@ section{display:grid;grid-template-columns:432px 312px 246px;gap:37px;align-item
 img{width:432px;height:243px}small{font-size:19px;font-weight:600;color:#1e6250;letter-spacing:1px}
 b{color:#ac421e;font-size:25px}p{font-size:20px;line-height:1.58;margin:13px 0 0;color:#39594c}
 svg{display:block}footer{padding-top:22px;font-size:18px;color:#486356}em{font-style:normal;font-size:24px;color:#204b3c}
-</style><main><header><div><strong>新疆师范大学　温泉校区</strong><h1>五栋楼的主门</h1></div><aside><em>↑ 北　　左西　右东</em><br>橙色箭头从门内指向门外</aside></header>
+</style><main><header><div><strong>新疆师范大学　温泉校区</strong><h1>六栋楼的主门</h1></div><aside><em>↑ 北　　左西　右东</em><br>橙色箭头从门内指向门外</aside></header>
 ${paths.map(row).join('')}
 <footer><span>奶蛙漫游　 /　按 Z 输入机位编号查看楼前景色</span><span>模型示意　·　各楼比例独立</span></footer></main></html>`
 const {page,browser,issues}=await start(1160,1620,{deviceScaleFactor:1.5})
@@ -57,8 +58,8 @@ try{
  await page.context().setOffline(true)
  await page.setContent(html)
  await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
- assert.equal(await page.locator('section').count(),5)
+ assert.equal(await page.locator('section').count(),6)
  mkdirSync('预览',{recursive:true})
- await page.locator('main').screenshot({path:'预览/五栋楼的主门.jpg',type:'jpeg',quality:95})
+ await page.locator('main').screenshot({path:'预览/六栋楼的主门.jpg',type:'jpeg',quality:95})
  assert.deepEqual(issues,[])
 }finally{await browser.close()}

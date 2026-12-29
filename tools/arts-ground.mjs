@@ -80,7 +80,7 @@ export function artsGround(x,z,old){
  }
  let final=mix(y,bed,smooth(x-q,5.75,7)*smooth(x,546,479)*smooth(z,-87,-48)*smooth(z,461,429))
  if(x>378&&z<22){
-    const base=mix(upper,-8.65,Math.min(1,Math.max(0,(x-439)/97)))
+    const base=mix(upper,deck.north+2.15,Math.min(1,Math.max(0,(x-439)/97)))
     final=mix(final,base,smooth(nearest(x,z,hospitalDrive),9.71,4.04))
  }
  if(z<20&&x>335){

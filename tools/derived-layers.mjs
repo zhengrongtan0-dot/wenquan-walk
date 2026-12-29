@@ -1,7 +1,7 @@
 import {plazaSteps,qixue,stepsAlong,smallSteps,secondarySteps,rearRoute} from '../src/levels.js'
 import {westCourts,westFlights,westHeight,westLinks,W,annexShape,annex} from '../src/west-frame.js'
 import {canteen,diningRise} from '../src/canteen.js'
-import {flight,stair,at} from '../src/survey-frame.js'
+import {flight,stair,stepAt as at} from '../src/survey-frame.js'
 import {groundBase} from '../src/land.js'
 import {roomDirectory} from '../src/directory.js'
 import {seasons,conditions,presets,clockText,monthDay,daySamples} from '../src/climate.js'

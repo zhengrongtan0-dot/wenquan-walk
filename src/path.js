@@ -5,7 +5,7 @@ import {plazaRoute,ridgeRoute,toDining} from './campus-grade.js'
 import {inBounds,clamp} from './engine.js'
 import {restaurant,upstairs,canteen as hall} from './canteen.js'
 import {W as atWest,westLocal} from './west-frame.js'
-import {at,stair} from './survey-frame.js'
+import {stepAt as at,stair} from './survey-frame.js'
 import {rearRoute} from './levels.js'
 // Shared collision map for walking and pathfinding. Connections sample the same steps and clearances as a walking character.
 function planner(E,upper=false){
@@ -135,7 +135,7 @@ export function navigation(E){
    const science=(a,b)=>a> -112&&a< -44&&b< -85&&b> -162
    const activity=(a,b)=>a> -10&&a<56&&b< -100&&b> -178
    const dining=(a,b)=>a> -160&&a< -101&&b<=-227&&b>=-295
-   const fourth=(a,b)=>a< -119&&a> -185&&b>10&&b<62
+   const fourth=(a,b)=>a< -92&&a> -185&&b>3&&b<38
    const forecourt=(a,b)=>a>=-40&&a<=41&&b>=-21&&b<=116
    const use=(a,b,path)=>{
        const back=b(x,z)&&a(u,v)
