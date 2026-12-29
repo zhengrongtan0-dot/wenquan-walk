@@ -1,0 +1,19 @@
+# 场景与交互源码
+
+[返回首页](../README.md) · [构建与测试](../tools/README.md)
+
+从 [main.js](main.js) 开始读。它把校园、角色、地图和相机放进同一场景。[page.html](page.html) 是构建模板，运行时请打开项目根目录的 `奶蛙游新师.html`。
+
+| 想修改的内容 | 从这些文件开始 |
+| --- | --- |
+| 建筑、门厅与教室 | [校园组装](campus.js) · [建筑](buildings.js) · [室内](interiors.js) · [楼宇目录](directory.js) |
+| 二教后门、致远亭与若水溪 | [二教](qixue.js) · [课间场景](afterclass.js) · [全景](panorama.js) |
+| 西区宿舍和六七餐厅 | [西区](west-campus.js) · [餐厅](west-dining.js) · [内梯](canteen.js) · [附房](annex-yard.js) |
+| 地形、台阶与实测草坡 | [地面](land.js) · [高差](levels.js) · [测坡定位](survey-frame.js) · [西区地形](west-frame.js) |
+| 三只角色与校园行人 | [角色](cast.js) · [行人](walkers.js) · [雨伞](umbrellas.js) |
+| 地图、楼名搜索与自动步行 | [地图](map.js) · [搜索](finder.js) · [寻路](path.js) |
+| 光照、天气与季节 | [时钟](climate.js) · [天空](atmosphere.js) · [天气](weather.js) · [树冠](crowns.js) · [足迹](traces.js) |
+| 选景、拍照和界面 | [机位](vistas.json) · [选景](gallery.js) · [四季同框](postcard.js) · [样式](ui.css) |
+| 环境声与动作音效 | [声音控制](audio.js) · [动作音效](foley.js) · [环境声文件](sounds/) |
+
+[地形网格](terrace.json) 已随源码提供，常规构建无需 ArcGIS。调整建筑轮廓、门洞或楼梯后，先检查碰撞、跨层寻路和相机落点。修改机位时请同步检查 [机位生成脚本](../tools/viewpoints.mjs)，避免下次生成时覆盖手工修改。
