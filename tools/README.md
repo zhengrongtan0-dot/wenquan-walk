@@ -1,0 +1,91 @@
+# 构建、测试与打包
+
+[返回首页](../README.md) · [源码索引](../src/README.md) · [版本记录](../文档/版本记录.md) · [建模说明](../地图资料/建模对照说明.md)
+
+以下命令从仓库根目录运行。开发环境使用 Node.js 24、npm 11 和 PowerShell 7。只想游玩时，直接[下载随身版](https://github.com/zhengrongtan0-dot/wenquan-walk/raw/refs/heads/main/奶蛙游新师_随身版.zip)即可。
+
+## 获取项目
+
+安装 Git 和 Git LFS 后运行下面的命令。校园 GLB、Blender 公开版和两段短片共约 1.15 GB。若从 GitHub 下载源码 ZIP，这四个文件可能只包含几行 LFS 指针。
+
+```powershell
+git lfs install
+git clone https://github.com/zhengrongtan0-dot/wenquan-walk.git
+Set-Location wenquan-walk
+git lfs pull
+git lfs fsck
+```
+
+只改网页时，可在克隆前设置 `$env:GIT_LFS_SKIP_SMUDGE = '1'`，克隆后移除该环境变量并跳过最后两条 LFS 命令。需要模型或视频时再执行 `git lfs pull`。
+
+## 构建离线版
+
+```powershell
+npm.cmd ci --no-audit --no-fund
+npm.cmd run build
+npm.cmd test
+```
+
+首次安装依赖需要网络或已填充的 npm 缓存。构建将网页资源打包进根目录的 `奶蛙游新师.html`。测试和模型导出使用本机 Edge 或 Chrome。在非默认位置安装浏览器时，可将环境变量 `BROWSER` 指向可执行文件。
+
+| 要检查什么 | 命令 |
+| --- | --- |
+| 生成带测试接口的 `.work/qa.html` | `npm.cmd run build:qa` |
+| 运行 24 组场景测试，查看 `.work/checks.json` 和各组日志 | `npm.cmd run test:all` |
+| 重新构建正式版，检查断网交互、窗口适配和四季同框 | `npm.cmd run test:release` |
+| 单独测试解压后的 HTML，可在命令末尾附上文件路径 | `node tools/portable-test.mjs` |
+
+## 导出与打包
+
+运行前请备份手工修改过的同名文件。重新制作手册和视频需要渲染场景，耗时会比网页构建长。
+
+| 输出 | 命令 |
+| --- | --- |
+| 校园和三只角色的 GLB，校园文件约 520 MB | `npm.cmd run models` |
+| 角色 GLB、离线查看器和 21 个动作片段的测试 | `npm.cmd run characters` |
+| 96 张同角度画面、离线景色对照页与交互测试 | `npm.cmd run compare` |
+| 重新拍摄并生成 `文档/游览手册.pdf` | `npm.cmd run guide` |
+| 逐帧渲染漫游短片并混音到 `.work/film-audio.mp4` | `npm.cmd run film` |
+| 将 HTML、PDF 和文字说明打包到随身版 ZIP，并逐项校验 | `& .\tools\package.ps1` |
+| 按清单打包工程源码 | `& .\tools\package.ps1 -Source` |
+
+源码包包含游戏运行所需的校区几何、测坡、机位和资源。原始测绘资料抽取、地形再生成、外景下载、音源预处理和 ArcGIS 制图脚本另需各自的输入、软件环境及临时文件。大体积模型、图册和完整 GIS 工程请从仓库单独获取。
+
+## 校正建筑和机位
+
+改过轮廓、门洞或楼梯后，先检查碰撞、寻路及落点。需要同步刷新全景目录时，按顺序执行以下命令。`viewpoints.mjs` 会覆盖 `src/vistas.json`，手工调整请先备份，并修改生成脚本中的相机定义。
+
+```powershell
+npm.cmd run build:qa
+node tools/geometry-check.mjs --all
+node tools/viewpoints.mjs
+npm.cmd run build:qa
+node tools/vista-test.mjs
+node tools/frames.mjs
+npm.cmd run build
+```
+
+## 继续编辑三维模型
+
+现成工程在 [三维模型](../三维模型/README.md) 目录。若已手工修改角色 GLB，直接运行 `node tools/build-characters.mjs` 可刷新角色查看器。
+
+导出 GLB 后，可用 Blender 5.3 重建本机工作副本并复核。将 `blender` 换成本机程序路径。
+
+```powershell
+blender --background --factory-startup --python-exit-code 1 --python tools/blender_scene.py
+blender --background 三维模型/奶蛙游新师.blend --python-exit-code 1 --python tools/blender_check.py
+```
+
+## 继续制图
+
+查看现成地图请先读[地图资料索引](../地图资料/README.md)。重制地图需要 ArcGIS Pro Python 和已导出的中间成果。
+
+1. 用 [pro_map.py](pro_map.py) 重建工作用的全校地图、专题图、三维场景和图册。
+2. 用 [pro_stage.py](pro_stage.py) 转存 27 个要素类、3 个 MultiPatch 图层和配套文件，校正启动视角和相对路径。临时目录路径写在 `.work/current-gis-stage.txt`。
+3. 将临时目录作为 [pro_check.py](pro_check.py) 的位置参数。检查通过后运行 [pro_package.py](pro_package.py)，再用同一检查脚本复查 `.work/current-gis-unpacked.txt` 指向的解压目录。
+
+公开版已清除电脑名、本机路径和地理处理历史。重新制作的交接包需要单独检查元数据，确认适合分享后再发布。
+
+## 核对下载文件
+
+[公开版校验清单](../文档/公开版校验.sha256) 中的路径以仓库根目录为准，校验值对应完整文件。下载全部 LFS 文件后，在 Git Bash 里运行 `sha256sum -c 文档/公开版校验.sha256`。重新构建前核对，避免把本机重新生成的文件与发布版本混在一起。

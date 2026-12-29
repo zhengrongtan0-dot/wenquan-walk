@@ -172,6 +172,7 @@ try{
   const pdf=await page.pdf({printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
   assert.deepEqual(issues,[]);assert.equal(result.length,8)
   assert.ok(result.every(p=>p.clearance>=5&&p.oversize.length===0))
-  fs.writeFileSync('游览手册.pdf',pdf)
+  fs.mkdirSync('文档',{recursive:true})
+  fs.writeFileSync('文档/游览手册.pdf',pdf)
   console.log('Guide',pdf.length,'bytes')
 }finally{await browser.close()}
