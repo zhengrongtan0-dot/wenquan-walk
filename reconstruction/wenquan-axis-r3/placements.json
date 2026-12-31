@@ -1,0 +1,196 @@
+{
+  "unit": "m",
+  "up": "+Y",
+  "axis": "game x,y,z = Blender x,z,-y",
+  "basis": "firstwalk 5fdd2fa",
+  "additive": {
+    "asset": "Axis_Add.glb",
+    "position": [
+      0,
+      0,
+      0
+    ]
+  },
+  "replace_only": [
+    {
+      "id": "WQ_Lamp_01",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -12.72,
+        0.035,
+        104.159
+      ]
+    },
+    {
+      "id": "WQ_Lamp_02",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -17.66,
+        0.035,
+        146.159
+      ]
+    },
+    {
+      "id": "WQ_Lamp_03",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -17.66,
+        0.035,
+        188.159
+      ]
+    },
+    {
+      "id": "WQ_Lamp_04",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -30.3,
+        3.875,
+        69.895
+      ]
+    },
+    {
+      "id": "WQ_Lamp_05",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -30.3,
+        3.875,
+        52.695
+      ]
+    },
+    {
+      "id": "WQ_Lamp_06",
+      "asset": "Lamp_Plain.glb",
+      "position": [
+        -20.7,
+        7.715,
+        31.58
+      ]
+    },
+    {
+      "id": "WQ_Lamp_07",
+      "asset": "Lamp_Plain.glb",
+      "position": [
+        -36.17,
+        7.715,
+        8.12
+      ]
+    },
+    {
+      "id": "WQ_Lamp_08",
+      "asset": "Lamp_Plain.glb",
+      "position": [
+        -36.17,
+        7.715,
+        30.81
+      ]
+    },
+    {
+      "id": "WQ_Lamp_09",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        12.72,
+        0.035,
+        104.159
+      ]
+    },
+    {
+      "id": "WQ_Lamp_10",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        17.66,
+        0.035,
+        146.159
+      ]
+    },
+    {
+      "id": "WQ_Lamp_11",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        17.66,
+        0.035,
+        188.159
+      ]
+    },
+    {
+      "id": "WQ_Lamp_12",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        30.3,
+        3.875,
+        69.895
+      ]
+    },
+    {
+      "id": "WQ_Lamp_13",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        30.3,
+        3.875,
+        52.695
+      ]
+    },
+    {
+      "id": "WQ_Lamp_14",
+      "asset": "Lamp_Plain.glb",
+      "position": [
+        20.7,
+        7.715,
+        31.58
+      ]
+    },
+    {
+      "id": "WQ_Lamp_15",
+      "asset": "Lamp_Plain.glb",
+      "position": [
+        36.17,
+        7.715,
+        8.12
+      ]
+    },
+    {
+      "id": "WQ_Lamp_16",
+      "asset": "Lamp_Plain.glb",
+      "position": [
+        36.17,
+        7.715,
+        30.81
+      ]
+    },
+    {
+      "id": "WQ_Lamp_17",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -79.09,
+        0.035,
+        84.89
+      ]
+    },
+    {
+      "id": "WQ_Lamp_18",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        -67.83,
+        0.035,
+        84.89
+      ]
+    },
+    {
+      "id": "WQ_Lamp_19",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        85.3,
+        0.055,
+        81.42
+      ]
+    },
+    {
+      "id": "WQ_Lamp_20",
+      "asset": "Lamp_Flag.glb",
+      "position": [
+        97.08,
+        0.055,
+        81.42
+      ]
+    }
+  ]
+}

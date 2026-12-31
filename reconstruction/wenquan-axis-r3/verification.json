@@ -1,0 +1,897 @@
+{
+  "base": "5fdd2fa4528c4e4593907da4359b97420a61107d",
+  "assets": {
+    "placements": {
+      "Lamp_Flag.glb": 14,
+      "Lamp_Plain.glb": 6
+    },
+    "Axis_Add": {
+      "bytes": 2021948,
+      "sha256": "aa4f00663492be446e2470385782a9b2d30c58d1eaa868a97364328742b59919",
+      "triangles": 141792,
+      "meshes": 50,
+      "bound_error_m": 9.5367431640625e-07,
+      "materials": 11,
+      "single_sided": [],
+      "extensions": [],
+      "external_dependencies": 0
+    },
+    "Lamp_Flag": {
+      "bytes": 200168,
+      "sha256": "0fe7b75118865d1491248c8af0c4fbce8841af399e7d33879ae59bf6087259f1",
+      "triangles": 8082,
+      "meshes": 1,
+      "bound_error_m": 0.0,
+      "materials": 5,
+      "single_sided": [],
+      "extensions": [],
+      "external_dependencies": 0
+    },
+    "Lamp_Plain": {
+      "bytes": 183076,
+      "sha256": "d5f2fef58c729962fe373f2961c83db6ff943203c52e9651d6b72a9c96cfbc02",
+      "triangles": 7430,
+      "meshes": 1,
+      "bound_error_m": 0.0,
+      "materials": 4,
+      "single_sided": [],
+      "extensions": [],
+      "external_dependencies": 0
+    }
+  },
+  "stone_delta": {
+    "Avenue_Structures_0_2": {
+      "vertices": 3606,
+      "old_min": [
+        -24.81999969482422,
+        -96.67649841308594,
+        0.02499999850988388
+      ],
+      "new_min": [
+        -3.4300003051757812,
+        -96.67649841308594,
+        0.02499999850988388
+      ],
+      "new_max": [
+        3.4300003051757812,
+        -92.58349609375,
+        2.9040000438690186
+      ]
+    },
+    "Avenue_Trees_0_2": {
+      "vertices": 9744,
+      "old_min": [
+        -24.68915557861328,
+        -96.5699462890625,
+        -0.0058419369161129
+      ],
+      "new_min": [
+        -3.2991561889648438,
+        -96.5699462890625,
+        -0.0058419369161129
+      ],
+      "new_max": [
+        3.2928333282470703,
+        -92.6644058227539,
+        0.8691545128822327
+      ]
+    }
+  },
+  "rebuild_equal": true,
+  "game_sha256": "fde38264bfa0b9f9edb6c7d4ce78cd0e7745afd8bf790327dfc1e6e26e79bf10",
+  "renders": {
+    "Campus_R3.png": {
+      "width": 1800,
+      "height": 1125,
+      "different_pixels": 0
+    },
+    "Green_R3.png": {
+      "width": 1200,
+      "height": 800,
+      "different_pixels": 0
+    },
+    "North_R3.png": {
+      "width": 1088,
+      "height": 698,
+      "different_pixels": 0
+    },
+    "Photo49_R3.png": {
+      "width": 960,
+      "height": 720,
+      "different_pixels": 0
+    },
+    "Photo49_R3_study.png": {
+      "width": 960,
+      "height": 720,
+      "different_pixels": 0
+    },
+    "StoneAxis_R3.png": {
+      "width": 1280,
+      "height": 800,
+      "different_pixels": 0
+    },
+    "StoneFront_R3.png": {
+      "width": 1280,
+      "height": 800,
+      "different_pixels": 0
+    },
+    "StoneFront_R3_study.png": {
+      "width": 1280,
+      "height": 800,
+      "different_pixels": 0
+    }
+  },
+  "reopen": {
+    "Wenquan_Campus_R3": {
+      "objects": 6696,
+      "packed": 346,
+      "external_files": 0,
+      "relative_append_history": 79,
+      "views": [
+        "StoneFront",
+        "Photo49",
+        "StoneAxis",
+        "North",
+        "Green",
+        "Campus"
+      ],
+      "hits": [
+        [
+          0,
+          "Avenue_Structures_0_2",
+          2.8708
+        ],
+        [
+          -21.39,
+          "Avenue_Surfaces_1071",
+          0.032
+        ]
+      ]
+    },
+    "B007_Study_R3": {
+      "objects": 579,
+      "packed": 34,
+      "external_files": 0,
+      "views": [
+        "StoneFront",
+        "Photo49"
+      ],
+      "hits": [
+        [
+          0,
+          "GardenStone49",
+          2.8708
+        ],
+        [
+          -21.39,
+          "Lower pavement",
+          0.035
+        ]
+      ]
+    }
+  },
+  "game": {
+    "lamps": 20,
+    "lit": 20,
+    "posts": [
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          3.875,
+          10.275
+        ]
+      ],
+      [
+        [
+          3.875,
+          10.275
+        ]
+      ],
+      [
+        [
+          7.715,
+          14.115
+        ]
+      ],
+      [
+        [
+          3.875,
+          10.275
+        ]
+      ],
+      [
+        [
+          3.875,
+          10.275
+        ]
+      ],
+      [
+        [
+          7.715,
+          14.115
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.035,
+          6.4350000000000005
+        ]
+      ],
+      [
+        [
+          0.059160942290297426,
+          6.459160942290298
+        ]
+      ],
+      [
+        [
+          0.05930737622866776,
+          6.459307376228668
+        ]
+      ],
+      [
+        [
+          7.715,
+          14.115
+        ]
+      ],
+      [
+        [
+          7.715,
+          14.115
+        ]
+      ],
+      [
+        [
+          7.715,
+          14.115
+        ]
+      ],
+      [
+        [
+          7.715,
+          14.115
+        ]
+      ]
+    ],
+    "lampsBlocked": 20,
+    "treeCount": 12,
+    "treeHits": 12,
+    "materials": [
+      [
+        "B007_LampV2_Mat_BronzeLight",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_Bronze",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_Cream",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_FlagRed",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_Globe",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_BronzeLight",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_Bronze",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_Cream",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "B007_LampV2_Mat_Globe",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Trunk",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Lower trunk",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Leaf 0",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Leaf 1",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Leaf 2",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Leaf 3",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "Leaf 4",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "WQ • kerb",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "WQ • soil",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "WQ • grass 2",
+        2,
+        "MeshStandardMaterial"
+      ],
+      [
+        "WQ • grass",
+        2,
+        "MeshStandardMaterial"
+      ]
+    ],
+    "emissive": 2,
+    "sites": [
+      [
+        0,
+        94.63,
+        "hedge"
+      ],
+      [
+        -21.39,
+        94.63,
+        null
+      ],
+      [
+        0,
+        103,
+        null
+      ],
+      [
+        0,
+        255.5,
+        "hedge"
+      ],
+      [
+        0,
+        293.5,
+        "hedge"
+      ],
+      [
+        0,
+        274.5,
+        null
+      ],
+      [
+        9.6,
+        255,
+        null
+      ],
+      [
+        -9.6,
+        285,
+        null
+      ],
+      [
+        12.55,
+        252.5,
+        "hedge"
+      ]
+    ],
+    "paths": [
+      {
+        "ends": [
+          0,
+          103,
+          0,
+          85
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 4,
+        "points": [
+          [
+            0,
+            103
+          ],
+          [
+            -4.5,
+            96
+          ],
+          [
+            -4.5,
+            93
+          ],
+          [
+            0,
+            85
+          ]
+        ]
+      },
+      {
+        "ends": [
+          0,
+          103,
+          0,
+          5
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 10,
+        "points": [
+          [
+            0,
+            103
+          ],
+          [
+            -4.5,
+            96
+          ],
+          [
+            -4.5,
+            93
+          ],
+          [
+            -1.5,
+            90
+          ],
+          [
+            0,
+            89.5
+          ],
+          [
+            0,
+            76.2
+          ],
+          [
+            0,
+            60.4
+          ],
+          [
+            0,
+            46.3
+          ],
+          [
+            0,
+            33.2
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "ends": [
+          0,
+          220,
+          0,
+          320
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 5,
+        "points": [
+          [
+            0,
+            220
+          ],
+          [
+            -9,
+            243
+          ],
+          [
+            -9,
+            291
+          ],
+          [
+            -9,
+            307.5
+          ],
+          [
+            0,
+            320
+          ]
+        ]
+      },
+      {
+        "ends": [
+          0,
+          370,
+          0,
+          220
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 6,
+        "points": [
+          [
+            0,
+            370
+          ],
+          [
+            7.5,
+            351
+          ],
+          [
+            9,
+            303
+          ],
+          [
+            9,
+            255
+          ],
+          [
+            9,
+            241.5
+          ],
+          [
+            0,
+            220
+          ]
+        ]
+      },
+      {
+        "ends": [
+          0,
+          551,
+          0,
+          220
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 12,
+        "points": [
+          [
+            0,
+            551
+          ],
+          [
+            7.5,
+            537
+          ],
+          [
+            12,
+            531
+          ],
+          [
+            0,
+            501
+          ],
+          [
+            0,
+            453
+          ],
+          [
+            0,
+            405
+          ],
+          [
+            -3,
+            357
+          ],
+          [
+            -7.5,
+            352.5
+          ],
+          [
+            -9,
+            304.5
+          ],
+          [
+            -9,
+            256.5
+          ],
+          [
+            -9,
+            241.5
+          ],
+          [
+            0,
+            220
+          ]
+        ]
+      },
+      {
+        "ends": [
+          0,
+          551,
+          0,
+          103
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 14,
+        "points": [
+          [
+            0,
+            551
+          ],
+          [
+            7.5,
+            537
+          ],
+          [
+            12,
+            531
+          ],
+          [
+            0,
+            501
+          ],
+          [
+            0,
+            453
+          ],
+          [
+            0,
+            405
+          ],
+          [
+            -3,
+            357
+          ],
+          [
+            -7.5,
+            352.5
+          ],
+          [
+            -9,
+            304.5
+          ],
+          [
+            -9,
+            256.5
+          ],
+          [
+            -9,
+            241.5
+          ],
+          [
+            0,
+            193.5
+          ],
+          [
+            0,
+            145.5
+          ],
+          [
+            0,
+            103
+          ]
+        ]
+      },
+      {
+        "ends": [
+          0,
+          103,
+          0,
+          551
+        ],
+        "direct": false,
+        "pass": true,
+        "count": 14,
+        "points": [
+          [
+            0,
+            103
+          ],
+          [
+            0,
+            150
+          ],
+          [
+            0,
+            198
+          ],
+          [
+            9,
+            246
+          ],
+          [
+            9,
+            294
+          ],
+          [
+            6,
+            336
+          ],
+          [
+            6,
+            354
+          ],
+          [
+            0,
+            402
+          ],
+          [
+            0,
+            450
+          ],
+          [
+            0,
+            498
+          ],
+          [
+            10.5,
+            528
+          ],
+          [
+            12,
+            532.5
+          ],
+          [
+            0,
+            544.5
+          ],
+          [
+            0,
+            551
+          ]
+        ]
+      },
+      {
+        "ends": [
+          -10,
+          274.5,
+          10,
+          274.5
+        ],
+        "direct": true,
+        "pass": true,
+        "count": 2,
+        "points": [
+          [
+            -10,
+            274.5
+          ],
+          [
+            10,
+            274.5
+          ]
+        ]
+      }
+    ],
+    "weather": {
+      "season": 1,
+      "solarDay": 0,
+      "minutes": 645,
+      "condition": 0,
+      "rate": 0,
+      "strength": 0.78,
+      "cover": false,
+      "rotate": 0,
+      "id": 0,
+      "seasonPhase": 0,
+      "weatherPhase": 0,
+      "rem": 0
+    },
+    "fov": 58,
+    "draws": 566
+  },
+  "walk": {
+    "align": 20,
+    "day": {
+      "minutes": 735,
+      "globe": 0,
+      "halo": 0,
+      "night": false
+    },
+    "night": {
+      "minutes": 60,
+      "globe": 1.3584999999999998,
+      "halo": 0.6963499999999999,
+      "night": true
+    },
+    "walks": [
+      {
+        "start": 103,
+        "end": [
+          -1.2047133357327477e-12,
+          22.705137388518953
+        ],
+        "minGap": 0.7376566404561644,
+        "maxX": 0,
+        "distance": 1.7051373885189527,
+        "steps": 62
+      },
+      {
+        "start": 320,
+        "end": [
+          0.11048821566431999,
+          22.910218764497394
+        ],
+        "minGap": 0.7504076360767944,
+        "maxX": 8.92988782636635,
+        "distance": 1.9134114492284808,
+        "steps": 217
+      },
+      {
+        "start": 551,
+        "end": [
+          0.12684676480503632,
+          23.192210629121718
+        ],
+        "minGap": 0.7481829304962928,
+        "maxX": 8.921099889962713,
+        "distance": 2.1958773973461594,
+        "steps": 386
+      }
+    ]
+  },
+  "offline": {
+    "network_attempts": 0,
+    "errors": [],
+    "release": true
+  }
+}

@@ -1,0 +1,144 @@
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,3 +1,4 @@
+ import * as T from 'three'
++import {prepareAxis} from './axis-r3.js'
+ import {restaurant,upstairs,westStairs} from './canteen.js'
+ import {westLocal,westFlights,onWest,inLampCourt} from './west-frame.js'
+@@ -40,5 +41,5 @@
+  renderer.setSize(innerWidth,innerHeight,false);
+  const sound=effects();progress.value=28;await waitFrame();
+- const {E,M}=makeCampus(scene),weather=skyWeather(scene,renderer,E,M),directory=roomDirectory(E),destinations=[...stops,...directory],nav=navigation(E),map=mapSystem(E,directory,nav);
++ const {E,M}=makeCampus(scene,false,await prepareAxis(scene)),weather=skyWeather(scene,renderer,E,M),directory=roomDirectory(E),destinations=[...stops,...directory],nav=navigation(E),map=mapSystem(E,directory,nav);
+  progress.value=64;$('loading').textContent='奶蛙、奶鼠和奶蛋正在集合…';await waitFrame();
+  let timer=0;
+diff --git a/src/campus.js b/src/campus.js
+--- a/src/campus.js
++++ b/src/campus.js
+@@ -146,5 +146,5 @@
+  }
+  G.square(0,297,65,155,M.stone);
+- G.square(0,444,8.4,158,M.walk);G.square(0,531,101,34,M.stone);
++ G.square(0,444.25,8.4,139.5,M.walk);G.square(0,531,101,34,M.stone);
+  for(let x of [-9,9])decal(x,.04,286,.59,134,M.trim,.45,26);
+  for(let j=0;j<6;j++)G.bed(47+j*5.4,409.4,4.1,9.23,[0x7751b9,0x9969bd,0xc79af7]);
+@@ -157,7 +157,8 @@
+ }
+ import {forecourts} from './forecourts.js'
+-export function makeCampus(scene,exportGroups=false){
++export function makeCampus(scene,exportGroups=false,axis=null){
+  const E=createEngine(scene,exportGroups),M=buildMaterials(E),G=grounds(E,M),A=architecture(E,M,G);
+  const {area,box,shape,line,sign,block,decal}=E;
++ E.axisR3=axis;
+  E.groupAs('Avenue');approach(E,G,M);
+  E.groupAs('B007');A.library();E.groupAs('SouthGate');A.gate();
+@@ -166,4 +167,5 @@
+  artsCampus(E,M,G);
+  axialCourt(E,M,G);
++ axis?.garden(E)
+  westCampus(E,M,G);
+  E.groupAs('Parks');const terrain=parks(E,M,G);
+diff --git a/src/axial-court.js b/src/axial-court.js
+--- a/src/axial-court.js
++++ b/src/axial-court.js
+@@ -112,5 +112,6 @@
+      if(i%2===0)G.lamp(s*(i===0?12.72:17.66),z+8.359,true)
+      if(i>0)planting(E,M,G,s*29.6,z+2.367,6.9+r()*1.9,'spire','green',2.16,3.4)
+-     E.decal(s*20.42,.043,z+11.498,23.8,.419,M.trim,8,.2,0,0xb9afac)
++     for(const [lo,hi] of [[8.52,11.7035],[12.0965,27.8035],[28.1965,32.32]])
++       E.decal(s*(lo+hi)/2,.043,z+11.498,hi-lo,.419,M.trim,(hi-lo)*8/23.8,.2,0,0xb9afac)
+      E.decal(s*5.935,.044,z+13.73,11.87,.402,M.trim,4,.2,0,0xb1adac)
+    }
+diff --git a/src/grounds.js b/src/grounds.js
+--- a/src/grounds.js
++++ b/src/grounds.js
+@@ -95,4 +95,5 @@
+  }
+  function lamp(x,z,ornate=false,y=0){
++   if(ornate===true&&E.axisR3?.lamp(E,M,x,z,y))return
+    const garden=ornate==='garden'
+    let a=area(x,z,0,y),h=garden?2.93:ornate?5.85:4.7;
+diff --git a/src/lower-square.js b/src/lower-square.js
+--- a/src/lower-square.js
++++ b/src/lower-square.js
+@@ -80,5 +80,5 @@
+ }
+ 
+-export const stoneGarden={x:-21.39,z:94.63,w:6.86,d:4.08}
++export const stoneGarden={x:0,z:94.63,w:6.86,d:4.08}
+ export function lowerSquare(E,M){
+  const {x,z,w,d}=stoneGarden
+@@ -124,3 +124,3 @@
+    b.block(0,0,.218,.218,3.58,0,0,'post')
+  }
+-}
++}
+diff --git a/src/axis-r3.js b/src/axis-r3.js
+new file mode 100644
+--- /dev/null
++++ b/src/axis-r3.js
+@@ -0,0 +1,47 @@
++import {groundBase} from './land.js'
++import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
++import axis from './Axis_Add.glb'
++import flag from './Lamp_Flag.glb'
++import plain from './Lamp_Plain.glb'
++import manifest from './placements.json' with {type:'json'}
++
++// Inline binary inputs ensure a file:// preview without fetch or a server.
++export async function prepareAxis(scene){
++ const loader=new GLTFLoader()
++ const [green,banner,bare]=await Promise.all([axis,flag,plain].map(async bytes=>
++   (await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene))
++ const used=new Set()
++ return {
++   lamp(E,M,x,z,y){
++     const row=manifest.replace_only.find(({position:[a,h,b]})=>Math.hypot(x-a,z-b)<.001)
++     if(!row)return false
++     if(used.has(row.id))throw Error('Duplicate '+row.id)
++     used.add(row.id)
++     const model=(row.asset==='Lamp_Flag.glb'?banner:bare).clone()
++     model.name=row.id
++     // The game samples a continuous slope. The source manifest rounds elevations to cm.
++     model.position.set(x,groundBase(x,z)+y+.035,z)
++     if(Math.abs(model.position.y-row.position[1])>.005)throw Error('R3 elevation '+row.id)
++     scene.add(model)
++     model.traverse(o=>{
++       if(o.isMesh&&o.material.name.endsWith('_Globe')&&!E.twilight.includes(o.material))E.twilight.push(o.material)
++     })
++     E.block(x,z,.42,.42,6.4,y+.035,0,'post')
++     const a=E.area(x,z,0,y)
++     for(const rot of [0,Math.PI/2])a.panel(0,5.49,0,2.7,2.7,rot,M.lamp,1,1,false,1)
++     a.shade(0,.063,0,1.2,1.2)
++     return true
++   },
++   garden(E){
++     if(used.size!==manifest.replace_only.length)throw Error('R3 lamp placements '+used.size)
++     green.name='R3_Garden'
++     scene.add(green)
++     for(const z of [255.5,293.5])E.block(0,z,15,29,.154,0,0,'hedge')
++     for(const sign of [-1,1])for(let j=0;j<6;j++){
++       const x=sign*12.55,z=237.5+j*15
++       E.block(x,z,1.74,1.74,.134,0,0,'hedge')
++       E.block(x,z,.32,.32,3.1,0,0,'tree')
++     }
++   }
++ }
++}
+\ No newline at end of file
+diff --git a/tools/build.mjs b/tools/build.mjs
+--- a/tools/build.mjs
++++ b/tools/build.mjs
+@@ -3,9 +3,9 @@
+ const read=f=>fs.readFileSync(f,'utf8');
+ const dev=process.argv.includes('--qa');
+-const {outputFiles}=await build({entryPoints:['src/main.js'],bundle:true,loader:{'.mp3':'binary'},minify:true,write:false,target:['es2020'],define:{__WENQUAN_QA__:dev?'true':'false'},legalComments:'none'});
++const {outputFiles}=await build({entryPoints:['src/main.js'],bundle:true,loader:{'.mp3':'binary','.glb':'binary'},minify:true,write:false,target:['es2020'],define:{__WENQUAN_QA__:dev?'true':'false'},legalComments:'none'});
+ const html=read('src/page.html').replace('/*STYLE*/',()=>read('src/ui.css')).replace('/*GAME*/',()=>outputFiles[0].text.replace(/<\/script/gi,'<\\/script'));
+ const license=read('node_modules/three/LICENSE');
+ fs.mkdirSync('.work',{recursive:true});
+-const file=dev?'.work/qa.html':'奶蛙游新师.html';
++const file=dev?'.work/qa.html':'Wenquan_R3.html';
+ fs.writeFileSync(file,html+'\n<!-- Three.js\n'+license+'\nLayout reference © OpenStreetMap contributors, licensed under ODbL 1.0, https://www.openstreetmap.org/copyright\n-->');
+ console.log(file,(fs.statSync(file).size/1048576).toFixed(2)+' MiB')
